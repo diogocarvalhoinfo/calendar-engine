@@ -655,7 +655,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   /* ---------- state ---------- */
   const now = new Date();
   const DEFAULTS = {
-    per: 1, ori: 'portrait', pair: 'next', cut: true, margin: 10,
+    per: 1, ori: 'portrait', pair: 'next', cut: false, margin: 15,
     month: now.getMonth(), year: now.getFullYear(), count: 1,
     weekStart: 1, country: 'BR',
     imgMode: 'all', imgMonth: 0, imgH: 31,
@@ -669,10 +669,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let zoom = null;
   let modalKey = null;
 
-  try { const s = JSON.parse(localStorage.getItem('cal_state_v3') || '{}'); Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; }); } catch (e) {}
+  try {
+    // v4 = new defaults (no cut line, 15 mm); older saved settings keep everything except those two
+    let s = JSON.parse(localStorage.getItem('cal_state_v4') || 'null');
+    if (!s) { s = JSON.parse(localStorage.getItem('cal_state_v3') || '{}'); delete s.cut; delete s.margin; }
+    Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
+  } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v3', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v4', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
