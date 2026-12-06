@@ -239,7 +239,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-minimal .t-month { font-weight: 600; letter-spacing: 0.02em; }
 .t-minimal .t-year { font-weight: 300; }
 
-.grid { flex: 1; min-height: 0; display: flex; flex-direction: column; border-top: 0.35mm solid var(--paper-line); border-left: 0.35mm solid var(--paper-line); }
+.grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-left: 0.3mm; }
+/* outer frame drawn by the cells themselves: a container border at the slot edge was dropped by some printer drivers */
+.wd { border-top: 0.35mm solid var(--paper-line); }
+.wd:first-child, .day:nth-child(7n+1) { border-left: 0.35mm solid var(--paper-line); }
 .wd-row { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--u) * 5.53); }
 .wd { display: flex; align-items: center; justify-content: center; padding: 0 1mm; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; overflow: hidden; }
 .t-modern .wd, .t-minimal .wd { font-size: calc(var(--u) * 2); font-weight: 600; letter-spacing: 0.04em; }
