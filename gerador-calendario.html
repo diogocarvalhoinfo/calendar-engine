@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Calendário A4 &amp; A5 para Impressão e PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Kaushan+Script&family=Patrick+Hand&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style id="dynamic-page-style">
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  </style>
+  <style>
+    :root {
+      --ui-bg: #f3f4f6;
+      --ui-panel: #ffffff;
+      --ui-border: #e5e7eb;
+      --ui-text: #111827;
+      --ui-muted: #6b7280;
+      --ui-accent: #3b5bdb;
+      --ui-accent-hover: #2f49b8;
+      --ui-danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 370px;
+      flex-shrink: 0;
+      background: var(--ui-panel);
+      border-right: 1px solid var(--ui-border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .sidebar-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--ui-border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .sidebar-header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--ui-muted);
+    }
+
+    .sidebar-content {
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section {
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #374151;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ui-text);
+      font-family: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ui-accent);
+      cursor: pointer;
+    }
+
+    input[type="color"] {
+      width: 36px;
+      height: 30px;
+      padding: 2px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #e5e7eb;
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #4b5563;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--ui-text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--ui-text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-primary {
+      background: var(--ui-accent);
+      border-color: var(--ui-accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 14px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--ui-accent-hover);
+      border-color: var(--ui-accent-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 14px 12px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--ui-accent);
+      background: #eef2ff;
+    }
+
+    .dropzone strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .dropzone span {
+      font-size: 11px;
+      color: var(--ui-muted);
+    }
+
+    .preset-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .preset-thumb {
+      border: 2px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 38px;
+      padding: 0;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .preset-thumb.active {
+      border-color: var(--ui-accent);
+    }
+
+    .preset-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--ui-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .range-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .range-label span {
+      color: var(--ui-muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+
+    /* Preview Workspace */
+    .preview-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--ui-border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+      background: #f3f4f6;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .preview-stage {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      overflow: auto;
+    }
+
+    .page-slot {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Printable Calendar Sheet */
+    .calendar-page {
+      --page-w: 210mm;
+      --page-h: 297mm;
+      --page-scale: 1;
+      --sheet-pad: 10mm;
+      --banner-pct: 31%;
+      --title-color: #1e1e1e;
+      --title-shadow: 0 0 8px rgba(255,255,255,0.85), 0 1px 2px rgba(255,255,255,0.9);
+      --holiday-bg: #e4e3ea;
+      --grid-border: #2c2c2c;
+      --font-title: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Kaushan Script', 'Brush Script MT', cursive;
+      --font-day: 'Patrick Hand', 'Comic Sans MS', 'Segoe UI', sans-serif;
+
+      width: var(--page-w);
+      height: var(--page-h);
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      padding: var(--sheet-pad);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: top center;
+      user-select: none;
+    }
+
+    .calendar-page.size-a5 {
+      --page-w: 148mm;
+      --page-h: 210mm;
+      --page-scale: 0.7048;
+    }
+
+    .calendar-page.landscape.size-a4 {
+      --page-w: 297mm;
+      --page-h: 210mm;
+      --page-scale: 0.82;
+    }
+
+    .calendar-page.landscape.size-a5 {
+      --page-w: 210mm;
+      --page-h: 148mm;
+      --page-scale: 0.58;
+    }
+
+    .calendar-page.theme-modern {
+      --font-title: 'Playfair Display', Georgia, serif;
+      --font-script: 'Inter', sans-serif;
+      --font-day: 'Inter', sans-serif;
+    }
+
+    .calendar-page.theme-minimal {
+      --font-title: 'Inter', sans-serif;
+      --font-script: 'Inter', sans-serif;
+      --font-day: 'Inter', sans-serif;
+    }
+
+    .sheet-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: calc(2.5mm * var(--page-scale));
+    }
+
+    /* Banner */
+    .banner-box {
+      position: relative;
+      width: 100%;
+      height: var(--banner-pct);
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #f8fafc;
+      cursor: grab;
+    }
+
+    .banner-box:active {
+      cursor: grabbing;
+    }
+
+    .banner-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transform-origin: center center;
+    }
+
+    .banner-box.fit-contain img {
+      object-fit: contain;
+    }
+
+    .banner-fade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(255,255,255, var(--fade-alpha, 0.25)) 0%,
+        rgba(255,255,255, 0) 45%
+      );
+    }
+
+    .banner-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(3.5mm * var(--page-scale));
+      padding: 0 calc(6mm * var(--page-scale));
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      pointer-events: none;
+      color: var(--title-color);
+      text-shadow: var(--title-shadow);
+    }
+
+    .banner-month {
+      font-family: var(--font-title);
+      font-size: calc(13.8mm * var(--page-scale) * var(--title-scale, 1));
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .banner-year {
+      font-family: var(--font-title);
+      font-size: calc(12.2mm * var(--page-scale) * var(--title-scale, 1));
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .banner-below .banner-overlay {
+      position: static;
+      padding: calc(1.5mm * var(--page-scale)) calc(2mm * var(--page-scale));
+      text-shadow: none;
+    }
+
+    /* Calendar Grid */
+    .calendar-grid {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-top: 0.35mm solid var(--grid-border);
+      border-left: 0.35mm solid var(--grid-border);
+    }
+
+    .weekday-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: calc(10.5mm * var(--page-scale));
+      flex-shrink: 0;
+    }
+
+    .weekday-cell {
+      border-right: 0.35mm solid var(--grid-border);
+      border-bottom: 0.35mm solid var(--grid-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: calc(5.2mm * var(--page-scale));
+      font-weight: 400;
+      color: #1a1a1a;
+      padding: 0 1mm;
+      text-align: center;
+    }
+
+    .calendar-page.theme-modern .weekday-cell,
+    .calendar-page.theme-minimal .weekday-cell {
+      font-size: calc(3.8mm * var(--page-scale));
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .days-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(var(--week-rows, 5), 1fr);
+    }
+
+    .day-cell {
+      border-right: 0.35mm solid var(--grid-border);
+      border-bottom: 0.35mm solid var(--grid-border);
+      padding: calc(2.2mm * var(--page-scale)) calc(1.5mm * var(--page-scale));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.12s;
+      overflow: hidden;
+    }
+
+    .day-cell.empty {
+      cursor: default;
+    }
+
+    .day-cell:not(.empty):hover {
+      outline: 1.5px solid var(--ui-accent);
+      outline-offset: -1.5px;
+      z-index: 2;
+    }
+
+    .day-cell.is-highlighted {
+      background: var(--holiday-bg);
+    }
+
+    .day-num {
+      font-family: var(--font-day);
+      font-size: calc(6.2mm * var(--page-scale));
+      line-height: 1.1;
+      color: #1a1a1a;
+      font-weight: 400;
+    }
+
+    .calendar-page.theme-modern .day-num,
+    .calendar-page.theme-minimal .day-num {
+      font-size: calc(5.2mm * var(--page-scale));
+      font-weight: 500;
+    }
+
+    .day-note {
+      margin-top: calc(1.8mm * var(--page-scale));
+      font-family: var(--font-script);
+      font-size: calc(3.2mm * var(--page-scale));
+      line-height: 1.2;
+      color: #1f1f1f;
+      text-align: center;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .calendar-page.theme-modern .day-note,
+    .calendar-page.theme-minimal .day-note {
+      font-size: calc(2.7mm * var(--page-scale));
+      font-weight: 500;
+    }
+
+    /* Modal for Day Editing */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-card h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--ui-border);
+      }
+    }
+
+    /* Print / Save to PDF Styles */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .sidebar,
+      .preview-toolbar,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+
+      .app-shell,
+      .preview-area,
+      .preview-stage {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: none !important;
+      }
+
+      .page-slot {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page-slot:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .calendar-page {
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+
+      .calendar-page.size-a4:not(.landscape) {
+        width: 210mm !important;
+        height: 296.8mm !important;
+      }
+
+      .calendar-page.size-a5:not(.landscape) {
+        width: 148mm !important;
+        height: 209.8mm !important;
+      }
+
+      .calendar-page.size-a4.landscape {
+        width: 297mm !important;
+        height: 209.8mm !important;
+      }
+
+      .calendar-page.size-a5.landscape {
+        width: 210mm !important;
+        height: 147.8mm !important;
+      }
+
+      .day-cell:not(.empty):hover {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Painel de Controle -->
+    <aside class="sidebar no-print">
+      <div class="sidebar-header">
+        <h1>Gerador de Calendário</h1>
+        <p>Personalize A4 ou A5, troque a imagem e salve em PDF.</p>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Botão principal de impressão/PDF -->
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button type="button" class="btn btn-primary" id="btnPrint">
+            🖨️ Salvar PDF / Imprimir
+          </button>
+          <p class="hint">
+            Na janela de impressão: escolha <strong>Salvar como PDF</strong>, <strong>Margens: Nenhuma</strong> e ative <strong>Gráficos de segundo plano</strong>.
+          </p>
+        </div>
+
+        <!-- Formato da Folha -->
+        <div class="section">
+          <p class="section-title">1. Tamanho da Folha</p>
+          <div class="segmented" id="paperSizeToggle">
+            <button type="button" data-size="a4" class="active">A4 (210 × 297 mm)</button>
+            <button type="button" data-size="a5">A5 (148 × 210 mm)</button>
+          </div>
+          <div class="segmented" id="orientationToggle">
+            <button type="button" data-orientation="portrait" class="active">Retrato (Vertical)</button>
+            <button type="button" data-orientation="landscape">Paisagem (Horizontal)</button>
+          </div>
+          <div class="col">
+            <div class="range-label">
+              <label for="pageMargin">Margem da folha</label>
+              <span id="pageMarginVal">10 mm</span>
+            </div>
+            <input type="range" id="pageMargin" min="4" max="18" step="1" value="10" />
+          </div>
+        </div>
+
+        <!-- Mês e Ano -->
+        <div class="section">
+          <p class="section-title">2. Período e Semana</p>
+          <div class="segmented" id="modeToggle">
+            <button type="button" data-mode="single" class="active">1 Mês</button>
+            <button type="button" data-mode="year">Ano Completo (12)</button>
+          </div>
+          <div class="row">
+            <div class="col" id="monthSelectWrap">
+              <label for="monthSelect">Mês</label>
+              <select id="monthSelect"></select>
+            </div>
+            <div class="col" style="max-width: 105px;">
+              <label for="yearInput">Ano</label>
+              <input type="number" id="yearInput" min="1900" max="2100" value="2027" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <label for="weekStart">Semana começa em</label>
+              <select id="weekStart">
+                <option value="1" selected>Segunda-feira</option>
+                <option value="0">Domingo</option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="holidayCountry">Feriados</label>
+              <select id="holidayCountry">
+                <option value="BR" selected>Brasil</option>
+                <option value="PT">Portugal</option>
+                <option value="NONE">Sem feriados</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagem do Topo -->
+        <div class="section">
+          <p class="section-title">
+            <span>3. Imagem do Calendário</span>
+            <span id="editingMonthBadge" style="font-weight:500; text-transform:none; color:#4f46e5;"></span>
+          </p>
+
+          <div class="col" id="targetMonthWrap" style="display:none;">
+            <label for="targetMonthSelect">Alterar imagem do mês:</label>
+            <div class="row">
+              <select id="targetMonthSelect"></select>
+              <button type="button" class="btn btn-sm" id="btnApplyAllImages" title="Usar esta imagem em todos os 12 meses">Aplicar a todos</button>
+            </div>
+          </div>
+
+          <div class="dropzone" id="imageDropzone">
+            <strong>Clique para escolher uma imagem</strong>
+            <span>ou arraste aqui / cole com Ctrl+V (JPG, PNG, WEBP)</span>
+            <input type="file" id="imageFileInput" accept="image/*" hidden />
+          </div>
+
+          <div class="col">
+            <label>Modelos rápidos integrados</label>
+            <div class="preset-thumbs" id="presetThumbs"></div>
+          </div>
+
+          <div class="row">
+            <input type="text" id="imageUrlInput" placeholder="Ou cole URL de imagem..." />
+            <button type="button" class="btn btn-sm" id="btnLoadUrl">Usar</button>
+          </div>
+
+          <div class="col">
+            <div class="range-label">
+              <label for="bannerHeight">Altura da imagem</label>
+              <span id="bannerHeightVal">31%</span>
+            </div>
+            <input type="range" id="bannerHeight" min="20" max="46" step="1" value="31" />
+          </div>
+
+          <div class="col">
+            <div class="range-label">
+              <label for="imgZoom">Zoom da imagem</label>
+              <span id="imgZoomVal">100%</span>
+            </div>
+            <input type="range" id="imgZoom" min="100" max="240" step="2" value="100" />
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <div class="range-label">
+                <label for="imgPosX">Posição H</label>
+                <span id="imgPosXVal">50%</span>
+              </div>
+              <input type="range" id="imgPosX" min="0" max="100" step="1" value="50" />
+            </div>
+            <div class="col">
+              <div class="range-label">
+                <label for="imgPosY">Posição V</label>
+                <span id="imgPosYVal">50%</span>
+              </div>
+              <input type="range" id="imgPosY" min="0" max="100" step="1" value="50" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label for="imgFit">Enquadramento</label>
+              <select id="imgFit">
+                <option value="cover" selected>Preencher (cortar sobras)</option>
+                <option value="contain">Mostrar inteira</option>
+              </select>
+            </div>
+            <div class="col" style="justify-content:flex-end; padding-top:16px;">
+              <button type="button" class="btn btn-sm" id="btnResetImagePos">Centralizar</button>
+            </div>
+          </div>
+          <p class="hint">Dica: você também pode arrastar a imagem diretamente na folha ao lado.</p>
+        </div>
+
+        <!-- Aparência & Texto -->
+        <div class="section">
+          <p class="section-title">4. Tipografia e Cores</p>
+          <div class="row">
+            <div class="col">
+              <label for="themeSelect">Estilo de fontes</label>
+              <select id="themeSelect">
+                <option value="floral" selected>Clássico Floral (Referência)</option>
+                <option value="modern">Editorial Moderno</option>
+                <option value="minimal">Minimalista Limpo</option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="titlePlacement">Texto Mês/Ano</label>
+              <select id="titlePlacement">
+                <option value="overlay" selected>Sobre a imagem</option>
+                <option value="below">Abaixo da imagem</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <div class="range-label">
+                <label for="titleScale">Tamanho Mês/Ano</label>
+                <span id="titleScaleVal">100%</span>
+              </div>
+              <input type="range" id="titleScale" min="65" max="140" step="5" value="100" />
+            </div>
+            <div class="col" style="max-width: 72px; align-items:center;">
+              <label for="titleColor">Texto</label>
+              <input type="color" id="titleColor" value="#1e1e1e" />
+            </div>
+            <div class="col" style="max-width: 72px; align-items:center;">
+              <label for="holidayColor">Feriado</label>
+              <input type="color" id="holidayColor" value="#e4e3ea" />
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="range-label">
+              <label for="fadeAlpha">Suavizar base da imagem (leitura)</label>
+              <span id="fadeAlphaVal">25%</span>
+            </div>
+            <input type="range" id="fadeAlpha" min="0" max="80" step="5" value="25" />
+          </div>
+        </div>
+
+        <p class="hint">
+          Clique em qualquer dia do calendário na prévia para adicionar notas, aniversários ou mudar o destaque.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Área de Visualização -->
+    <main class="preview-area">
+      <div class="preview-toolbar no-print">
+        <div class="preview-badge" id="statusBadge">
+          Folha: A4 Retrato (210 × 297 mm) • Janeiro 2027
+        </div>
+        <div class="zoom-controls">
+          <label for="previewZoom">Zoom na tela:</label>
+          <input type="range" id="previewZoom" min="35" max="125" step="5" value="75" style="width:120px;" />
+          <span id="previewZoomVal" style="min-width:38px;">75%</span>
+          <button type="button" class="btn btn-sm" id="btnFitScreen">Ajustar</button>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="previewStage"></div>
+    </main>
+  </div>
+
+  <!-- Modal Editar Dia -->
+  <div class="modal-backdrop no-print" id="dayModal">
+    <div class="modal-card">
+      <h3 id="dayModalTitle">Editar dia</h3>
+      <div class="col">
+        <label for="dayNoteInput">Texto / Feriado / Lembrete</label>
+        <input type="text" id="dayNoteInput" placeholder="Ex: Ano Novo, Aniversário..." maxlength="40" />
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="dayHighlightInput" />
+        Destacar célula com cor de fundo
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="btnDayReset">Restaurar padrão</button>
+        <button type="button" class="btn btn-sm" id="btnDayCancel">Cancelar</button>
+        <button type="button" class="btn btn-sm btn-primary" style="width:auto;" id="btnDaySave">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MONTHS_PT = [
+        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+      ];
+
+      const WEEKDAYS_MON = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+      const WEEKDAYS_SUN = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+      // Ilustrações SVG integradas (funcionam 100% offline)
+      function svgToDataUri(svg) {
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+      }
+
+      const PRESET_IMAGES = [
+        {
+          id: 'floral-blue',
+          name: 'Floral Aquarela Azul',
+          src: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+              <defs>
+                <radialGradient id="wash1" cx="25%" cy="35%" r="55%">
+                  <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="wash2" cx="72%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="wash3" cx="50%" cy="70%" r="45%">
+                  <stop offset="0%" stop-color="#dcfce7" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="420" fill="#fbfaf7"/>
+              <rect width="1200" height="420" fill="url(#wash1)"/>
+              <rect width="1200" height="420" fill="url(#wash2)"/>
+              <rect width="1200" height="420" fill="url(#wash3)"/>
+
+              <!-- Foliage stems -->
+              <g stroke="#5b7a53" stroke-width="3" fill="none" opacity="0.85">
+                <path d="M120 420 Q165 260 220 90"/>
+                <path d="M180 420 Q130 280 75 150"/>
+                <path d="M460 420 Q450 250 480 65"/>
+                <path d="M680 420 Q720 260 760 80"/>
+                <path d="M840 420 Q890 250 930 70"/>
+                <path d="M1040 420 Q1000 280 1070 110"/>
+              </g>
+
+              <!-- Eucalyptus leaves -->
+              <g fill="#7fa374" opacity="0.78">
+                <ellipse cx="145" cy="145" rx="34" ry="24" transform="rotate(-25 145 145)"/>
+                <ellipse cx="215" cy="110" rx="30" ry="22" transform="rotate(15 215 110)"/>
+                <ellipse cx="110" cy="215" rx="32" ry="22" transform="rotate(-35 110 215)"/>
+                <ellipse cx="205" cy="210" rx="28" ry="20" transform="rotate(28 205 210)"/>
+                <ellipse cx="310" cy="360" rx="30" ry="18" transform="rotate(-20 310 360)"/>
+                <ellipse cx="970" cy="300" rx="28" ry="18" transform="rotate(22 970 300)"/>
+                <ellipse cx="1095" cy="180" rx="32" ry="20" transform="rotate(35 1095 180)"/>
+              </g>
+
+              <!-- Blue Hydrangea Cluster -->
+              <g transform="translate(615,245)">
+                <g fill="#6096dc" opacity="0.9">
+                  <circle cx="-48" cy="-42" r="24"/><circle cx="-12" cy="-58" r="26"/>
+                  <circle cx="28" cy="-46" r="24"/><circle cx="-64" cy="-5" r="25"/>
+                  <circle cx="-22" cy="-12" r="28"/><circle cx="20" cy="-10" r="27"/>
+                  <circle cx="58" cy="-6" r="23"/><circle cx="-44" cy="34" r="26"/>
+                  <circle cx="-4" cy="36" r="28"/><circle cx="38" cy="34" r="25"/>
+                  <circle cx="-18" cy="72" r="24"/><circle cx="22" cy="74" r="22"/>
+                </g>
+                <g fill="#93c5fd" opacity="0.85">
+                  <circle cx="-32" cy="-26" r="16"/><circle cx="10" cy="-34" r="17"/>
+                  <circle cx="-46" cy="14" r="16"/><circle cx="2" cy="12" r="18"/>
+                  <circle cx="44" cy="14" r="15"/><circle cx="-16" cy="52" r="16"/>
+                </g>
+                <g fill="#1d4ed8" opacity="0.35">
+                  <circle cx="-22" cy="-12" r="4"/><circle cx="20" cy="-10" r="4"/>
+                  <circle cx="-4" cy="36" r="4"/><circle cx="-48" cy="-42" r="4"/>
+                </g>
+              </g>
+
+              <!-- Lavender Spikes -->
+              <g fill="#7c6ab8" opacity="0.88">
+                <ellipse cx="755" cy="95" rx="10" ry="15" transform="rotate(-15 755 95)"/>
+                <ellipse cx="745" cy="128" rx="11" ry="15" transform="rotate(15 745 128)"/>
+                <ellipse cx="732" cy="160" rx="11" ry="15" transform="rotate(-10 732 160)"/>
+                <ellipse cx="722" cy="195" rx="12" ry="16" transform="rotate(12 722 195)"/>
+                <ellipse cx="928" cy="88" rx="10" ry="15" transform="rotate(12 928 88)"/>
+                <ellipse cx="916" cy="120" rx="11" ry="15" transform="rotate(-12 916 120)"/>
+                <ellipse cx="902" cy="155" rx="11" ry="16" transform="rotate(14 902 155)"/>
+                <ellipse cx="890" cy="190" rx="12" ry="16" transform="rotate(-10 890 190)"/>
+              </g>
+
+              <!-- White Daisies -->
+              <g id="daisy1" transform="translate(365,165)">
+                <g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5">
+                  <ellipse cx="0" cy="-48" rx="13" ry="34"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(30)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(120)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(150)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(210)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(240)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(270)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(300)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(330)"/>
+                </g>
+                <circle cx="0" cy="0" r="22" fill="#f59e0b"/>
+                <circle cx="-4" cy="-4" r="14" fill="#fbbf24"/>
+              </g>
+
+              <use href="#daisy1" transform="translate(465,60) scale(0.88)"/>
+              <use href="#daisy1" transform="translate(650,25) scale(0.75)"/>
+              <use href="#daisy1" transform="translate(-120,175) scale(0.82)"/>
+
+              <!-- Blue small side flowers -->
+              <g transform="translate(75,260)" opacity="0.88">
+                <g fill="#93c5fd">
+                  <circle cx="0" cy="-24" r="18"/><circle cx="23" cy="-8" r="18"/>
+                  <circle cx="14" cy="19" r="18"/><circle cx="-14" cy="19" r="18"/>
+                  <circle cx="-23" cy="-8" r="18"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="#facc15"/>
+              </g>
+              <g transform="translate(1055,105) scale(0.85)" opacity="0.85">
+                <g fill="#93c5fd">
+                  <circle cx="0" cy="-24" r="18"/><circle cx="23" cy="-8" r="18"/>
+                  <circle cx="14" cy="19" r="18"/><circle cx="-14" cy="19" r="18"/>
+                  <circle cx="-23" cy="-8" r="18"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="#facc15"/>
+              </g>
+            </svg>
+          `)
+        },
+        {
+          id: 'botanical-sage',
+          name: 'Botânico Verde Sálvia',
+          src: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+              <defs>
+                <linearGradient id="bgSage" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f4f7f2"/>
+                  <stop offset="100%" stop-color="#e7efe4"/>
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="420" fill="url(#bgSage)"/>
+              <g stroke="#52734d" stroke-width="3.5" fill="none">
+                <path d="M90 0 Q180 180 280 340"/>
+                <path d="M1110 0 Q1000 180 910 350"/>
+                <path d="M560 0 Q600 150 580 310"/>
+              </g>
+              <g fill="#84a98c" opacity="0.78">
+                <ellipse cx="140" cy="95" rx="45" ry="22" transform="rotate(28 140 95)"/>
+                <ellipse cx="195" cy="175" rx="48" ry="24" transform="rotate(-22 195 175)"/>
+                <ellipse cx="250" cy="255" rx="42" ry="20" transform="rotate(25 250 255)"/>
+                <ellipse cx="1050" cy="95" rx="45" ry="22" transform="rotate(-28 1050 95)"/>
+                <ellipse cx="995" cy="180" rx="48" ry="24" transform="rotate(22 995 180)"/>
+                <ellipse cx="940" cy="260" rx="42" ry="20" transform="rotate(-25 940 260)"/>
+                <ellipse cx="585" cy="90" rx="36" ry="18" transform="rotate(30 585 90)"/>
+                <ellipse cx="555" cy="165" rx="38" ry="18" transform="rotate(-30 555 165)"/>
+                <ellipse cx="600" cy="235" rx="35" ry="17" transform="rotate(25 600 235)"/>
+              </g>
+              <g fill="#cad2c5" opacity="0.65">
+                <circle cx="380" cy="130" r="55"/><circle cx="780" cy="120" r="65"/>
+              </g>
+            </svg>
+          `)
+        },
+        {
+          id: 'sunset-warm',
+          name: 'Aquarela Terracota',
+          src: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+              <defs>
+                <linearGradient id="warmBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff5eb"/>
+                  <stop offset="50%" stop-color="#fde8d7"/>
+                  <stop offset="100%" stop-color="#f9d5c0"/>
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="420" fill="url(#warmBg)"/>
+              <circle cx="600" cy="210" r="145" fill="#e07a5f" opacity="0.28"/>
+              <circle cx="330" cy="130" r="110" fill="#f2cc8f" opacity="0.35"/>
+              <circle cx="880" cy="150" r="120" fill="#d4a373" opacity="0.28"/>
+              <path d="M0 310 Q320 230 620 295 T1200 265 L1200 420 L0 420 Z" fill="#e07a5f" opacity="0.16"/>
+              <path d="M0 350 Q420 290 780 345 T1200 320 L1200 420 L0 420 Z" fill="#3d405b" opacity="0.08"/>
+            </svg>
+          `)
+        },
+        {
+          id: 'minimal-clean',
+          name: 'Branco Minimalista',
+          src: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+              <rect width="1200" height="420" fill="#f8fafc"/>
+              <line x1="60" y1="320" x2="1140" y2="320" stroke="#cbd5e1" stroke-width="2"/>
+            </svg>
+          `)
+        }
+      ];
+
+      // Estado da aplicação
+      const state = {
+        paperSize: 'a4',
+        orientation: 'portrait',
+        pageMargin: 10,
+        mode: 'single', // 'single' | 'year'
+        year: 2027,
+        month: 0, // 0..11
+        editingImageMonth: 0,
+        weekStart: 1, // 1 = Segunda, 0 = Domingo
+        holidayCountry: 'BR',
+        bannerHeight: 31,
+        theme: 'floral',
+        titlePlacement: 'overlay',
+        titleScale: 100,
+        titleColor: '#1e1e1e',
+        holidayColor: '#e4e3ea',
+        fadeAlpha: 25,
+        previewZoom: 75,
+        // Por mês: { src, zoom, posX, posY, fit }
+        monthImages: Array.from({ length: 12 }, () => ({
+          src: PRESET_IMAGES[0].src,
+          zoom: 100,
+          posX: 50,
+          posY: 50,
+          fit: 'cover'
+        })),
+        // Notas personalizadas: { "YYYY-MM-DD": { note: string, highlight: boolean } }
+        customDays: {}
+      };
+
+      // Cálculo da Páscoa (Algoritmo gregoriano anônimo)
+      function getEasterDate(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31) - 1; // 0-based
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(year, month, day);
+      }
+
+      function addDays(date, days) {
+        const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+        return d;
+      }
+
+      function dateKey(year, month, day) {
+        const mm = String(month + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        return `${year}-${mm}-${dd}`;
+      }
+
+      function getHolidaysForYear(year, country) {
+        const map = {};
+        if (country === 'NONE') return map;
+
+        const put = (m, d, label) => {
+          map[dateKey(year, m, d)] = label;
+        };
+
+        const easter = getEasterDate(year);
+        const goodFriday = addDays(easter, -2);
+        const corpusChristi = addDays(easter, 60);
+
+        if (country === 'BR') {
+          put(0, 1, 'Ano Novo');
+          put(goodFriday.getMonth(), goodFriday.getDate(), 'Sexta-feira Santa');
+          put(easter.getMonth(), easter.getDate(), 'Páscoa');
+          put(3, 21, 'Tiradentes');
+          put(4, 1, 'Dia do Trabalho');
+          put(corpusChristi.getMonth(), corpusChristi.getDate(), 'Corpus Christi');
+          put(8, 7, 'Independência');
+          put(9, 12, 'N. Sra. Aparecida');
+          put(10, 2, 'Finados');
+          put(10, 15, 'Procl. República');
+          put(10, 20, 'Consc. Negra');
+          put(11, 25, 'Natal');
+        } else if (country === 'PT') {
+          put(0, 1, 'Ano Novo');
+          put(goodFriday.getMonth(), goodFriday.getDate(), 'Sexta-feira Santa');
+          put(easter.getMonth(), easter.getDate(), 'Páscoa');
+          put(3, 25, 'Dia da Liberdade');
+          put(4, 1, 'Dia do Trabalhador');
+          put(corpusChristi.getMonth(), corpusChristi.getDate(), 'Corpo de Deus');
+          put(5, 10, 'Dia de Portugal');
+          put(7, 15, 'Assunção de Maria');
+          put(9, 5, 'Impl. República');
+          put(10, 1, 'Todos os Santos');
+          put(11, 1, 'Restauração');
+          put(11, 8, 'Imac. Conceição');
+          put(11, 25, 'Natal');
+        }
+        return map;
+      }
+
+      // Elementos DOM
+      const els = {
+        dynamicPageStyle: document.getElementById('dynamic-page-style'),
+        paperSizeToggle: document.getElementById('paperSizeToggle'),
+        orientationToggle: document.getElementById('orientationToggle'),
+        pageMargin: document.getElementById('pageMargin'),
+        pageMarginVal: document.getElementById('pageMarginVal'),
+        modeToggle: document.getElementById('modeToggle'),
+        monthSelectWrap: document.getElementById('monthSelectWrap'),
+        monthSelect: document.getElementById('monthSelect'),
+        yearInput: document.getElementById('yearInput'),
+        weekStart: document.getElementById('weekStart'),
+        holidayCountry: document.getElementById('holidayCountry'),
+        targetMonthWrap: document.getElementById('targetMonthWrap'),
+        targetMonthSelect: document.getElementById('targetMonthSelect'),
+        editingMonthBadge: document.getElementById('editingMonthBadge'),
+        btnApplyAllImages: document.getElementById('btnApplyAllImages'),
+        imageDropzone: document.getElementById('imageDropzone'),
+        imageFileInput: document.getElementById('imageFileInput'),
+        presetThumbs: document.getElementById('presetThumbs'),
+        imageUrlInput: document.getElementById('imageUrlInput'),
+        btnLoadUrl: document.getElementById('btnLoadUrl'),
+        bannerHeight: document.getElementById('bannerHeight'),
+        bannerHeightVal: document.getElementById('bannerHeightVal'),
+        imgZoom: document.getElementById('imgZoom'),
+        imgZoomVal: document.getElementById('imgZoomVal'),
+        imgPosX: document.getElementById('imgPosX'),
+        imgPosXVal: document.getElementById('imgPosXVal'),
+        imgPosY: document.getElementById('imgPosY'),
+        imgPosYVal: document.getElementById('imgPosYVal'),
+        imgFit: document.getElementById('imgFit'),
+        btnResetImagePos: document.getElementById('btnResetImagePos'),
+        themeSelect: document.getElementById('themeSelect'),
+        titlePlacement: document.getElementById('titlePlacement'),
+        titleScale: document.getElementById('titleScale'),
+        titleScaleVal: document.getElementById('titleScaleVal'),
+        titleColor: document.getElementById('titleColor'),
+        holidayColor: document.getElementById('holidayColor'),
+        fadeAlpha: document.getElementById('fadeAlpha'),
+        fadeAlphaVal: document.getElementById('fadeAlphaVal'),
+        previewZoom: document.getElementById('previewZoom'),
+        previewZoomVal: document.getElementById('previewZoomVal'),
+        btnFitScreen: document.getElementById('btnFitScreen'),
+        previewStage: document.getElementById('previewStage'),
+        statusBadge: document.getElementById('statusBadge'),
+        btnPrint: document.getElementById('btnPrint'),
+        dayModal: document.getElementById('dayModal'),
+        dayModalTitle: document.getElementById('dayModalTitle'),
+        dayNoteInput: document.getElementById('dayNoteInput'),
+        dayHighlightInput: document.getElementById('dayHighlightInput'),
+        btnDayReset: document.getElementById('btnDayReset'),
+        btnDayCancel: document.getElementById('btnDayCancel'),
+        btnDaySave: document.getElementById('btnDaySave')
+      };
+
+      let modalTarget = null; // { year, month, day }
+
+      function initSelects() {
+        MONTHS_PT.forEach((name, idx) => {
+          const opt1 = document.createElement('option');
+          opt1.value = idx;
+          opt1.textContent = name;
+          els.monthSelect.appendChild(opt1);
+
+          const opt2 = document.createElement('option');
+          opt2.value = idx;
+          opt2.textContent = name;
+          els.targetMonthSelect.appendChild(opt2);
+        });
+
+        PRESET_IMAGES.forEach((preset) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-thumb';
+          btn.title = preset.name;
+          btn.dataset.presetId = preset.id;
+          const img = document.createElement('img');
+          img.src = preset.src;
+          img.alt = preset.name;
+          btn.appendChild(img);
+          btn.addEventListener('click', () => {
+            setImageForActiveMonth(preset.src);
+          });
+          els.presetThumbs.appendChild(btn);
+        });
+      }
+
+      function getActiveImageMonthIndex() {
+        return state.mode === 'single' ? state.month : state.editingImageMonth;
+      }
+
+      function syncImageControlsFromState() {
+        const mIdx = getActiveImageMonthIndex();
+        const imgCfg = state.monthImages[mIdx];
+        els.imgZoom.value = imgCfg.zoom;
+        els.imgZoomVal.textContent = imgCfg.zoom + '%';
+        els.imgPosX.value = imgCfg.posX;
+        els.imgPosXVal.textContent = imgCfg.posX + '%';
+        els.imgPosY.value = imgCfg.posY;
+        els.imgPosYVal.textContent = imgCfg.posY + '%';
+        els.imgFit.value = imgCfg.fit;
+        els.targetMonthSelect.value = String(mIdx);
+        els.editingMonthBadge.textContent = state.mode === 'year' ? MONTHS_PT[mIdx] : '';
+
+        Array.from(els.presetThumbs.children).forEach((btn) => {
+          const preset = PRESET_IMAGES.find((p) => p.id === btn.dataset.presetId);
+          btn.classList.toggle('active', preset && preset.src === imgCfg.src);
+        });
+      }
+
+      function setImageForActiveMonth(src) {
+        const mIdx = getActiveImageMonthIndex();
+        state.monthImages[mIdx].src = src;
+        syncImageControlsFromState();
+        render();
+      }
+
+      function handleFileUpload(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          if (e.target && typeof e.target.result === 'string') {
+            setImageForActiveMonth(e.target.result);
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function updatePrintPageRule() {
+        const sizeLabel = state.paperSize.toUpperCase();
+        els.dynamicPageStyle.textContent = `@page { size: ${sizeLabel} ${state.orientation}; margin: 0; }`;
+      }
+
+      function getPageDimensionsMm() {
+        const base = state.paperSize === 'a4' ? { w: 210, h: 297 } : { w: 148, h: 210 };
+        return state.orientation === 'portrait'
+          ? base
+          : { w: base.h, h: base.w };
+      }
+
+      function renderCalendarPage(year, monthIdx, holidays) {
+        const imgCfg = state.monthImages[monthIdx];
+        const dims = getPageDimensionsMm();
+        const zoomFactor = state.previewZoom / 100;
+
+        // Slot dimensiona o espaço real na tela após o CSS transform: scale(...)
+        const slot = document.createElement('div');
+        slot.className = 'page-slot';
+        slot.style.width = `calc(${dims.w}mm * ${zoomFactor})`;
+        slot.style.height = `calc(${dims.h}mm * ${zoomFactor})`;
+
+        const page = document.createElement('div');
+        page.className = `calendar-page size-${state.paperSize} ${state.orientation} theme-${state.theme}`;
+        if (state.titlePlacement === 'below') {
+          page.classList.add('banner-below');
+        }
+        page.style.transform = `scale(${zoomFactor})`;
+        page.style.setProperty('--sheet-pad', `${state.pageMargin}mm`);
+        page.style.setProperty('--banner-pct', `${state.bannerHeight}%`);
+        page.style.setProperty('--title-color', state.titleColor);
+        page.style.setProperty('--title-scale', String(state.titleScale / 100));
+        page.style.setProperty('--holiday-bg', state.holidayColor);
+        page.style.setProperty('--fade-alpha', String(state.fadeAlpha / 100));
+        const hex = state.titleColor.replace('#', '');
+        const r = parseInt(hex.slice(0, 2), 16) || 0;
+        const g = parseInt(hex.slice(2, 4), 16) || 0;
+        const b = parseInt(hex.slice(4, 6), 16) || 0;
+        const isLightText = (0.299 * r + 0.587 * g + 0.114 * b) > 160;
+        page.style.setProperty(
+          '--title-shadow',
+          isLightText
+            ? '0 1px 6px rgba(0,0,0,0.5)'
+            : '0 0 8px rgba(255,255,255,0.85), 0 1px 2px rgba(255,255,255,0.9)'
+        );
+
+        const inner = document.createElement('div');
+        inner.className = 'sheet-inner';
+
+        // Banner
+        const banner = document.createElement('div');
+        banner.className = 'banner-box' + (imgCfg.fit === 'contain' ? ' fit-contain' : '');
+        banner.title = 'Arraste para reposicionar, solte uma imagem aqui ou dê duplo clique para trocar';
+
+        // Permitir soltar arquivo de imagem diretamente sobre a folha
+        banner.addEventListener('dragover', (ev) => {
+          ev.preventDefault();
+          banner.style.outline = '2px dashed #3b5bdb';
+        });
+        banner.addEventListener('dragleave', () => {
+          banner.style.outline = '';
+        });
+        banner.addEventListener('drop', (ev) => {
+          ev.preventDefault();
+          banner.style.outline = '';
+          if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+            state.editingImageMonth = monthIdx;
+            syncImageControlsFromState();
+            handleFileUpload(ev.dataTransfer.files[0]);
+          }
+        });
+        banner.addEventListener('dblclick', () => {
+          state.editingImageMonth = monthIdx;
+          syncImageControlsFromState();
+          els.imageFileInput.click();
+        });
+
+        const img = document.createElement('img');
+        img.src = imgCfg.src;
+        img.alt = MONTHS_PT[monthIdx];
+        img.style.objectPosition = `${imgCfg.posX}% ${imgCfg.posY}%`;
+        img.style.transform = `scale(${imgCfg.zoom / 100})`;
+        banner.appendChild(img);
+
+        if (state.titlePlacement === 'overlay' && state.fadeAlpha > 0) {
+          const fade = document.createElement('div');
+          fade.className = 'banner-fade';
+          banner.appendChild(fade);
+        }
+
+        // Arrastar imagem diretamente no banner
+        banner.addEventListener('pointerdown', (ev) => {
+          if (ev.button !== 0) return;
+          state.editingImageMonth = monthIdx;
+          syncImageControlsFromState();
+
+          const startX = ev.clientX;
+          const startY = ev.clientY;
+          const origX = imgCfg.posX;
+          const origY = imgCfg.posY;
+          banner.setPointerCapture(ev.pointerId);
+
+          const onMove = (moveEv) => {
+            const dx = moveEv.clientX - startX;
+            const dy = moveEv.clientY - startY;
+            imgCfg.posX = Math.max(0, Math.min(100, Math.round(origX - dx * 0.25)));
+            imgCfg.posY = Math.max(0, Math.min(100, Math.round(origY - dy * 0.25)));
+            img.style.objectPosition = `${imgCfg.posX}% ${imgCfg.posY}%`;
+            if (getActiveImageMonthIndex() === monthIdx) {
+              els.imgPosX.value = imgCfg.posX;
+              els.imgPosXVal.textContent = imgCfg.posX + '%';
+              els.imgPosY.value = imgCfg.posY;
+              els.imgPosYVal.textContent = imgCfg.posY + '%';
+            }
+          };
+
+          const onUp = () => {
+            banner.removeEventListener('pointermove', onMove);
+            banner.removeEventListener('pointerup', onUp);
+          };
+
+          banner.addEventListener('pointermove', onMove);
+          banner.addEventListener('pointerup', onUp);
+        });
+
+        const overlay = document.createElement('div');
+        overlay.className = 'banner-overlay';
+        const monthSpan = document.createElement('span');
+        monthSpan.className = 'banner-month';
+        monthSpan.textContent = MONTHS_PT[monthIdx].toUpperCase();
+        const yearSpan = document.createElement('span');
+        yearSpan.className = 'banner-year';
+        yearSpan.textContent = String(year);
+        overlay.appendChild(monthSpan);
+        overlay.appendChild(yearSpan);
+
+        if (state.titlePlacement === 'overlay') {
+          banner.appendChild(overlay);
+          inner.appendChild(banner);
+        } else {
+          inner.appendChild(banner);
+          inner.appendChild(overlay);
+        }
+
+        // Grade do calendário
+        const grid = document.createElement('div');
+        grid.className = 'calendar-grid';
+
+        const weekdayRow = document.createElement('div');
+        weekdayRow.className = 'weekday-row';
+        const weekdayNames = state.weekStart === 1 ? WEEKDAYS_MON : WEEKDAYS_SUN;
+        weekdayNames.forEach((w) => {
+          const cell = document.createElement('div');
+          cell.className = 'weekday-cell';
+          cell.textContent = w;
+          weekdayRow.appendChild(cell);
+        });
+        grid.appendChild(weekdayRow);
+
+        const firstDay = new Date(year, monthIdx, 1).getDay(); // 0=Dom..6=Sab
+        const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+        const leadingBlanks = state.weekStart === 1 ? (firstDay + 6) % 7 : firstDay;
+        const totalCells = leadingBlanks + daysInMonth;
+        const weekRows = Math.ceil(totalCells / 7);
+        const gridSlots = weekRows * 7;
+
+        const daysGrid = document.createElement('div');
+        daysGrid.className = 'days-grid';
+        daysGrid.style.setProperty('--week-rows', String(weekRows));
+
+        for (let i = 0; i < gridSlots; i++) {
+          const dayNum = i - leadingBlanks + 1;
+          const cell = document.createElement('div');
+
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            cell.className = 'day-cell empty';
+            daysGrid.appendChild(cell);
+            continue;
+          }
+
+          const key = dateKey(year, monthIdx, dayNum);
+          const autoHoliday = holidays[key] || '';
+          const custom = state.customDays[key];
+          const noteText = custom ? custom.note : autoHoliday;
+          const isHighlighted = custom ? custom.highlight : Boolean(autoHoliday);
+
+          cell.className = 'day-cell' + (isHighlighted ? ' is-highlighted' : '');
+          cell.title = 'Clique para editar anotação ou destaque';
+
+          const numEl = document.createElement('div');
+          numEl.className = 'day-num';
+          numEl.textContent = String(dayNum);
+          cell.appendChild(numEl);
+
+          if (noteText) {
+            const noteEl = document.createElement('div');
+            noteEl.className = 'day-note';
+            noteEl.textContent = noteText;
+            cell.appendChild(noteEl);
+          }
+
+          cell.addEventListener('click', () => openDayModal(year, monthIdx, dayNum, autoHoliday));
+          daysGrid.appendChild(cell);
+        }
+
+        grid.appendChild(daysGrid);
+        inner.appendChild(grid);
+        page.appendChild(inner);
+        slot.appendChild(page);
+        return slot;
+      }
+
+      function openDayModal(year, monthIdx, dayNum, autoHoliday) {
+        modalTarget = { year, monthIdx, dayNum, autoHoliday };
+        const key = dateKey(year, monthIdx, dayNum);
+        const custom = state.customDays[key];
+        els.dayModalTitle.textContent = `${dayNum} de ${MONTHS_PT[monthIdx]} de ${year}`;
+        els.dayNoteInput.value = custom ? custom.note : autoHoliday;
+        els.dayHighlightInput.checked = custom ? custom.highlight : Boolean(autoHoliday);
+        els.dayModal.classList.add('open');
+        els.dayNoteInput.focus();
+      }
+
+      function closeDayModal() {
+        els.dayModal.classList.remove('open');
+        modalTarget = null;
+      }
+
+      function render() {
+        updatePrintPageRule();
+        const holidays = getHolidaysForYear(state.year, state.holidayCountry);
+        els.previewStage.innerHTML = '';
+
+        if (state.mode === 'single') {
+          els.previewStage.appendChild(renderCalendarPage(state.year, state.month, holidays));
+        } else {
+          for (let m = 0; m < 12; m++) {
+            els.previewStage.appendChild(renderCalendarPage(state.year, m, holidays));
+          }
+        }
+
+        const dims = getPageDimensionsMm();
+        const periodLabel = state.mode === 'single'
+          ? `${MONTHS_PT[state.month]} ${state.year}`
+          : `Ano completo ${state.year} (12 páginas)`;
+        const orientLabel = state.orientation === 'portrait' ? 'Retrato' : 'Paisagem';
+        els.statusBadge.textContent = `Folha: ${state.paperSize.toUpperCase()} ${orientLabel} (${dims.w} × ${dims.h} mm) • ${periodLabel}`;
+      }
+
+      function fitPreviewToScreen() {
+        const dims = getPageDimensionsMm();
+        const availW = els.previewStage.clientWidth - 48;
+        const pagePxW = (dims.w / 25.4) * 96;
+        const pct = Math.max(35, Math.min(115, Math.floor((availW / pagePxW) * 100 / 5) * 5));
+        state.previewZoom = pct;
+        els.previewZoom.value = pct;
+        els.previewZoomVal.textContent = pct + '%';
+        render();
+      }
+
+      // Eventos
+      function bindEvents() {
+        els.paperSizeToggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-size]');
+          if (!btn) return;
+          state.paperSize = btn.dataset.size;
+          Array.from(els.paperSizeToggle.children).forEach((b) => b.classList.toggle('active', b === btn));
+          // Margem padrão confortável por tamanho
+          state.pageMargin = state.paperSize === 'a5' ? 7 : 10;
+          els.pageMargin.value = state.pageMargin;
+          els.pageMarginVal.textContent = state.pageMargin + ' mm';
+          render();
+        });
+
+        els.orientationToggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-orientation]');
+          if (!btn) return;
+          state.orientation = btn.dataset.orientation;
+          Array.from(els.orientationToggle.children).forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+
+        els.pageMargin.addEventListener('input', () => {
+          state.pageMargin = Number(els.pageMargin.value);
+          els.pageMarginVal.textContent = state.pageMargin + ' mm';
+          render();
+        });
+
+        els.modeToggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-mode]');
+          if (!btn) return;
+          state.mode = btn.dataset.mode;
+          Array.from(els.modeToggle.children).forEach((b) => b.classList.toggle('active', b === btn));
+          els.monthSelectWrap.style.display = state.mode === 'single' ? '' : 'none';
+          els.targetMonthWrap.style.display = state.mode === 'year' ? '' : 'none';
+          syncImageControlsFromState();
+          render();
+        });
+
+        els.monthSelect.addEventListener('change', () => {
+          state.month = Number(els.monthSelect.value);
+          state.editingImageMonth = state.month;
+          syncImageControlsFromState();
+          render();
+        });
+
+        els.targetMonthSelect.addEventListener('change', () => {
+          state.editingImageMonth = Number(els.targetMonthSelect.value);
+          syncImageControlsFromState();
+        });
+
+        els.btnApplyAllImages.addEventListener('click', () => {
+          const srcCfg = state.monthImages[getActiveImageMonthIndex()];
+          state.monthImages = state.monthImages.map(() => ({ ...srcCfg }));
+          render();
+        });
+
+        els.yearInput.addEventListener('input', () => {
+          const y = parseInt(els.yearInput.value, 10);
+          if (!isNaN(y) && y >= 1900 && y <= 2100) {
+            state.year = y;
+            render();
+          }
+        });
+
+        els.weekStart.addEventListener('change', () => {
+          state.weekStart = Number(els.weekStart.value);
+          render();
+        });
+
+        els.holidayCountry.addEventListener('change', () => {
+          state.holidayCountry = els.holidayCountry.value;
+          render();
+        });
+
+        // Upload / Drag & Drop / Paste de imagem
+        els.imageDropzone.addEventListener('click', () => els.imageFileInput.click());
+        els.imageFileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleFileUpload(e.target.files[0]);
+            e.target.value = '';
+          }
+        });
+
+        els.imageDropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          els.imageDropzone.classList.add('dragover');
+        });
+        els.imageDropzone.addEventListener('dragleave', () => {
+          els.imageDropzone.classList.remove('dragover');
+        });
+        els.imageDropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          els.imageDropzone.classList.remove('dragover');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleFileUpload(e.dataTransfer.files[0]);
+          }
+        });
+
+        window.addEventListener('paste', (e) => {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (const item of items) {
+            if (item.type.startsWith('image/')) {
+              const file = item.getAsFile();
+              if (file) handleFileUpload(file);
+              break;
+            }
+          }
+        });
+
+        els.btnLoadUrl.addEventListener('click', () => {
+          const url = els.imageUrlInput.value.trim();
+          if (url) {
+            setImageForActiveMonth(url);
+          }
+        });
+
+        els.bannerHeight.addEventListener('input', () => {
+          state.bannerHeight = Number(els.bannerHeight.value);
+          els.bannerHeightVal.textContent = state.bannerHeight + '%';
+          render();
+        });
+
+        els.imgZoom.addEventListener('input', () => {
+          const mIdx = getActiveImageMonthIndex();
+          state.monthImages[mIdx].zoom = Number(els.imgZoom.value);
+          els.imgZoomVal.textContent = els.imgZoom.value + '%';
+          render();
+        });
+
+        els.imgPosX.addEventListener('input', () => {
+          const mIdx = getActiveImageMonthIndex();
+          state.monthImages[mIdx].posX = Number(els.imgPosX.value);
+          els.imgPosXVal.textContent = els.imgPosX.value + '%';
+          render();
+        });
+
+        els.imgPosY.addEventListener('input', () => {
+          const mIdx = getActiveImageMonthIndex();
+          state.monthImages[mIdx].posY = Number(els.imgPosY.value);
+          els.imgPosYVal.textContent = els.imgPosY.value + '%';
+          render();
+        });
+
+        els.imgFit.addEventListener('change', () => {
+          const mIdx = getActiveImageMonthIndex();
+          state.monthImages[mIdx].fit = els.imgFit.value;
+          render();
+        });
+
+        els.btnResetImagePos.addEventListener('click', () => {
+          const mIdx = getActiveImageMonthIndex();
+          state.monthImages[mIdx].zoom = 100;
+          state.monthImages[mIdx].posX = 50;
+          state.monthImages[mIdx].posY = 50;
+          syncImageControlsFromState();
+          render();
+        });
+
+        els.themeSelect.addEventListener('change', () => {
+          state.theme = els.themeSelect.value;
+          render();
+        });
+
+        els.titlePlacement.addEventListener('change', () => {
+          state.titlePlacement = els.titlePlacement.value;
+          render();
+        });
+
+        els.titleScale.addEventListener('input', () => {
+          state.titleScale = Number(els.titleScale.value);
+          els.titleScaleVal.textContent = state.titleScale + '%';
+          render();
+        });
+
+        els.titleColor.addEventListener('input', () => {
+          state.titleColor = els.titleColor.value;
+          render();
+        });
+
+        els.holidayColor.addEventListener('input', () => {
+          state.holidayColor = els.holidayColor.value;
+          render();
+        });
+
+        els.fadeAlpha.addEventListener('input', () => {
+          state.fadeAlpha = Number(els.fadeAlpha.value);
+          els.fadeAlphaVal.textContent = state.fadeAlpha + '%';
+          render();
+        });
+
+        els.previewZoom.addEventListener('input', () => {
+          state.previewZoom = Number(els.previewZoom.value);
+          els.previewZoomVal.textContent = state.previewZoom + '%';
+          render();
+        });
+
+        els.btnFitScreen.addEventListener('click', fitPreviewToScreen);
+
+        els.btnPrint.addEventListener('click', () => window.print());
+
+        // Modal eventos
+        els.btnDayCancel.addEventListener('click', closeDayModal);
+        els.dayModal.addEventListener('click', (e) => {
+          if (e.target === els.dayModal) closeDayModal();
+        });
+        els.btnDayReset.addEventListener('click', () => {
+          if (!modalTarget) return;
+          const key = dateKey(modalTarget.year, modalTarget.monthIdx, modalTarget.dayNum);
+          delete state.customDays[key];
+          closeDayModal();
+          render();
+        });
+        els.btnDaySave.addEventListener('click', () => {
+          if (!modalTarget) return;
+          const key = dateKey(modalTarget.year, modalTarget.monthIdx, modalTarget.dayNum);
+          state.customDays[key] = {
+            note: els.dayNoteInput.value.trim(),
+            highlight: els.dayHighlightInput.checked
+          };
+          closeDayModal();
+          render();
+        });
+        els.dayNoteInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') els.btnDaySave.click();
+          if (e.key === 'Escape') closeDayModal();
+        });
+      }
+
+      // Inicialização
+      initSelects();
+      bindEvents();
+      syncImageControlsFromState();
+      render();
+      setTimeout(fitPreviewToScreen, 60);
+    })();
+  </script>
+</body>
+</html>
