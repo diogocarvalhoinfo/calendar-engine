@@ -833,7 +833,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       frame.appendChild(el('div', 'sheet-label', 'Folha ' + (idx + 1) + ' de ' + list.length));
       const sheet = el('div', 'sheet ' + state.ori);
       if (state.per === 2) sheet.classList.add(state.ori === 'portrait' ? 'stack' : 'side');
-      if (state.per === 2 && state.cut) sheet.classList.add('cut');
+      if (state.per === 2 && state.cut && pair[1]) sheet.classList.add('cut'); // no cut line next to an empty half
       sheet.style.setProperty('--m', state.margin + 'mm');
       pair.forEach((x) => {
         const slot = el('div', 'slot');
