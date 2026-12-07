@@ -155,7 +155,8 @@ html.dark #icon-sun { display: block; }
 .panel { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
 
 /* ---- sidebar ---- */
-.sidebar { overflow-y: auto; padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 3); display: flex; flex-direction: column; gap: calc(var(--spacing) * 5); scrollbar-width: thin; }
+.sidebar { overflow-y: auto; padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 3); display: flex; flex-direction: column; gap: calc(var(--spacing) * 5); scrollbar-width: none; -ms-overflow-style: none; }
+.sidebar::-webkit-scrollbar { display: none; }
 .blk { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); }
 .blk-hdr { display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); font-size: var(--text-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted-foreground); }
 .field { display: flex; flex-direction: column; gap: calc(var(--spacing) * 1); }
@@ -228,7 +229,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
 /* ---- preview ---- */
 .preview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-.preview-bar { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 3); height: 44px; padding: 0 calc(var(--spacing) * 3) 0 calc(var(--spacing) * 4); border-bottom: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-muted-foreground); }
+.preview-bar { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 3); height: 44px; padding: 0 calc(var(--spacing) * 3) 0 calc(var(--spacing) * 4); font-size: var(--text-xs); color: var(--color-muted-foreground); }
 .status { display: flex; align-items: center; gap: calc(var(--spacing) * 2); }
 .dot { width: 6px; height: 6px; border-radius: var(--radius-circle); background: #22c55e; }
 .zoom { display: flex; align-items: center; gap: calc(var(--spacing) * 1); }
@@ -297,6 +298,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-modern .num, .t-minimal .num { font-size: calc(var(--u) * 2.74); font-weight: 500; }
 .note { margin-top: calc(var(--u) * 0.95); font-family: var(--f-script); font-size: max(calc(var(--u) * 1.68), 2mm); line-height: 1.2; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
 .t-modern .note, .t-minimal .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
+.cal.no-lines .wd, .cal.no-lines .day { border-color: transparent; }
+.cal.center-days .day { justify-content: center; }
 .slot-empty { width: 100%; height: 100%; }
 
 /* ============================================================
@@ -476,6 +479,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           <div class="field"><span class="field-label">Cor do título</span><div class="swatches" id="titleColors"></div></div>
         </div>
         <div class="field"><span class="field-label">Fundo dos feriados</span><div class="swatches" id="holColors"></div></div>
+        <label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label>
+        <label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label>
       </section>
 
       <div class="sidebar-foot">
@@ -724,6 +729,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     imgMode: 'all', imgMonth: 0, imgH: 31,
     theme: 'floral', titlePos: 'over', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
+    gridLines: true, centerDays: false,
     days: {}
   };
   const newImg = (p) => ({ p: p, src: null, x: 50, y: 50, z: 100, fit: 'cover' });
@@ -805,7 +811,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   function renderCalendar(y, m) {
-    const cal = el('div', 'cal t-' + state.theme);
+    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + (state.centerDays ? ' center-days' : ''));
     cal.style.setProperty('--title-color', state.titleColor);
     cal.style.setProperty('--holiday-bg', state.holColor);
     cal.style.setProperty('--title-scale', state.titleScale / 100);
