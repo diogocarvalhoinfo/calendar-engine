@@ -287,7 +287,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
 .title { display: flex; align-items: baseline; justify-content: space-between; color: var(--title-color); font-family: var(--f-title); letter-spacing: 0.04em; line-height: 1.05; pointer-events: none; }
 .banner .title { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1.68); padding: 0 calc(var(--u) * 3.16); }
-.cal-in > .title { flex: none; padding: calc(var(--u) * 0.79) calc(var(--u) * 1.05); }
+.cal-in > .title { flex: none; padding: calc(var(--u) * 0.79) calc(var(--u) * 1.5); }
 .t-month { font-size: calc(var(--u) * 7.26 * var(--title-scale)); font-weight: 600; text-transform: uppercase; }
 .t-year { font-size: calc(var(--u) * 6.42 * var(--title-scale)); font-weight: 500; }
 .t-minimal .t-month { font-weight: 600; letter-spacing: 0.02em; }
@@ -300,10 +300,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .wd { border-top: 0.35mm solid var(--paper-line); }
 .wd:first-child, .day:nth-child(7n+1) { border-left: 0.35mm solid var(--paper-line); }
 .wd-row { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--u) * 5.53); }
-.wd { display: flex; align-items: center; justify-content: center; padding: 0 1mm; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; overflow: hidden; }
+.wd { display: flex; align-items: center; justify-content: center; padding: 0 0.5mm; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; }
 .t-modern .wd, .t-minimal .wd { font-size: calc(var(--u) * 2); font-weight: 600; letter-spacing: 0.04em; }
 .t-classic .wd { font-size: calc(var(--u) * 2.45); font-weight: 600; letter-spacing: 0.03em; }
-.t-script .wd { font-size: calc(var(--u) * 3.15); font-weight: 600; }
+.t-script .wd { font-size: calc(var(--u) * 2.85); font-weight: 600; }
 .t-geo .wd { font-size: calc(var(--u) * 1.85); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .days { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(var(--rows), 1fr); }
 .day { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); padding: calc(var(--u) * 1.16) calc(var(--u) * 0.79); display: flex; flex-direction: column; align-items: center; background: var(--paper); cursor: pointer; transition: background-color var(--duration-fast-02) var(--ease-out); }
@@ -777,7 +777,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   /* ---------- state ---------- */
   const now = new Date();
   const DEFAULTS = {
-    per: 2, ori: 'landscape', pair: 'next', cut: false, margin: 6,
+    per: 2, ori: 'landscape', pair: 'next', cut: false, margin: 10,
     month: 0, year: 2027, count: 12,
     weekStart: 1, country: 'PT',
     imgMode: 'month', imgMonth: 0, imgH: 31,
@@ -793,18 +793,18 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v7 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 6mm without grid lines, centered numbers, script font, title below, per-month image
-    let s = JSON.parse(localStorage.getItem('cal_state_v7') || 'null');
+    // v8 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 10mm without grid lines, centered numbers, script font, title below, per-month image
+    let s = JSON.parse(localStorage.getItem('cal_state_v8') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev = JSON.parse(localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
+      const prev = JSON.parse(localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
       if (prev && prev.days) state.days = prev.days;
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v7', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v8', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -1130,7 +1130,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => c.addEventListener('change', () => {
       state[c.dataset.key] = c.checked;
       if (c.dataset.key === 'gridLines') {
-        state.margin = c.checked ? 15 : 6;
+        state.margin = c.checked ? 15 : 10;
         syncControls();
       }
       render();
