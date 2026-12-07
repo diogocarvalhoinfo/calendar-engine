@@ -9,7 +9,7 @@
 <!-- calendar typefaces; without internet the sheet falls back to Georgia / system fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Kaushan+Script&family=Patrick+Hand&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@600;700&family=Kaushan+Script&family=Montserrat:wght@400;500;600&family=Patrick+Hand&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style id="page-rule">@page { size: A4 portrait; margin: 0; }</style>
 <style>
 /* ============================================================
@@ -38,6 +38,7 @@
   --paper-line: #2c2c2c;
   --paper-backdrop: #f8fafc;
   --paper-hover: rgb(232 107 46 / 7%);
+  --paper-wd-bg: #f1f0ec;
 
   --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
   --font-weight-normal: 400;
@@ -176,6 +177,7 @@ select.input { appearance: none; padding-right: calc(var(--spacing) * 7); cursor
 html.dark select.input option { background: var(--color-card); }
 
 .seg { display: flex; gap: 2px; padding: 2px; background: var(--color-chip); border-radius: var(--radius-md); }
+.seg.seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .seg button { flex: 1; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: var(--text-xs); color: var(--color-muted-foreground); cursor: pointer; transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out); }
 .seg button:hover { color: var(--color-foreground); }
 .seg button[aria-pressed="true"] { background: var(--color-card); color: var(--color-foreground); font-weight: 500; box-shadow: var(--shadow-button); }
@@ -269,6 +271,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 }
 .cal.t-modern { --f-title: 'Playfair Display', Georgia, serif; --f-script: var(--font-sans); --f-day: var(--font-sans); }
 .cal.t-minimal { --f-title: var(--font-sans); --f-script: var(--font-sans); --f-day: var(--font-sans); }
+.cal.t-classic { --f-title: 'Cormorant Garamond', Georgia, serif; --f-script: 'Cormorant Garamond', Georgia, serif; --f-day: 'Cormorant Garamond', Georgia, serif; }
+.cal.t-script { --f-title: 'Dancing Script', 'Segoe Script', cursive; --f-script: 'Caveat', 'Segoe Script', cursive; --f-day: 'Caveat', 'Segoe Print', sans-serif; }
+.cal.t-geo { --f-title: 'Montserrat', var(--font-sans); --f-script: 'Montserrat', var(--font-sans); --f-day: 'Montserrat', var(--font-sans); }
 
 .cal-in { --u: min(1cqw, 0.69cqh); width: 100%; height: 100%; display: flex; flex-direction: column; gap: calc(var(--u) * 1.32); color: var(--paper-ink); }
 
@@ -287,6 +292,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-year { font-size: calc(var(--u) * 6.42 * var(--title-scale)); font-weight: 500; }
 .t-minimal .t-month { font-weight: 600; letter-spacing: 0.02em; }
 .t-minimal .t-year { font-weight: 300; }
+.t-script .t-month { text-transform: none; font-size: calc(var(--u) * 8.2 * var(--title-scale)); font-weight: 700; letter-spacing: 0.01em; }
+.t-geo .t-month { letter-spacing: 0.08em; }
 
 .grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-left: 0.3mm; }
 /* outer frame drawn by the cells themselves: a container border at the slot edge was dropped by some printer drivers */
@@ -295,6 +302,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .wd-row { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--u) * 5.53); }
 .wd { display: flex; align-items: center; justify-content: center; padding: 0 1mm; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; overflow: hidden; }
 .t-modern .wd, .t-minimal .wd { font-size: calc(var(--u) * 2); font-weight: 600; letter-spacing: 0.04em; }
+.t-classic .wd { font-size: calc(var(--u) * 2.45); font-weight: 600; letter-spacing: 0.03em; }
+.t-script .wd { font-size: calc(var(--u) * 3.15); font-weight: 600; }
+.t-geo .wd { font-size: calc(var(--u) * 1.85); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .days { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(var(--rows), 1fr); }
 .day { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); padding: calc(var(--u) * 1.16) calc(var(--u) * 0.79); display: flex; flex-direction: column; align-items: center; background: var(--paper); cursor: pointer; transition: background-color var(--duration-fast-02) var(--ease-out); }
 .day.empty { cursor: default; }
@@ -302,9 +312,16 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .day.hl, .day.hl:hover { background: var(--holiday-bg); }
 .num { font-family: var(--f-day); font-size: calc(var(--u) * 3.26); line-height: 1.1; }
 .t-modern .num, .t-minimal .num { font-size: calc(var(--u) * 2.74); font-weight: 500; }
+.t-classic .num { font-size: calc(var(--u) * 3.16); font-weight: 600; }
+.t-script .num { font-size: calc(var(--u) * 3.6); font-weight: 600; }
+.t-geo .num { font-size: calc(var(--u) * 2.65); font-weight: 500; }
 .note { margin-top: calc(var(--u) * 0.95); font-family: var(--f-script); font-size: max(calc(var(--u) * 1.68), 2mm); line-height: 1.2; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
-.t-modern .note, .t-minimal .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
+.t-modern .note, .t-minimal .note, .t-geo .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
+.t-classic .note { font-size: max(calc(var(--u) * 1.65), 2mm); font-weight: 500; }
+.t-script .note { font-size: max(calc(var(--u) * 2.05), 2.2mm); font-weight: 500; }
 .cal.no-lines .wd, .cal.no-lines .day { border-color: transparent; }
+.cal.wd-border .wd { border-color: var(--paper-line); }
+.cal.wd-fill .wd { background: var(--paper-wd-bg); }
 .cal.center-days .day { justify-content: center; }
 .slot-empty { width: 100%; height: 100%; }
 
@@ -480,10 +497,13 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       <div class="sb-pane" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden>
         <section class="blk">
           <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Título e letras</div>
-          <div class="seg" data-key="theme">
+          <div class="seg seg-grid" data-key="theme">
             <button type="button" data-v="floral" style="font-family:'Kaushan Script',cursive">Floral</button>
             <button type="button" data-v="modern" style="font-family:'Playfair Display',Georgia,serif">Editorial</button>
             <button type="button" data-v="minimal">Simples</button>
+            <button type="button" data-v="classic" style="font-family:'Cormorant Garamond',Georgia,serif">Clássico</button>
+            <button type="button" data-v="script" style="font-family:'Caveat',cursive">Manuscrito</button>
+            <button type="button" data-v="geo" style="font-family:'Montserrat',sans-serif">Geométrico</button>
           </div>
           <div class="field">
             <span class="field-label">Posição do título</span>
@@ -502,8 +522,16 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           </div>
           <div class="row">
             <div class="field"><span class="field-label">Cor do título</span><div class="swatches" id="titleColors"></div></div>
+            <div class="field"><span class="field-label">Fundo dos feriados</span><div class="swatches" id="holColors"></div></div>
           </div>
-          <div class="field"><span class="field-label">Fundo dos feriados</span><div class="swatches" id="holColors"></div></div>
+          <div class="field">
+            <span class="field-label">Dias da semana</span>
+            <div class="seg" data-key="wdStyle">
+              <button type="button" data-v="none">Desativado</button>
+              <button type="button" data-v="border">Borda</button>
+              <button type="button" data-v="fill">Fundo</button>
+            </div>
+          </div>
           <label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label>
           <label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label>
         </section>
@@ -749,13 +777,13 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   /* ---------- state ---------- */
   const now = new Date();
   const DEFAULTS = {
-    per: 1, ori: 'portrait', pair: 'next', cut: false, margin: 15,
-    month: now.getMonth(), year: now.getFullYear(), count: 1,
-    weekStart: 1, country: 'BR',
+    per: 2, ori: 'landscape', pair: 'next', cut: false, margin: 6,
+    month: 0, year: 2027, count: 12,
+    weekStart: 1, country: 'PT',
     imgMode: 'all', imgMonth: 0, imgH: 31,
     theme: 'floral', titlePos: 'over', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
-    gridLines: true, centerDays: false,
+    gridLines: false, wdStyle: 'none', centerDays: false,
     days: {}
   };
   const newImg = (p) => ({ p: p, src: null, x: 50, y: 50, z: 100, fit: 'cover' });
@@ -765,14 +793,18 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v4 = new defaults (no cut line, 15 mm); older saved settings keep everything except those two
-    let s = JSON.parse(localStorage.getItem('cal_state_v4') || 'null');
-    if (!s) { s = JSON.parse(localStorage.getItem('cal_state_v3') || '{}'); delete s.cut; delete s.margin; }
-    Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
+    // v5 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 6mm without grid lines
+    let s = JSON.parse(localStorage.getItem('cal_state_v5') || 'null');
+    if (s) {
+      Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
+    } else {
+      const prev = JSON.parse(localStorage.getItem('cal_state_v4') || 'null');
+      if (prev && prev.days) state.days = prev.days;
+    }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v4', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v5', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -837,7 +869,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   function renderCalendar(y, m) {
-    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + (state.centerDays ? ' center-days' : ''));
+    const wdCls = state.wdStyle === 'border' ? ' wd-border' : state.wdStyle === 'fill' ? ' wd-fill' : '';
+    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + wdCls + (state.centerDays ? ' center-days' : ''));
     cal.style.setProperty('--title-color', state.titleColor);
     cal.style.setProperty('--holiday-bg', state.holColor);
     cal.style.setProperty('--title-scale', state.titleScale / 100);
@@ -1094,7 +1127,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       state[k] = typeof DEFAULTS[k] === 'number' ? +b.dataset.v : b.dataset.v;
       syncControls(); render();
     }));
-    document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => c.addEventListener('change', () => { state[c.dataset.key] = c.checked; render(); }));
+    document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => c.addEventListener('change', () => {
+      state[c.dataset.key] = c.checked;
+      if (c.dataset.key === 'gridLines') {
+        state.margin = c.checked ? 15 : 6;
+        syncControls();
+      }
+      render();
+    }));
     $('month').addEventListener('change', (e) => { state.month = +e.target.value; render(); });
     $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; render(); });
     $('count').addEventListener('change', (e) => { state.count = +e.target.value; render(); });
