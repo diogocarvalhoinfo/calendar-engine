@@ -213,8 +213,8 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .check input:focus-visible + .switch { outline: var(--focus-width) solid var(--color-ring); outline-offset: var(--focus-offset); }
 
 /* swatches */
-.swatches { display: flex; gap: calc(var(--spacing) * 2); }
-.swatch { width: 22px; height: 22px; border-radius: var(--radius-circle); border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 15%); }
+.swatches { display: flex; gap: calc(var(--spacing) * 1.5); }
+.swatch { width: 20px; height: 20px; border-radius: var(--radius-circle); border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 15%); }
 .swatch[aria-pressed="true"] { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
 
 /* range */
@@ -783,7 +783,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     imgMode: 'all', imgMonth: 0, imgH: 31,
     theme: 'floral', titlePos: 'over', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
-    gridLines: false, wdStyle: 'none', centerDays: false,
+    gridLines: false, wdStyle: 'none', centerDays: true,
     days: {}
   };
   const newImg = (p) => ({ p: p, src: null, x: 50, y: 50, z: 100, fit: 'cover' });
@@ -793,18 +793,18 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v5 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 6mm without grid lines
-    let s = JSON.parse(localStorage.getItem('cal_state_v5') || 'null');
+    // v6 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 6mm without grid lines, centered numbers
+    let s = JSON.parse(localStorage.getItem('cal_state_v6') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev = JSON.parse(localStorage.getItem('cal_state_v4') || 'null');
+      const prev = JSON.parse(localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
       if (prev && prev.days) state.days = prev.days;
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v5', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v6', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
