@@ -35,7 +35,7 @@
   /* paper: same in both themes */
   --paper: #fff;
   --paper-ink: #1e1e1e;
-  --paper-line: #2c2c2c;
+  --paper-line: #9a9893;
   --paper-backdrop: #f8fafc;
   --paper-hover: rgb(232 107 46 / 7%);
   --paper-wd-bg: #f1f0ec;
@@ -297,16 +297,16 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
 .grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-left: 0.3mm; }
 /* outer frame drawn by the cells themselves: a container border at the slot edge was dropped by some printer drivers */
-.wd { border-top: 0.35mm solid var(--paper-line); }
-.wd:first-child, .day:nth-child(7n+1) { border-left: 0.35mm solid var(--paper-line); }
+.wd { border-top: 0.15mm solid var(--paper-line); }
+.wd:first-child, .day:nth-child(7n+1) { border-left: 0.15mm solid var(--paper-line); }
 .wd-row { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--u) * 5.53); }
-.wd { display: flex; align-items: center; justify-content: center; padding: 0 0.5mm; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; }
+.wd { display: flex; align-items: center; justify-content: center; padding: 0 0.5mm; border-right: 0.15mm solid var(--paper-line); border-bottom: 0.15mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; }
 .t-modern .wd, .t-minimal .wd { font-size: calc(var(--u) * 2); font-weight: 600; letter-spacing: 0.04em; }
 .t-classic .wd { font-size: calc(var(--u) * 2.45); font-weight: 600; letter-spacing: 0.03em; }
 .t-script .wd { font-size: calc(var(--u) * 2.85); font-weight: 600; }
 .t-geo .wd { font-size: calc(var(--u) * 1.85); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .days { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(var(--rows), 1fr); }
-.day { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-right: 0.35mm solid var(--paper-line); border-bottom: 0.35mm solid var(--paper-line); padding: calc(var(--u) * 1.16) calc(var(--u) * 0.79); display: flex; flex-direction: column; align-items: center; background: var(--paper); cursor: pointer; transition: background-color var(--duration-fast-02) var(--ease-out); }
+.day { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-right: 0.15mm solid var(--paper-line); border-bottom: 0.15mm solid var(--paper-line); padding: calc(var(--u) * 1.16) calc(var(--u) * 0.79); display: flex; flex-direction: column; align-items: center; background: var(--paper); cursor: pointer; transition: background-color var(--duration-fast-02) var(--ease-out); }
 .day.empty { cursor: default; }
 .day:not(.empty):hover { background: var(--paper-hover); }
 .day.hl, .day.hl:hover { background: var(--holiday-bg); }
@@ -405,6 +405,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       <div id="brand-name"><span id="ui-title-start">Calendário </span><span id="ui-title-accent">A4</span></div>
     </div>
     <div id="top-actions">
+      <button class="action-btn" id="btnReset" type="button" title="Restaurar padrão" aria-label="Restaurar padrão">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
       <button class="action-btn" id="btnTheme" type="button" title="Modo noturno" aria-label="Modo noturno">
         <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -1129,12 +1132,20 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     }));
     document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => c.addEventListener('change', () => {
       state[c.dataset.key] = c.checked;
-      if (c.dataset.key === 'gridLines') {
-        state.margin = c.checked ? 15 : 10;
-        syncControls();
-      }
       render();
     }));
+
+    $('btnReset').addEventListener('click', () => {
+      state = Object.assign({}, DEFAULTS, { days: {} });
+      images = { all: newImg('floral-blue'), months: Array.from({ length: 12 }, () => newImg('floral-blue')) };
+      zoom = null;
+      try {
+        localStorage.removeItem('cal_state_v8');
+        localStorage.removeItem('cal_images_v3');
+      } catch (e) {}
+      syncControls();
+      render();
+    });
     $('month').addEventListener('change', (e) => { state.month = +e.target.value; render(); });
     $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; render(); });
     $('count').addEventListener('change', (e) => { state.count = +e.target.value; render(); });
