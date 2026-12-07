@@ -780,8 +780,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     per: 2, ori: 'landscape', pair: 'next', cut: false, margin: 6,
     month: 0, year: 2027, count: 12,
     weekStart: 1, country: 'PT',
-    imgMode: 'all', imgMonth: 0, imgH: 31,
-    theme: 'floral', titlePos: 'over', titleScale: 100, fade: 25,
+    imgMode: 'month', imgMonth: 0, imgH: 31,
+    theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true,
     days: {}
@@ -793,18 +793,18 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v6 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 6mm without grid lines, centered numbers
-    let s = JSON.parse(localStorage.getItem('cal_state_v6') || 'null');
+    // v7 = defaults: 2 side-by-side, Jan 2027, 12 months, PT holidays, Monday start, 6mm without grid lines, centered numbers, script font, title below, per-month image
+    let s = JSON.parse(localStorage.getItem('cal_state_v7') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev = JSON.parse(localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
+      const prev = JSON.parse(localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
       if (prev && prev.days) state.days = prev.days;
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v6', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v7', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
