@@ -117,7 +117,7 @@ html.dark {
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html { zoom: var(--app-zoom); }
-html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: clip; }
 body { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-foreground); background: var(--color-background); display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: var(--focus-width) solid var(--color-ring); outline-offset: var(--focus-offset); }
@@ -196,7 +196,7 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .tile .tile-in { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 
 /* switch */
-.check { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); font-size: var(--text-control); cursor: pointer; min-height: 26px; }
+.check { position: relative; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); font-size: var(--text-control); cursor: pointer; min-height: 26px; }
 .check input { position: absolute; opacity: 0; pointer-events: none; }
 .switch { position: relative; width: 28px; height: 16px; flex: none; border-radius: var(--radius-full); background: var(--color-border-strong); transition: background var(--duration-fast-02) var(--ease-out); }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: var(--radius-circle); background: #fff; transition: transform var(--duration-fast-02) var(--ease-out); }
