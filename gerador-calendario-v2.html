@@ -326,7 +326,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-modern .note, .t-minimal .note, .t-geo .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
 .t-classic .note { font-size: max(calc(var(--u) * 1.65), 2mm); font-weight: 500; }
 .t-script .note { font-size: max(calc(var(--u) * 2.05), 2.2mm); font-weight: 500; }
-.cal.no-lines .wd, .cal.no-lines .day { border-color: transparent; }
+.cal.no-lines .wd, .cal.no-lines .day { border-color: var(--paper); background-clip: padding-box; }
+.cal.no-lines .day.hl, .cal.no-lines.wd-fill .wd { background-clip: padding-box; box-shadow: inset 0 0 0 0.3mm var(--paper); }
 .cal.wd-border .wd { border-color: var(--paper-line); }
 .cal.wd-fill .wd { background: var(--holiday-bg); }
 .cal.center-days .day { justify-content: center; }
