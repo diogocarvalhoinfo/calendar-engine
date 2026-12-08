@@ -258,10 +258,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .sheet.stack { flex-direction: column; }
 .sheet.side { flex-direction: row; }
 .slot { flex: 1 1 0; min-width: 0; min-height: 0; padding: var(--m, 15mm); position: relative; }
-.sheet.side .slot:first-child { padding-right: calc(var(--m, 15mm) * 0.5); }
-.sheet.side .slot:last-child { padding-left: calc(var(--m, 15mm) * 0.5); }
-.sheet.stack .slot:first-child { padding-bottom: calc(var(--m, 15mm) * 0.5); }
-.sheet.stack .slot:last-child { padding-top: calc(var(--m, 15mm) * 0.5); }
 .cut .slot + .slot::before { content: ""; position: absolute; border: 0 dashed #c9c7c2; }
 .cut.stack .slot + .slot::before { top: 0; left: 4mm; right: 4mm; border-top-width: 0.25mm; }
 .cut.side .slot + .slot::before { left: 0; top: 4mm; bottom: 4mm; border-left-width: 0.25mm; }
@@ -279,7 +275,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .cal.t-script { --f-title: 'Dancing Script', 'Segoe Script', cursive; --f-script: 'Caveat', 'Segoe Script', cursive; --f-day: 'Caveat', 'Segoe Print', sans-serif; }
 .cal.t-geo { --f-title: 'Montserrat', var(--font-sans); --f-script: 'Montserrat', var(--font-sans); --f-day: 'Montserrat', var(--font-sans); }
 
-.cal-in { --u: min(1cqw, 0.69cqh); --cal-inset: calc(var(--u) * 3); width: 100%; height: 100%; display: flex; flex-direction: column; gap: calc(var(--u) * 1.32); color: var(--paper-ink); }
+.cal-in { --u: min(1cqw, 0.69cqh); width: 100%; height: 100%; display: flex; flex-direction: column; gap: calc(var(--u) * 1.32); color: var(--paper-ink); }
 
 .banner { position: relative; flex: none; overflow: hidden; background: var(--paper-backdrop); cursor: grab; }
 .banner:active { cursor: grabbing; }
@@ -291,7 +287,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
 .title { display: flex; align-items: baseline; justify-content: space-between; color: var(--title-color); font-family: var(--f-title); letter-spacing: 0.04em; line-height: 1.05; pointer-events: none; }
 .banner .title { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1.68); padding: 0 calc(var(--u) * 3.16); }
-.cal-in > .title { flex: none; margin-inline: var(--cal-inset); padding: calc(var(--u) * 0.79) calc(var(--u) * 0.6); }
+.cal-in > .title { flex: none; padding: calc(var(--u) * 0.79) calc(var(--u) * 1.5); }
 .t-month { font-size: calc(var(--u) * 7.26 * var(--title-scale)); font-weight: 600; text-transform: uppercase; }
 .t-year { font-size: calc(var(--u) * 6.42 * var(--title-scale)); font-weight: 500; }
 .t-minimal .t-month { font-weight: 600; letter-spacing: 0.02em; }
@@ -299,7 +295,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-script .t-month { text-transform: none; font-size: calc(var(--u) * 8.2 * var(--title-scale)); font-weight: 700; letter-spacing: 0.01em; }
 .t-geo .t-month { letter-spacing: 0.08em; }
 
-.grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-inline: var(--cal-inset); }
+.grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-left: 0.3mm; }
 /* outer frame drawn by the cells themselves: a container border at the slot edge was dropped by some printer drivers */
 .wd { border-top: 0.15mm solid var(--paper-line); }
 .wd:first-child, .day:nth-child(7n+1) { border-left: 0.15mm solid var(--paper-line); }
@@ -448,9 +444,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           <div class="field">
             <span class="field-label">Margem</span>
             <div class="seg" data-key="margin">
+              <button type="button" data-v="6">6 mm</button>
               <button type="button" data-v="10">10 mm</button>
               <button type="button" data-v="15">15 mm</button>
-              <button type="button" data-v="20">20 mm</button>
             </div>
           </div>
         </section>
@@ -788,7 +784,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     per: 2, ori: 'landscape', pair: 'next', cut: false, margin: 15,
     month: 0, year: 2027, count: 12,
     weekStart: 1, country: 'PT',
-    imgMode: 'month', imgMonth: 0, imgH: 31,
+    imgMode: 'month', imgMonth: 0, imgH: 45,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true,
@@ -801,18 +797,18 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v9 = defaults: 15mm balanced margin + symmetric inset for title and grid
-    let s = JSON.parse(localStorage.getItem('cal_state_v9') || 'null');
+    // v10 = defaults: 15mm uniform margin, 45% image height, no inset
+    let s = JSON.parse(localStorage.getItem('cal_state_v10') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev = JSON.parse(localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
+      const prev = JSON.parse(localStorage.getItem('cal_state_v9') || localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
       if (prev && prev.days) state.days = prev.days;
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v9', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v10', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -1145,7 +1141,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       images = { all: newImg('floral-blue'), months: Array.from({ length: 12 }, () => newImg('floral-blue')) };
       zoom = null;
       try {
-        localStorage.removeItem('cal_state_v9');
+        localStorage.removeItem('cal_state_v10');
         localStorage.removeItem('cal_images_v3');
       } catch (e) {}
       syncControls();
