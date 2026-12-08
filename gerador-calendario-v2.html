@@ -790,10 +790,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     { v: '#7c3aed', n: 'Violeta vivo' }, { v: '#ffffff', n: 'Branco (para imagens escuras)' }
   ];
   const HOL_COLORS = [
-    { v: '#ffffff', n: 'Sem fundo', none: true }, { v: '#fce7f3', n: 'Rosé suave' }, { v: '#fbcfe8', n: 'Rosé pastel' },
-    { v: '#fda4af', n: 'Rosé coral' }, { v: '#f472b6', n: 'Rosé vivo' }, { v: '#fef08a', n: 'Amarelo manteiga' },
-    { v: '#fed7aa', n: 'Pêssego pastel' }, { v: '#bbf7d0', n: 'Verde menta' }, { v: '#bae6fd', n: 'Azul céu' },
-    { v: '#e9d5ff', n: 'Lavanda pastel' }, { v: '#a78bfa', n: 'Violeta vivo' }
+    { v: '#ffffff', n: 'Sem fundo', none: true }, { v: '#e4e3ea', n: 'Cinza-lilás (padrão)' }, { v: '#fce7f3', n: 'Rosé suave' },
+    { v: '#fbcfe8', n: 'Rosé pastel' }, { v: '#fda4af', n: 'Rosé coral' }, { v: '#f472b6', n: 'Rosé vivo' },
+    { v: '#fef08a', n: 'Amarelo manteiga' }, { v: '#fed7aa', n: 'Pêssego pastel' }, { v: '#bbf7d0', n: 'Verde menta' },
+    { v: '#bae6fd', n: 'Azul céu' }, { v: '#a78bfa', n: 'Violeta vivo' }
   ];
   const MM_PX = 96 / 25.4;
 
@@ -805,7 +805,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     weekStart: 1, country: 'PT',
     imgMode: 'month', imgMonth: 0, imgH: 45,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
-    titleColor: '#1e1e1e', holColor: '#fce7f3',
+    titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
     days: {}
   };
@@ -816,14 +816,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v12 = expanded rosé/pastel/vivid palettes + custom color picker
-    let s = JSON.parse(localStorage.getItem('cal_state_v12') || 'null');
+    // v13 = restore #e4e3ea gray default for holiday background
+    let s = JSON.parse(localStorage.getItem('cal_state_v13') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev11 = JSON.parse(localStorage.getItem('cal_state_v11') || localStorage.getItem('cal_state_v10') || 'null');
-      if (prev11) {
-        Object.keys(DEFAULTS).forEach((k) => { if (k in prev11 && !(k === 'holColor' && prev11[k] === '#e4e3ea')) state[k] = prev11[k]; });
+      const prev12 = JSON.parse(localStorage.getItem('cal_state_v12') || localStorage.getItem('cal_state_v11') || localStorage.getItem('cal_state_v10') || 'null');
+      if (prev12) {
+        Object.keys(DEFAULTS).forEach((k) => { if (k in prev12 && !(k === 'holColor' && prev12[k] === '#fce7f3')) state[k] = prev12[k]; });
       } else {
         const prev = JSON.parse(localStorage.getItem('cal_state_v9') || localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
         if (prev && prev.days) state.days = prev.days;
@@ -832,7 +832,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v12', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v13', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -1204,6 +1204,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       images = { all: newImg('floral-blue'), months: Array.from({ length: 12 }, () => newImg('floral-blue')) };
       zoom = null;
       try {
+        localStorage.removeItem('cal_state_v13');
         localStorage.removeItem('cal_state_v12');
         localStorage.removeItem('cal_state_v11');
         localStorage.removeItem('cal_state_v10');
