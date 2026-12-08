@@ -39,6 +39,7 @@
   --paper-backdrop: #f8fafc;
   --paper-hover: rgb(232 107 46 / 7%);
   --paper-wd-bg: #f1f0ec;
+  --paper-red: #c62828;
 
   --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
   --font-weight-normal: 400;
@@ -323,6 +324,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .cal.wd-border .wd { border-color: var(--paper-line); }
 .cal.wd-fill .wd { background: var(--paper-wd-bg); }
 .cal.center-days .day { justify-content: center; }
+.cal.red-sun-hol .wd.sun,
+.cal.red-sun-hol .day.sun,
+.cal.red-sun-hol .day.hol { color: var(--paper-red); }
 .slot-empty { width: 100%; height: 100%; }
 
 /* ============================================================
@@ -538,6 +542,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           </div>
           <label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label>
           <label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label>
+          <label class="check">Domingos e feriados em vermelho<input type="checkbox" data-key="redSunHol"><span class="switch"></span></label>
         </section>
       </div>
 
@@ -787,7 +792,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     imgMode: 'month', imgMonth: 0, imgH: 45,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
-    gridLines: false, wdStyle: 'none', centerDays: true,
+    gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
     days: {}
   };
   const newImg = (p) => ({ p: p, src: null, x: 50, y: 50, z: 100, fit: 'cover' });
@@ -797,18 +802,23 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v10 = defaults: 15mm uniform margin, 45% image height, no inset
-    let s = JSON.parse(localStorage.getItem('cal_state_v10') || 'null');
+    // v11 = red Sundays & holidays enabled by default
+    let s = JSON.parse(localStorage.getItem('cal_state_v11') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev = JSON.parse(localStorage.getItem('cal_state_v9') || localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
-      if (prev && prev.days) state.days = prev.days;
+      const prev10 = JSON.parse(localStorage.getItem('cal_state_v10') || 'null');
+      if (prev10) {
+        Object.keys(DEFAULTS).forEach((k) => { if (k in prev10 && k !== 'redSunHol') state[k] = prev10[k]; });
+      } else {
+        const prev = JSON.parse(localStorage.getItem('cal_state_v9') || localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
+        if (prev && prev.days) state.days = prev.days;
+      }
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v10', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v11', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -874,7 +884,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   function renderCalendar(y, m) {
     const wdCls = state.wdStyle === 'border' ? ' wd-border' : state.wdStyle === 'fill' ? ' wd-fill' : '';
-    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + wdCls + (state.centerDays ? ' center-days' : ''));
+    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + wdCls + (state.centerDays ? ' center-days' : '') + (state.redSunHol ? ' red-sun-hol' : ''));
     cal.style.setProperty('--title-color', state.titleColor);
     cal.style.setProperty('--holiday-bg', state.holColor);
     cal.style.setProperty('--title-scale', state.titleScale / 100);
@@ -905,7 +915,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
     const grid = el('div', 'grid');
     const wd = el('div', 'wd-row');
-    for (let i = 0; i < 7; i++) wd.appendChild(el('div', 'wd', WEEKDAYS[(i + state.weekStart) % 7]));
+    for (let i = 0; i < 7; i++) {
+      const dow = (i + state.weekStart) % 7;
+      wd.appendChild(el('div', 'wd' + (dow === 0 ? ' sun' : ''), WEEKDAYS[dow]));
+    }
     grid.appendChild(wd);
 
     const hol = holidays(y);
@@ -922,7 +935,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       const auto = hol[k] || '';
       const text = custom ? custom.note : auto;
       const hl = custom ? custom.mark : !!auto;
-      const cell = el('div', 'day' + (hl ? ' hl' : ''));
+      const isSun = new Date(y, m, d).getDay() === 0;
+      const isHol = !!auto && (!custom || custom.mark || !!custom.note);
+      const cell = el('div', 'day' + (hl ? ' hl' : '') + (isSun ? ' sun' : '') + (isHol ? ' hol' : ''));
       cell.appendChild(el('div', 'num', d));
       if (text) cell.appendChild(el('div', 'note', text));
       cell.title = 'Clique para escrever neste dia';
@@ -1141,6 +1156,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       images = { all: newImg('floral-blue'), months: Array.from({ length: 12 }, () => newImg('floral-blue')) };
       zoom = null;
       try {
+        localStorage.removeItem('cal_state_v11');
         localStorage.removeItem('cal_state_v10');
         localStorage.removeItem('cal_images_v3');
       } catch (e) {}
