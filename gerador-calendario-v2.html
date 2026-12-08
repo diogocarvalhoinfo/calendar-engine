@@ -214,9 +214,15 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .check input:focus-visible + .switch { outline: var(--focus-width) solid var(--color-ring); outline-offset: var(--focus-offset); }
 
 /* swatches */
-.swatches { display: flex; gap: calc(var(--spacing) * 1.5); }
-.swatch { width: 20px; height: 20px; border-radius: var(--radius-circle); border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 15%); }
-.swatch[aria-pressed="true"] { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+.swatch { position: relative; width: 18px; height: 18px; border-radius: var(--radius-circle); border: 0; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 16%); overflow: hidden; }
+html.dark .swatch { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%); }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--color-foreground); outline-offset: 1.5px; }
+.swatch-none::after { content: ""; position: absolute; inset: 0; background: linear-gradient(-45deg, transparent 44%, #c62828 45%, #c62828 55%, transparent 56%); }
+.swatch-custom { background: conic-gradient(#f43f5e, #f59e0b, #10b981, #38bdf8, #8b5cf6, #f43f5e); display: grid; place-items: center; }
+.swatch-custom::after { content: "+"; width: 12px; height: 12px; border-radius: var(--radius-circle); background: var(--color-card); color: var(--color-foreground); font-size: 11px; font-weight: 700; line-height: 12px; text-align: center; pointer-events: none; }
+.swatch-custom.is-custom::after { content: ""; background: var(--custom-color); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 20%); }
+.swatch-custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
 
 /* range */
 .range-head { display: flex; justify-content: space-between; font-size: var(--text-caption); color: var(--color-muted-foreground); }
@@ -327,6 +333,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .cal.red-sun-hol .wd.sun,
 .cal.red-sun-hol .day.sun,
 .cal.red-sun-hol .day.hol { color: var(--paper-red); }
+.cal.hol-dark .day.hl,
+.cal.hol-dark.red-sun-hol .day.hl { color: #fff; }
+.cal.hol-ink .day.hl,
+.cal.hol-ink.red-sun-hol .day.hl { color: var(--paper-ink); }
 .slot-empty { width: 100%; height: 100%; }
 
 /* ============================================================
@@ -774,12 +784,16 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   const WEEKDAYS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
   const TITLE_COLORS = [
-    { v: '#1e1e1e', n: 'Preto' }, { v: '#3b4a63', n: 'Azul-ardósia' }, { v: '#5a4632', n: 'Sépia' },
-    { v: '#3e5640', n: 'Verde-musgo' }, { v: '#ffffff', n: 'Branco (para imagens escuras)' }
+    { v: '#1e1e1e', n: 'Carvão' }, { v: '#e11d48', n: 'Rosé vivo' }, { v: '#ec4899', n: 'Pink chiclete' },
+    { v: '#f472b6', n: 'Rosé claro' }, { v: '#db8a9d', n: 'Rosé pastel' }, { v: '#ea580c', n: 'Laranja vivo' },
+    { v: '#16a34a', n: 'Verde vivo' }, { v: '#0891b2', n: 'Turquesa' }, { v: '#2563eb', n: 'Azul vivo' },
+    { v: '#7c3aed', n: 'Violeta vivo' }, { v: '#ffffff', n: 'Branco (para imagens escuras)' }
   ];
   const HOL_COLORS = [
-    { v: '#e4e3ea', n: 'Lilás-acinzentado' }, { v: '#e8eef6', n: 'Azul-claro' }, { v: '#e6efe2', n: 'Verde-claro' },
-    { v: '#f6e7dc', n: 'Pêssego' }, { v: '#ffffff', n: 'Sem fundo' }
+    { v: '#ffffff', n: 'Sem fundo', none: true }, { v: '#fce7f3', n: 'Rosé suave' }, { v: '#fbcfe8', n: 'Rosé pastel' },
+    { v: '#fda4af', n: 'Rosé coral' }, { v: '#f472b6', n: 'Rosé vivo' }, { v: '#fef08a', n: 'Amarelo manteiga' },
+    { v: '#fed7aa', n: 'Pêssego pastel' }, { v: '#bbf7d0', n: 'Verde menta' }, { v: '#bae6fd', n: 'Azul céu' },
+    { v: '#e9d5ff', n: 'Lavanda pastel' }, { v: '#a78bfa', n: 'Violeta vivo' }
   ];
   const MM_PX = 96 / 25.4;
 
@@ -791,7 +805,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     weekStart: 1, country: 'PT',
     imgMode: 'month', imgMonth: 0, imgH: 45,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
-    titleColor: '#1e1e1e', holColor: '#e4e3ea',
+    titleColor: '#1e1e1e', holColor: '#fce7f3',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
     days: {}
   };
@@ -802,14 +816,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   let modalKey = null;
 
   try {
-    // v11 = red Sundays & holidays enabled by default
-    let s = JSON.parse(localStorage.getItem('cal_state_v11') || 'null');
+    // v12 = expanded rosé/pastel/vivid palettes + custom color picker
+    let s = JSON.parse(localStorage.getItem('cal_state_v12') || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev10 = JSON.parse(localStorage.getItem('cal_state_v10') || 'null');
-      if (prev10) {
-        Object.keys(DEFAULTS).forEach((k) => { if (k in prev10 && k !== 'redSunHol') state[k] = prev10[k]; });
+      const prev11 = JSON.parse(localStorage.getItem('cal_state_v11') || localStorage.getItem('cal_state_v10') || 'null');
+      if (prev11) {
+        Object.keys(DEFAULTS).forEach((k) => { if (k in prev11 && !(k === 'holColor' && prev11[k] === '#e4e3ea')) state[k] = prev11[k]; });
       } else {
         const prev = JSON.parse(localStorage.getItem('cal_state_v9') || localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
         if (prev && prev.days) state.days = prev.days;
@@ -818,7 +832,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v11', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem('cal_state_v12', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -874,6 +888,12 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   /* ---------- calendar ---------- */
   const imageFor = (m) => (state.imgMode === 'all' ? images.all : images.months[m]);
   const isLight = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 160; };
+  const relLum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const contrast = (a, b) => { const l1 = relLum(a), l2 = relLum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
 
   function titleEl(y, m) {
     const t = el('div', 'title');
@@ -884,7 +904,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   function renderCalendar(y, m) {
     const wdCls = state.wdStyle === 'border' ? ' wd-border' : state.wdStyle === 'fill' ? ' wd-fill' : '';
-    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + wdCls + (state.centerDays ? ' center-days' : '') + (state.redSunHol ? ' red-sun-hol' : ''));
+    const holBg = state.holColor;
+    let holTxtCls = '';
+    if (state.redSunHol) {
+      if (contrast(holBg, '#c62828') < 3.5) holTxtCls = contrast(holBg, '#ffffff') > contrast(holBg, '#1e1e1e') ? ' hol-dark' : ' hol-ink';
+    } else if (contrast(holBg, '#1e1e1e') < 4.5 && contrast(holBg, '#ffffff') > contrast(holBg, '#1e1e1e')) {
+      holTxtCls = ' hol-dark';
+    }
+    const cal = el('div', 'cal t-' + state.theme + (state.gridLines ? '' : ' no-lines') + wdCls + (state.centerDays ? ' center-days' : '') + (state.redSunHol ? ' red-sun-hol' : '') + holTxtCls);
     cal.style.setProperty('--title-color', state.titleColor);
     cal.style.setProperty('--holiday-bg', state.holColor);
     cal.style.setProperty('--title-scale', state.titleScale / 100);
@@ -1049,13 +1076,34 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   function swatchRow(id, list, k) {
+    const wrap = $(id);
     list.forEach((c) => {
-      const b = el('button', 'swatch');
+      const b = el('button', 'swatch' + (c.none ? ' swatch-none' : ''));
       b.type = 'button'; b.dataset.v = c.v; b.title = c.n; b.setAttribute('aria-label', c.n);
       b.style.background = c.v;
       b.addEventListener('click', () => { state[k] = c.v; syncControls(); render(); });
-      $(id).appendChild(b);
+      wrap.appendChild(b);
     });
+    const custom = el('label', 'swatch swatch-custom');
+    custom.title = 'Escolher outra cor';
+    const inp = document.createElement('input');
+    inp.type = 'color'; inp.setAttribute('aria-label', 'Escolher outra cor');
+    inp.addEventListener('input', () => { state[k] = inp.value.toLowerCase(); syncControls(); render(); });
+    custom.appendChild(inp);
+    wrap.appendChild(custom);
+  }
+
+  function syncSwatches(id, list, val) {
+    const v = String(val || '').toLowerCase();
+    const isPreset = list.some((c) => c.v.toLowerCase() === v);
+    document.querySelectorAll('#' + id + ' .swatch[data-v]').forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.v.toLowerCase() === v)));
+    const custom = document.querySelector('#' + id + ' .swatch-custom');
+    if (!custom) return;
+    custom.classList.toggle('is-custom', !isPreset);
+    custom.setAttribute('aria-pressed', String(!isPreset));
+    custom.style.setProperty('--custom-color', v);
+    const inp = custom.querySelector('input');
+    if (inp && inp.value.toLowerCase() !== v) inp.value = v;
   }
 
   function syncControls() {
@@ -1068,8 +1116,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('imgMonth').value = state.imgMonth;
     $('tScale').value = state.titleScale; $('tScaleOut').textContent = state.titleScale + '%';
     $('fade').value = state.fade; $('fadeOut').textContent = state.fade + '%';
-    document.querySelectorAll('#titleColors .swatch').forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.v === state.titleColor)));
-    document.querySelectorAll('#holColors .swatch').forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.v === state.holColor)));
+    syncSwatches('titleColors', TITLE_COLORS, state.titleColor);
+    syncSwatches('holColors', HOL_COLORS, state.holColor);
 
     const img = getImg();
     document.querySelectorAll('.tile[data-p]').forEach((t) => t.setAttribute('aria-pressed', String(!!img && img.p === t.dataset.p)));
@@ -1156,6 +1204,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       images = { all: newImg('floral-blue'), months: Array.from({ length: 12 }, () => newImg('floral-blue')) };
       zoom = null;
       try {
+        localStorage.removeItem('cal_state_v12');
         localStorage.removeItem('cal_state_v11');
         localStorage.removeItem('cal_state_v10');
         localStorage.removeItem('cal_images_v3');
