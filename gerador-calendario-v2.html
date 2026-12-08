@@ -38,7 +38,6 @@
   --paper-line: #9a9893;
   --paper-backdrop: #f8fafc;
   --paper-hover: rgb(232 107 46 / 7%);
-  --paper-wd-bg: #f1f0ec;
   --paper-red: #c62828;
 
   --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
@@ -306,7 +305,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 /* outer frame drawn by the cells themselves: a container border at the slot edge was dropped by some printer drivers */
 .wd { border-top: 0.15mm solid var(--paper-line); }
 .wd:first-child, .day:nth-child(7n+1) { border-left: 0.15mm solid var(--paper-line); }
-.wd-row { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--u) * 5.53); }
+.day:nth-child(-n+7) { border-top: 0.15mm solid var(--paper-line); }
+.wd-row { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--u) * 5.8); margin: calc(var(--u) * 0.9) 0 calc(var(--u) * 1.5); }
 .wd { display: flex; align-items: center; justify-content: center; padding: 0 0.5mm; border-right: 0.15mm solid var(--paper-line); border-bottom: 0.15mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; }
 .t-modern .wd, .t-minimal .wd { font-size: calc(var(--u) * 2); font-weight: 600; letter-spacing: 0.04em; }
 .t-classic .wd { font-size: calc(var(--u) * 2.45); font-weight: 600; letter-spacing: 0.03em; }
@@ -328,15 +328,19 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-script .note { font-size: max(calc(var(--u) * 2.05), 2.2mm); font-weight: 500; }
 .cal.no-lines .wd, .cal.no-lines .day { border-color: transparent; }
 .cal.wd-border .wd { border-color: var(--paper-line); }
-.cal.wd-fill .wd { background: var(--paper-wd-bg); }
+.cal.wd-fill .wd { background: var(--holiday-bg); }
 .cal.center-days .day { justify-content: center; }
 .cal.red-sun-hol .wd.sun,
 .cal.red-sun-hol .day.sun,
 .cal.red-sun-hol .day.hol { color: var(--paper-red); }
 .cal.hol-dark .day.hl,
-.cal.hol-dark.red-sun-hol .day.hl { color: #fff; }
+.cal.hol-dark.red-sun-hol .day.hl,
+.cal.hol-dark.wd-fill .wd,
+.cal.hol-dark.wd-fill.red-sun-hol .wd.sun { color: #fff; }
 .cal.hol-ink .day.hl,
-.cal.hol-ink.red-sun-hol .day.hl { color: var(--paper-ink); }
+.cal.hol-ink.red-sun-hol .day.hl,
+.cal.hol-ink.wd-fill .wd,
+.cal.hol-ink.wd-fill.red-sun-hol .wd.sun { color: var(--paper-ink); }
 .slot-empty { width: 100%; height: 100%; }
 
 /* ============================================================
