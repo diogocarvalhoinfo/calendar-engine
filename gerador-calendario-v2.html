@@ -236,6 +236,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .btn-block { width: 100%; }
 .btn-link { border: 0; background: none; padding: 0; font-size: var(--text-caption); color: var(--color-muted-foreground); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .btn-link:hover { color: var(--color-foreground); }
+.btn-link.align-start { align-self: flex-start; }
 
 .hint { margin: 0; font-size: var(--text-caption); line-height: 1.45; color: var(--color-muted-foreground); }
 .hint b { font-weight: 600; color: var(--color-foreground); }
@@ -328,12 +329,11 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-script .note { font-size: max(calc(var(--u) * 2.05), 2.2mm); font-weight: 500; }
 
 /* moon phases & seasons footer */
-.astro { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 1.2) calc(var(--u) * 3); padding: calc(var(--u) * 2.7) calc(var(--u) * 2.6) 0; font-family: var(--font-sans); font-size: max(calc(var(--u) * 1.78), 2.3mm); line-height: 1.2; color: var(--paper-ink); }
-.astro-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.7); }
-.astro-lab { font-size: max(calc(var(--u) * 1.22), 1.75mm); letter-spacing: 0.11em; text-transform: uppercase; color: #8b8983; }
-.astro-it { display: inline-flex; align-items: center; gap: calc(var(--u) * 0.65); white-space: nowrap; }
+.astro { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 1.2) calc(var(--u) * 1.5); padding: calc(var(--u) * 2.7) calc(var(--u) * 2.35) 0; font-family: var(--font-sans); font-size: max(calc(var(--u) * 1.78), 2.3mm); line-height: 1.2; color: var(--paper-ink); }
+.astro-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 0.9); }
+.astro-it { display: inline-flex; align-items: center; gap: calc(var(--u) * 0.5); white-space: nowrap; }
 .astro-it b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.astro-it .ico { width: calc(var(--u) * 2.15); height: calc(var(--u) * 2.15); flex: none; }
+.astro-it .ico { width: calc(var(--u) * 2.8); height: calc(var(--u) * 2.8); flex: none; }
 
 .cal.no-lines .wd-row, .cal.no-lines .days { gap: 0.7mm; }
 .cal.no-lines .day, .cal.no-lines:not(.wd-border) .wd { border: 0; }
@@ -486,6 +486,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
             <div class="field"><label for="month">Mês inicial</label><select class="input" id="month"></select></div>
             <div class="field" style="flex:0 0 5.5rem"><label for="year">Ano</label><input class="input" id="year" type="number" min="1900" max="2200"></div>
           </div>
+          <button type="button" class="btn-link align-start" id="btnNow">Ir para o mês atual</button>
           <div class="field"><label for="count">Quantidade</label><select class="input" id="count"></select></div>
           <div class="row">
             <div class="field">
@@ -823,7 +824,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   const now = new Date();
   const DEFAULTS = {
     per: 2, ori: 'landscape', pair: 'next', cut: true, margin: 15,
-    month: 0, year: 2027, count: 12,
+    month: now.getMonth(), year: now.getFullYear(), count: 12,
     weekStart: 1, country: 'PT',
     imgMode: 'month', imgMonth: 0, imgH: 45,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
@@ -854,6 +855,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
+
+  // o calendário passa a arrancar no mês atual; só à primeira abertura, para não sobrepor a escolha do utilizador
+  try {
+    if (!localStorage.getItem('cal_start_v15')) {
+      state.month = now.getMonth();
+      state.year = now.getFullYear();
+      localStorage.setItem('cal_start_v15', '1');
+    }
+  } catch (e) {}
 
   // a linha de corte passa a vir ligada por omissão, uma única vez (não sobrepõe a escolha do utilizador depois disso)
   try { if (!localStorage.getItem('cal_cut_v14')) { state.cut = true; localStorage.setItem('cal_cut_v14', '1'); } } catch (e) {}
@@ -1111,7 +1121,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     if (state.seasons) {
       const si = seasonInfo(y, m);
       const grp = el('div', 'astro-grp');
-      grp.appendChild(el('span', 'astro-lab', 'Estação'));
       const it = el('span', 'astro-it');
       it.appendChild(icon(SEASON_ICONS[si.next === null ? si.key : si.next]));
       if (si.next === null) {
@@ -1457,7 +1466,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     }));
 
     $('btnReset').addEventListener('click', () => {
-      state = Object.assign({}, DEFAULTS, { days: {} });
+      const d = new Date();
+      state = Object.assign({}, DEFAULTS, { days: {}, month: d.getMonth(), year: d.getFullYear() });
       images = { all: newImg('floral-blue'), months: Array.from({ length: 12 }, () => newImg('floral-blue')) };
       zoom = null;
       try {
@@ -1471,6 +1481,11 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       render();
     });
     $('month').addEventListener('change', (e) => { state.month = +e.target.value; render(); });
+    $('btnNow').addEventListener('click', () => {
+      const d = new Date();
+      state.month = d.getMonth(); state.year = d.getFullYear();
+      syncControls(); render();
+    });
     $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; render(); });
     $('count').addEventListener('change', (e) => { state.count = +e.target.value; render(); });
     $('country').addEventListener('change', (e) => { state.country = e.target.value; render(); });
