@@ -265,8 +265,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .sheet.side { flex-direction: row; }
 .slot { flex: 1 1 0; min-width: 0; min-height: 0; padding: var(--m, 15mm); position: relative; }
 .cut .slot + .slot::before { content: ""; position: absolute; border: 0 dashed #c9c7c2; }
-.cut.stack .slot + .slot::before { top: 0; left: 4mm; right: 4mm; border-top-width: 0.25mm; }
-.cut.side .slot + .slot::before { left: 0; top: 4mm; bottom: 4mm; border-left-width: 0.25mm; }
+.cut.stack .slot + .slot::before { top: 0; left: 4mm; right: 4mm; border-top-width: 0.15mm; }
+.cut.side .slot + .slot::before { left: 0; top: 4mm; bottom: 4mm; border-left-width: 0.15mm; }
 
 .cal {
   container-type: size; width: 100%; height: 100%;
@@ -506,7 +506,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Céu</div>
           <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
           <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
-          <label class="check">Linha divisória<input type="checkbox" data-key="divider"><span class="switch"></span></label>
+          <label class="check">Divisória do rodapé<input type="checkbox" data-key="divider"><span class="switch"></span></label>
           <p class="hint">Rodapé do mês. O hemisfério segue os feriados: <b>Brasil → Sul</b>, <b>Portugal → Norte</b>.</p>
         </section>
       </div>
@@ -824,7 +824,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   /* ---------- state ---------- */
   const now = new Date();
   const DEFAULTS = {
-    per: 2, ori: 'landscape', pair: 'next', cut: false, margin: 15,
+    per: 2, ori: 'landscape', pair: 'next', cut: true, margin: 15,
     month: 0, year: 2027, count: 12,
     weekStart: 1, country: 'PT',
     imgMode: 'month', imgMonth: 0, imgH: 45,
@@ -856,6 +856,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     }
   } catch (e) {}
   try { const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null'); if (im && im.months) images = im; } catch (e) {}
+
+  // a linha de corte passa a vir ligada por omissão, uma única vez (não sobrepõe a escolha do utilizador depois disso)
+  try { if (!localStorage.getItem('cal_cut_v14')) { state.cut = true; localStorage.setItem('cal_cut_v14', '1'); } } catch (e) {}
 
   const save = () => { try { localStorage.setItem('cal_state_v13', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
