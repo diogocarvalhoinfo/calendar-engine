@@ -330,7 +330,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 /* moon phases & seasons footer */
 .astro { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 1.2) calc(var(--u) * 3); padding: calc(var(--u) * 2.7) calc(var(--u) * 2.6) 0; font-family: var(--font-sans); font-size: max(calc(var(--u) * 1.78), 2.3mm); line-height: 1.2; color: var(--paper-ink); }
 .astro-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.7); }
-.astro-sep { color: #cfccc6; font-weight: 300; margin-right: calc(var(--u) * -0.9); }
+.astro-lab { font-size: max(calc(var(--u) * 1.22), 1.75mm); letter-spacing: 0.11em; text-transform: uppercase; color: #8b8983; }
+.astro-sep { height: calc(var(--u) * 2.35); border-left: 0.2mm dotted #c6c4bf; margin-right: calc(var(--u) * -0.7); flex: none; }
 .astro-it { display: inline-flex; align-items: center; gap: calc(var(--u) * 0.65); white-space: nowrap; }
 .astro-it b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .astro-it .ico { width: calc(var(--u) * 2.15); height: calc(var(--u) * 2.15); flex: none; }
@@ -505,6 +506,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Céu</div>
           <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
           <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
+          <label class="check">Linha divisória<input type="checkbox" data-key="divider"><span class="switch"></span></label>
           <p class="hint">Rodapé do mês. O hemisfério segue os feriados: <b>Brasil → Sul</b>, <b>Portugal → Norte</b>.</p>
         </section>
       </div>
@@ -829,7 +831,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
-    moon: true, seasons: true,
+    moon: true, seasons: true, divider: true,
     days: {}
   };
   const newImg = (p) => ({ p: p, src: null, x: 50, y: 50, z: 100, fit: 'cover' });
@@ -1109,6 +1111,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     if (state.seasons) {
       const si = seasonInfo(y, m);
       const grp = el('div', 'astro-grp');
+      if (state.divider && moons.length) grp.appendChild(el('span', 'astro-sep'));
       grp.appendChild(el('span', 'astro-lab', 'Estação'));
       const it = el('span', 'astro-it');
       it.appendChild(icon(SEASON_ICONS[si.next === null ? si.key : si.next]));
