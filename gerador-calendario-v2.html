@@ -1107,7 +1107,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     const box = el('div', 'astro');
     if (moons.length) {
       const grp = el('div', 'astro-grp');
-      grp.appendChild(el('span', 'astro-lab', 'Luas'));
       moons.forEach((p) => grp.appendChild(astroItem(p.d, MOON_NAMES[p.q], MOON_RIM + MOON_LIT[p.q])));
       box.appendChild(grp);
     }
