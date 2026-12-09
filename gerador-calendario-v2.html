@@ -1034,19 +1034,42 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     return (astroCache[ck] = months);
   }
 
+  const SEASON_NAMES = ['Primavera', 'Verão', 'Outono', 'Inverno'];
+
   function seasons(y) {
     const south = state.country === 'BR';
     const ck = 'season' + y + (south ? 'S' : 'N');
     if (astroCache[ck]) return astroCache[ck];
-    const names = south
-      ? ['Início do outono', 'Início do inverno', 'Início da primavera', 'Início do verão']
-      : ['Início da primavera', 'Início do verão', 'Início do outono', 'Início do inverno'];
     const months = Array.from({ length: 12 }, () => []);
     for (let i = 0; i < 4; i++) {
       const dt = jdToDate(seasonJDE(y, i));
-      months[dt.getMonth()].push({ d: dt.getDate(), name: names[i], season: i });
+      months[dt.getMonth()].push({ d: dt.getDate(), idx: i });
     }
     return (astroCache[ck] = months);
+  }
+
+  // Estação em vigor no mês e, se houver virada, o dia em que a nova começa.
+  function seasonInfo(y, m) {
+    const south = state.country === 'BR';
+    const ck = 'sinfo' + y + '-' + m + (south ? 'S' : 'N');
+    if (astroCache[ck]) return astroCache[ck];
+    const starts = south ? [2, 3, 0, 1] : [0, 1, 2, 3];
+    const first = new Date(y, m, 1, 0, 0, 0);
+    const last = new Date(y, m + 1, 0, 23, 59, 59);
+    let key = south ? 1 : 3;
+    let next = null, day = null;
+    for (let yy = y - 1; yy <= y; yy++) {
+      const list = seasons(yy);
+      for (let i = 0; i < 12; i++) {
+        for (let j = 0; j < list[i].length; j++) {
+          const e = list[i][j];
+          const dt = new Date(yy, i, e.d, 12);
+          if (dt < first) key = starts[e.idx];
+          else if (dt <= last && next === null) { next = starts[e.idx]; day = e.d; }
+        }
+      }
+    }
+    return (astroCache[ck] = { key: key, next: next, day: day });
   }
 
   const SEASON_ICONS = {
@@ -1076,8 +1099,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   function astroEl(y, m) {
     if (!state.moon && !state.seasons) return null;
     const moons = state.moon ? moonPhases(y)[m] : [];
-    const seas = state.seasons ? seasons(y)[m] : [];
-    if (!moons.length && !seas.length) return null;
     const box = el('div', 'astro');
     if (moons.length) {
       const grp = el('div', 'astro-grp');
@@ -1085,13 +1106,22 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       moons.forEach((p) => grp.appendChild(astroItem(p.d, MOON_NAMES[p.q], MOON_RIM + MOON_LIT[p.q])));
       box.appendChild(grp);
     }
-    if (seas.length) {
+    if (state.seasons) {
+      const si = seasonInfo(y, m);
       const grp = el('div', 'astro-grp');
       grp.appendChild(el('span', 'astro-lab', 'Estação'));
-      seas.forEach((s) => grp.appendChild(astroItem(s.d, s.name, SEASON_ICONS[s.season])));
+      const it = el('span', 'astro-it');
+      it.appendChild(icon(SEASON_ICONS[si.next === null ? si.key : si.next]));
+      if (si.next === null) {
+        it.appendChild(document.createTextNode(SEASON_NAMES[si.key]));
+      } else {
+        it.appendChild(document.createTextNode(SEASON_NAMES[si.key] + ' → ' + SEASON_NAMES[si.next] + ' · '));
+        it.appendChild(el('b', null, si.day));
+      }
+      grp.appendChild(it);
       box.appendChild(grp);
     }
-    return box;
+    return box.childNodes.length ? box : null;
   }
 
   function monthList() {
