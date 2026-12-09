@@ -326,6 +326,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-modern .note, .t-minimal .note, .t-geo .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
 .t-classic .note { font-size: max(calc(var(--u) * 1.65), 2mm); font-weight: 500; }
 .t-script .note { font-size: max(calc(var(--u) * 2.05), 2.2mm); font-weight: 500; }
+
+/* moon phases & seasons footer */
+.astro { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 1.1) calc(var(--u) * 3); padding-top: calc(var(--u) * 1.1); font-family: var(--font-sans); font-size: max(calc(var(--u) * 1.5), 2mm); line-height: 1.2; color: var(--paper-ink); }
+.astro-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.6); }
+.astro-lab { font-size: max(calc(var(--u) * 1.05), 1.55mm); letter-spacing: 0.11em; text-transform: uppercase; color: #8b8983; }
+.astro-it { display: inline-flex; align-items: center; gap: calc(var(--u) * 0.6); white-space: nowrap; }
+.astro-it b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.astro-it .ico { width: calc(var(--u) * 1.9); height: calc(var(--u) * 1.9); flex: none; }
+
 .cal.no-lines .wd-row, .cal.no-lines .days { gap: 0.7mm; }
 .cal.no-lines .day, .cal.no-lines:not(.wd-border) .wd { border: 0; }
 .cal.no-lines.wd-border .wd-row { gap: 0; }
@@ -490,6 +499,13 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
               <select class="input" id="country"><option value="BR">Brasil</option><option value="PT">Portugal</option><option value="NONE">Nenhum</option></select>
             </div>
           </div>
+        </section>
+
+        <section class="blk">
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Céu</div>
+          <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
+          <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
+          <p class="hint">Rodapé do mês. O hemisfério segue os feriados: <b>Brasil → Sul</b>, <b>Portugal → Norte</b>.</p>
         </section>
       </div>
 
@@ -813,6 +829,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
+    moon: true, seasons: true,
     days: {}
   };
   const newImg = (p) => ({ p: p, src: null, x: 50, y: 50, z: 100, fit: 'cover' });
@@ -875,6 +892,206 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       put(10, 1, 'Todos os Santos'); put(11, 1, 'Restauração'); put(11, 8, 'Imac. Conceição'); put(11, 25, 'Natal');
     }
     return (holidayCache[ck] = map);
+  }
+
+  /* ---------- moon phases & seasons ---------- */
+  const RAD = Math.PI / 180;
+  const astroCache = {};
+  const MOON_NAMES = ['Nova', 'Crescente', 'Cheia', 'Minguante'];
+  const MOON_LIT = [
+    '',
+    '<path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/>',
+    '<circle cx="12" cy="12" r="8.6" fill="currentColor"/>',
+    '<path d="M12 3.4a8.6 8.6 0 0 0 0 17.2z" fill="currentColor"/>'
+  ];
+  const MOON_RIM = '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.15" opacity=".4"/>';
+
+  const SEASON_TERMS = [
+    [485, 324.96, 1934.136], [203, 337.23, 32964.467], [199, 342.08, 20.186],
+    [182, 27.85, 445267.112], [156, 73.14, 45036.886], [136, 171.52, 22518.443],
+    [77, 222.54, 65928.934], [74, 296.72, 3034.906], [70, 243.58, 9037.513],
+    [58, 119.81, 33718.147], [52, 297.17, 150.678], [50, 21.02, 2281.226],
+    [45, 247.54, 29929.562], [44, 325.15, 31555.956], [29, 60.93, 4443.417],
+    [18, 155.12, 67555.328], [17, 288.79, 4562.452], [16, 198.04, 62894.029],
+    [14, 199.76, 31436.921], [12, 95.39, 14577.848], [12, 287.11, 31931.756],
+    [12, 320.81, 34777.259], [9, 227.73, 1222.114], [8, 15.45, 16859.074]
+  ];
+
+  const jdToDate = (jde) => new Date((jde - 2440587.5) * 86400000);
+
+  // Meeus, Astronomical Algorithms, cap. 49: instante de uma fase da lua.
+  // q: 0 nova, 1 quarto crescente, 2 cheia, 3 quarto minguante.
+  function phaseJDE(k, q) {
+    const s = Math.sin, c = Math.cos;
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+    let jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
+    const E = 1 - 0.002516 * T - 0.0000074 * T2;
+    const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * RAD;
+    const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * RAD;
+    const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * RAD;
+    const Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * RAD;
+
+    if (q === 0 || q === 2) {
+      const full = q === 2;
+      jde += (full ? -0.40614 : -0.40720) * s(Mp)
+        + (full ? 0.17302 : 0.17241) * E * s(M)
+        + (full ? 0.01614 : 0.01608) * s(2 * Mp)
+        + (full ? 0.01043 : 0.01039) * s(2 * F)
+        + (full ? 0.00734 : 0.00739) * E * s(Mp - M)
+        - (full ? 0.00515 : 0.00514) * E * s(Mp + M)
+        + (full ? 0.00209 : 0.00208) * E * E * s(2 * M)
+        - 0.00111 * s(Mp - 2 * F)
+        - 0.00057 * s(Mp + 2 * F)
+        + 0.00056 * E * s(2 * Mp + M)
+        - 0.00042 * s(3 * Mp)
+        + 0.00042 * E * s(M + 2 * F)
+        + 0.00038 * E * s(M - 2 * F)
+        - 0.00024 * E * s(2 * Mp - M)
+        - 0.00017 * s(Om)
+        - 0.00007 * s(Mp + 2 * M)
+        + 0.00004 * s(2 * Mp - 2 * F)
+        + 0.00004 * s(3 * M)
+        + 0.00003 * s(Mp + M - 2 * F)
+        + 0.00003 * s(2 * Mp + 2 * F)
+        - 0.00003 * s(Mp + M + 2 * F)
+        + 0.00003 * s(Mp - M + 2 * F)
+        - 0.00002 * s(Mp - M - 2 * F)
+        - 0.00002 * s(3 * Mp + M)
+        + 0.00002 * s(4 * Mp);
+    } else {
+      const W = 0.00306 - 0.00038 * E * c(M) + 0.00026 * c(Mp)
+        - 0.00002 * c(Mp - M) + 0.00002 * c(Mp + M) + 0.00002 * c(2 * F);
+      jde += -0.62801 * s(Mp)
+        + 0.17172 * E * s(M)
+        - 0.01183 * E * s(Mp + M)
+        + 0.00862 * s(2 * Mp)
+        + 0.00804 * s(2 * F)
+        + 0.00454 * E * s(Mp - M)
+        - 0.00204 * E * E * s(2 * M)
+        - 0.00180 * s(Mp - 2 * F)
+        - 0.00070 * s(Mp + 2 * F)
+        - 0.00040 * s(3 * Mp)
+        - 0.00034 * E * s(2 * Mp - M)
+        + 0.00032 * E * s(M + 2 * F)
+        + 0.00032 * E * s(M - 2 * F)
+        - 0.00028 * E * E * s(Mp + 2 * M)
+        + 0.00027 * E * s(2 * Mp + M)
+        - 0.00017 * s(Om)
+        - 0.00005 * s(Mp - M - 2 * F)
+        + 0.00004 * s(2 * Mp + 2 * F)
+        - 0.00004 * s(Mp + M + 2 * F)
+        + 0.00004 * s(Mp - 2 * M)
+        + 0.00003 * s(Mp + M - 2 * F)
+        + 0.00003 * s(3 * M)
+        + 0.00002 * s(2 * Mp - 2 * F)
+        + 0.00002 * s(Mp - M + 2 * F)
+        - 0.00002 * s(3 * Mp + M);
+      jde += q === 1 ? W : -W;
+    }
+
+    const A1 = 299.77 + 0.107408 * k - 0.009173 * T2;
+    const A = [A1, 251.88 + 0.016321 * k, 251.83 + 26.651886 * k, 349.42 + 36.412478 * k,
+      84.66 + 18.206239 * k, 141.74 + 53.303771 * k, 207.14 + 2.453732 * k, 154.84 + 7.306860 * k,
+      34.52 + 27.261239 * k, 207.19 + 0.121824 * k, 291.34 + 1.844379 * k, 161.72 + 24.198154 * k,
+      239.56 + 25.513099 * k, 331.55 + 3.592518 * k];
+    const C = [0.000325, 0.000165, 0.000164, 0.000126, 0.000110, 0.000062, 0.000060,
+      0.000056, 0.000047, 0.000042, 0.000040, 0.000037, 0.000035, 0.000023];
+    for (let i = 0; i < A.length; i++) jde += C[i] * s(A[i] * RAD);
+    return jde;
+  }
+
+  // Meeus, cap. 27: equinócios e solstícios. which: 0 março, 1 junho, 2 setembro, 3 dezembro.
+  function seasonJDE(y, which) {
+    const Y = (y - 2000) / 1000, Y2 = Y * Y, Y3 = Y2 * Y, Y4 = Y3 * Y;
+    let jde0;
+    if (which === 0) jde0 = 2451623.80984 + 365242.37404 * Y + 0.05169 * Y2 - 0.00411 * Y3 - 0.00057 * Y4;
+    else if (which === 1) jde0 = 2451716.56767 + 365241.62603 * Y + 0.00325 * Y2 + 0.00888 * Y3 - 0.00030 * Y4;
+    else if (which === 2) jde0 = 2451810.21715 + 365242.01767 * Y - 0.11575 * Y2 + 0.00337 * Y3 + 0.00078 * Y4;
+    else jde0 = 2451900.05952 + 365242.74049 * Y - 0.06223 * Y2 - 0.00823 * Y3 + 0.00032 * Y4;
+    const T = (jde0 - 2451545) / 36525;
+    const W = (35999.373 * T - 2.47) * RAD;
+    const dl = 1 + 0.0334 * Math.cos(W) + 0.0007 * Math.cos(2 * W);
+    let S = 0;
+    for (let i = 0; i < SEASON_TERMS.length; i++) {
+      const t = SEASON_TERMS[i];
+      S += t[0] * Math.cos((t[1] + t[2] * T) * RAD);
+    }
+    return jde0 + 0.00001 * S / dl;
+  }
+
+  function moonPhases(y) {
+    const ck = 'moon' + y;
+    if (astroCache[ck]) return astroCache[ck];
+    const months = Array.from({ length: 12 }, () => []);
+    const kStart = Math.floor((y - 2000) * 12.3685) - 1;
+    for (let i = 0; i <= 15; i++) {
+      for (let q = 0; q < 4; q++) {
+        const dt = jdToDate(phaseJDE(kStart + i + q / 4, q));
+        if (dt.getFullYear() === y) months[dt.getMonth()].push({ d: dt.getDate(), q: q, t: dt });
+      }
+    }
+    months.forEach((list) => list.sort((a, b) => a.t - b.t));
+    return (astroCache[ck] = months);
+  }
+
+  function seasons(y) {
+    const south = state.country === 'BR';
+    const ck = 'season' + y + (south ? 'S' : 'N');
+    if (astroCache[ck]) return astroCache[ck];
+    const names = south
+      ? ['Início do outono', 'Início do inverno', 'Início da primavera', 'Início do verão']
+      : ['Início da primavera', 'Início do verão', 'Início do outono', 'Início do inverno'];
+    const months = Array.from({ length: 12 }, () => []);
+    for (let i = 0; i < 4; i++) {
+      const dt = jdToDate(seasonJDE(y, i));
+      months[dt.getMonth()].push({ d: dt.getDate(), name: names[i], season: i });
+    }
+    return (astroCache[ck] = months);
+  }
+
+  const SEASON_ICONS = {
+    0: '<circle cx="12" cy="12" r="2.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="12" cy="6.4" rx="2.2" ry="3"/><ellipse cx="12" cy="17.6" rx="2.2" ry="3"/><ellipse cx="6.4" cy="12" rx="3" ry="2.2"/><ellipse cx="17.6" cy="12" rx="3" ry="2.2"/></g>',
+    1: '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    2: '<path d="M4 20C4 12 10 5.5 20 4c-1.5 10-8 16.5-16 16z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4 20l8-8" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+    3: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 5.4 9.6 3M12 5.4 14.4 3M12 18.6 9.6 21M12 18.6l2.4 2.4M5.2 9.4 4.4 6.2M7.1 20.4l3-1.1M18.8 9.4l.8-3.2M16.9 20.4l-3-1.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>'
+  };
+
+  const icon = (paths) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('class', 'ico');
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = paths;
+    return s;
+  };
+
+  function astroItem(day, label, paths) {
+    const it = el('span', 'astro-it');
+    it.appendChild(icon(paths));
+    it.appendChild(el('b', null, day));
+    it.appendChild(document.createTextNode(' ' + label));
+    return it;
+  }
+
+  function astroEl(y, m) {
+    if (!state.moon && !state.seasons) return null;
+    const moons = state.moon ? moonPhases(y)[m] : [];
+    const seas = state.seasons ? seasons(y)[m] : [];
+    if (!moons.length && !seas.length) return null;
+    const box = el('div', 'astro');
+    if (moons.length) {
+      const grp = el('div', 'astro-grp');
+      grp.appendChild(el('span', 'astro-lab', 'Luas'));
+      moons.forEach((p) => grp.appendChild(astroItem(p.d, MOON_NAMES[p.q], MOON_RIM + MOON_LIT[p.q])));
+      box.appendChild(grp);
+    }
+    if (seas.length) {
+      const grp = el('div', 'astro-grp');
+      grp.appendChild(el('span', 'astro-lab', 'Estação'));
+      seas.forEach((s) => grp.appendChild(astroItem(s.d, s.name, SEASON_ICONS[s.season])));
+      box.appendChild(grp);
+    }
+    return box;
   }
 
   function monthList() {
@@ -979,6 +1196,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     }
     grid.appendChild(days);
     inner.appendChild(grid);
+    const foot = astroEl(y, m);
+    if (foot) inner.appendChild(foot);
     return cal;
   }
 
