@@ -1118,8 +1118,11 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     const box = el('div', 'astro');
     if (moons.length) {
       const grp = el('div', 'astro-grp');
+      const seen = [];
       moons.forEach((p) => {
-        grp.appendChild(astroItem(p.d, '', MOON_ICON[p.q], '0 0 256 256'));
+        const dup = seen.indexOf(p.q) >= 0;
+        seen.push(p.q);
+        grp.appendChild(astroItem(p.d, dup ? '' : MOON_NAMES[p.q], MOON_ICON[p.q], '0 0 256 256'));
       });
       box.appendChild(grp);
     }
