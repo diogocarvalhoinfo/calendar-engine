@@ -222,7 +222,6 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .bthumb.empty:hover { color: var(--color-foreground); }
 .bthumb-plus { width: 13px; height: 13px; opacity: 0.75; }
 .bthumb-n { position: absolute; left: 4px; bottom: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; pointer-events: none; }
-.bthumb.empty .bthumb-n { background: transparent; color: var(--color-muted-foreground); }
 .bthumb-x { position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 60%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); }
 .bthumb-x:hover { background: rgb(0 0 0 / 82%); }
 .bthumb-x svg { width: 9px; height: 9px; }
@@ -313,8 +312,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .banner-group.side { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
 .banner-group.mosaic { grid-template-columns: 1.6fr 1fr; grid-template-rows: repeat(var(--rows, 1), minmax(0, 1fr)); }
 .banner-group.mosaic .banner:first-child { grid-row: 1 / -1; }
-.banner-group.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows2, 2), minmax(0, 1fr)); }
-.banner-group.grid.n3 .banner:last-child { grid-column: 1 / -1; }
+.banner-group.quad { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows2, 2), minmax(0, 1fr)); }
+.banner-group.quad.n3 .banner:last-child { grid-column: 1 / -1; }
 .banner { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--paper-backdrop); cursor: grab; }
 .banner:active { cursor: grabbing; }
 .banner.drop { outline: 2px dashed var(--color-primary); outline-offset: -2px; }
@@ -536,7 +535,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         </section>
 
         <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Céu</div>
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Astronomia</div>
           <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
           <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
         </section>
@@ -557,7 +556,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
             <div class="seg" data-key="imgLayout">
               <button type="button" data-v="side">Lado a lado</button>
               <button type="button" data-v="mosaic">Mosaico</button>
-              <button type="button" data-v="grid">4 blocos</button>
+              <button type="button" data-v="quad">4 blocos</button>
             </div>
           </div>
           <input type="file" id="file" accept="image/*" hidden>
@@ -1192,7 +1191,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     if (shown.length) {
       const n = shown.length;
       const lay = n > 1 ? state.imgLayout : 'side';
-      const group = el('div', 'banner-group ' + (lay === 'grid' ? 'grid' + (n === 3 ? ' n3' : '') : lay) + (isLight(state.titleColor) ? ' scrim' : ''));
+      const group = el('div', 'banner-group ' + (lay === 'quad' ? 'quad' + (n === 3 ? ' n3' : '') : lay) + (isLight(state.titleColor) ? ' scrim' : ''));
       group.style.height = state.imgH + '%';
       group.style.setProperty('--rows', Math.max(1, n - 1));
       group.style.setProperty('--rows2', Math.ceil(n / 2));
@@ -1394,7 +1393,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       b.setAttribute('aria-label', b.title);
       if (img) b.style.backgroundImage = 'url("' + srcOf(img) + '")';
       else b.innerHTML = '<svg class="bthumb-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-      b.appendChild(el('span', 'bthumb-n', i + 1));
+      if (img) b.appendChild(el('span', 'bthumb-n', i + 1)); // the number only marks blocks that hold an image
       b.addEventListener('click', () => {
         if (img) selectBlock(i);
         else { selectBlock(i); $('file').click(); }
@@ -1712,8 +1711,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       state.imgMonth = state.month;
       syncControls(); render();
     });
-    $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; render(); });
-    $('count').addEventListener('change', (e) => { state.count = +e.target.value; render(); });
+    $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; syncControls(); render(); });
+    $('count').addEventListener('change', (e) => { state.count = +e.target.value; syncControls(); render(); });
     $('country').addEventListener('change', (e) => { state.country = e.target.value; render(); });
     $('tScale').addEventListener('input', (e) => { state.titleScale = +e.target.value; $('tScaleOut').textContent = state.titleScale + '%'; render(); });
     $('fade').addEventListener('input', (e) => { state.fade = +e.target.value; $('fadeOut').textContent = state.fade + '%'; render(); });
