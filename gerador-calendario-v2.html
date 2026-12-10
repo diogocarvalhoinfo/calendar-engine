@@ -212,15 +212,22 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .pg.two.p { grid-template-rows: 1fr 1fr; }
 .pg.two.l { grid-template-columns: 1fr 1fr; }
 
-/* block strip: the month's images, and which one the controls edit */
-.block-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(var(--spacing) * 1.5); }
-.block-strip:empty { display: none; }
-.bthumb { position: relative; height: 54px; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-chip) center / cover no-repeat; cursor: pointer; overflow: hidden; }
+/* block strip: the month's 4 image blocks, and which one the controls edit */
+.block-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--spacing) * 1.5); }
+.bslot { position: relative; min-width: 0; }
+.bthumb { width: 100%; height: 54px; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-chip) center / cover no-repeat; cursor: pointer; overflow: hidden; }
 .bthumb:hover { border-color: var(--color-border-strong); }
 .bthumb[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
-.bthumb-n { position: absolute; left: 4px; bottom: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; }
-.btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
-.btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); }
+.bthumb.empty { display: grid; place-items: center; color: var(--color-muted-foreground); background: var(--color-chip); }
+.bthumb.empty:hover { color: var(--color-foreground); }
+.bthumb-plus { width: 13px; height: 13px; opacity: 0.75; }
+.bthumb-n { position: absolute; left: 4px; bottom: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; pointer-events: none; }
+.bthumb.empty .bthumb-n { background: transparent; color: var(--color-muted-foreground); }
+.bthumb-x { position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 60%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); }
+.bthumb-x:hover { background: rgb(0 0 0 / 82%); }
+.bthumb-x svg { width: 9px; height: 9px; }
+.btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
+.btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); border-color: var(--color-border-strong); }
 .btn-add svg { width: 14px; height: 14px; }
 
 /* switch */
@@ -306,6 +313,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .banner-group.side { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
 .banner-group.mosaic { grid-template-columns: 1.6fr 1fr; grid-template-rows: repeat(var(--rows, 1), minmax(0, 1fr)); }
 .banner-group.mosaic .banner:first-child { grid-row: 1 / -1; }
+.banner-group.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows2, 2), minmax(0, 1fr)); }
+.banner-group.grid.n3 .banner:last-child { grid-column: 1 / -1; }
 .banner { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--paper-backdrop); cursor: grab; }
 .banner:active { cursor: grabbing; }
 .banner.drop { outline: 2px dashed var(--color-primary); outline-offset: -2px; }
@@ -548,6 +557,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
             <div class="seg" data-key="imgLayout">
               <button type="button" data-v="side">Lado a lado</button>
               <button type="button" data-v="mosaic">Mosaico</button>
+              <button type="button" data-v="grid">4 blocos</button>
             </div>
           </div>
           <input type="file" id="file" accept="image/*" hidden>
@@ -787,18 +797,20 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     days: {}
   };
   const newImg = (src) => ({ src: src === undefined ? GENERIC_SRC : src, x: 50, y: 50, z: 100, fit: 'cover' });
-  // each slot (all months, or one month) holds up to 4 image blocks; only blocks with an image are drawn
-  const newPanel = () => ({ items: [newImg()] });
+  // each slot (all months, or one month) always has 4 blocks: [0] comes with the generic mock-up, the rest start empty
+  const newPanel = () => ({ items: [newImg(), null, null, null] });
   const asPanel = (v) => {
     if (!v) return newPanel();
     const list = Array.isArray(v.items) ? v.items : [v];
-    const items = list.map((it) => {
-      if (it && it.src) return { src: it.src, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' };
-      if (it && it.g) return { src: GENERIC_SRC, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' }; // stored mock-up, written back without repeating its bytes
-      if (it && it.p) return newImg(); // an old preset pick becomes the generic mock-up
-      return null;
-    }).filter(Boolean);
-    return { items: items.slice(0, 4) };
+    const items = [];
+    for (let i = 0; i < 4; i++) {
+      const it = list[i];
+      if (it && it.src) items.push({ src: it.src, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' });
+      else if (it && it.g) items.push({ src: GENERIC_SRC, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' }); // stored mock-up, written back without repeating its bytes
+      else if (it && it.p) items.push(newImg()); // an old preset pick becomes the generic mock-up
+      else items.push(null); // empty block stays empty, so the four slots keep their numbers
+    }
+    return { items };
   };
   let state = Object.assign({}, DEFAULTS);
   let images = { all: newPanel(), months: Array.from({ length: 12 }, () => newPanel()) };
@@ -1175,12 +1187,17 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     cal.appendChild(inner);
 
     const panel = panelFor(m);
-    const items = panel.items.slice(0, 4);
-    if (items.length) {
-      const group = el('div', 'banner-group ' + (items.length > 1 ? state.imgLayout : 'side') + (isLight(state.titleColor) ? ' scrim' : ''));
+    const slots = panel.items.slice(0, 4);
+    const shown = slots.map((img, i) => (img ? i : -1)).filter((i) => i >= 0);
+    if (shown.length) {
+      const n = shown.length;
+      const lay = n > 1 ? state.imgLayout : 'side';
+      const group = el('div', 'banner-group ' + (lay === 'grid' ? 'grid' + (n === 3 ? ' n3' : '') : lay) + (isLight(state.titleColor) ? ' scrim' : ''));
       group.style.height = state.imgH + '%';
-      group.style.setProperty('--rows', Math.max(1, items.length - 1));
-      items.forEach((img, i) => {
+      group.style.setProperty('--rows', Math.max(1, n - 1));
+      group.style.setProperty('--rows2', Math.ceil(n / 2));
+      shown.forEach((i) => {
+        const img = slots[i];
         const box = el('div', 'banner' + (img.fit === 'contain' ? ' contain' : ''));
         box.dataset.block = i;
         const im = document.createElement('img');
@@ -1325,28 +1342,29 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   const slotKey = () => (state.imgMode === 'all' ? 'all' : state.imgMonth);
   const curPanel = () => (slotKey() === 'all' ? images.all : images.months[slotKey()]);
   const getImg = () => curPanel().items[state.imgBlock] || null;
+  const imgCount = (p) => p.items.filter(Boolean).length;
+  const isGeneric = (it) => !!it && it.src === GENERIC_SRC;
   function clampBlock() {
-    const n = curPanel().items.length;
-    state.imgBlock = n ? Math.max(0, Math.min(n - 1, +state.imgBlock || 0)) : 0;
+    state.imgBlock = Math.max(0, Math.min(3, +state.imgBlock || 0));
   }
   function addImage(src) {
     const p = curPanel();
-    // the untouched generic mock-up gives way to the first real image instead of becoming block 1
-    if (p.items.length === 1 && p.items[0].src === GENERIC_SRC) {
-      p.items[0] = newImg(src);
-      state.imgBlock = 0;
-      saveImages(); syncControls(); render();
-      return;
+    const sel = +state.imgBlock || 0;
+    let at = p.items[sel] ? -1 : sel; // the selected block, when it is still empty
+    if (at < 0) {
+      const mock = p.items.findIndex(isGeneric); // the untouched mock-up gives way to the first real image
+      if (mock >= 0) at = mock;
+      else at = p.items.findIndex((it) => !it);
     }
-    if (p.items.length >= 4) { replaceImage(slotKey() === 'all' ? null : state.imgMonth, state.imgBlock, src); return; }
-    p.items.push(newImg(src));
-    state.imgBlock = p.items.length - 1;
+    if (at < 0) at = sel; // all four taken: replace the selected image
+    p.items[at] = newImg(src);
+    state.imgBlock = at;
     saveImages(); syncControls(); render();
   }
   function replaceImage(m, i, src) {
     const p = panelFor(m);
     const img = p.items[i];
-    if (!img) { addImage(src); return; }
+    if (!img) { p.items[i] = newImg(src); state.imgBlock = i; saveImages(); syncControls(); render(); return; }
     img.src = src; img.x = 50; img.y = 50; img.z = 100; img.fit = 'cover';
     state.imgBlock = i;
     saveImages(); syncControls(); render();
@@ -1354,7 +1372,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   function removeImage(m, i) {
     const p = panelFor(m);
     if (!p.items[i]) return;
-    p.items.splice(i, 1);
+    p.items[i] = null; // keeps the block numbering; an empty block only disappears from the sheet
     clampBlock(); saveImages(); syncControls(); render();
   }
   function selectBlock(i) {
@@ -1365,17 +1383,34 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   function buildBlockStrip() {
     const box = $('imgBlockStrip');
     box.textContent = '';
-    curPanel().items.forEach((img, i) => {
-      const b = el('button', 'bthumb');
+    const key = slotKey();
+    for (let i = 0; i < 4; i++) {
+      const img = curPanel().items[i];
+      const slot = el('div', 'bslot');
+      const b = el('button', 'bthumb' + (img ? '' : ' empty'));
       b.type = 'button';
       b.setAttribute('aria-pressed', String(i === state.imgBlock));
-      b.title = 'Editar a imagem ' + (i + 1);
+      b.title = img ? 'Editar a imagem do bloco ' + (i + 1) : 'Adicionar imagem no bloco ' + (i + 1);
       b.setAttribute('aria-label', b.title);
-      b.style.backgroundImage = 'url("' + srcOf(img) + '")';
+      if (img) b.style.backgroundImage = 'url("' + srcOf(img) + '")';
+      else b.innerHTML = '<svg class="bthumb-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
       b.appendChild(el('span', 'bthumb-n', i + 1));
-      b.addEventListener('click', () => selectBlock(i));
-      box.appendChild(b);
-    });
+      b.addEventListener('click', () => {
+        if (img) selectBlock(i);
+        else { selectBlock(i); $('file').click(); }
+      });
+      slot.appendChild(b);
+      if (img) {
+        const x = el('button', 'bthumb-x');
+        x.type = 'button';
+        x.title = 'Remover a imagem do bloco ' + (i + 1);
+        x.setAttribute('aria-label', x.title);
+        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(key === 'all' ? null : key, i); });
+        slot.appendChild(x);
+      }
+      box.appendChild(slot);
+    }
   }
 
   function swatchRow(id, list, k) {
@@ -1418,8 +1453,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('month').value = state.month; $('year').value = state.year; $('count').value = state.count; $('country').value = state.country;
     $('imgMonthWrap').hidden = state.imgMode !== 'month';
     $('imgMonth').value = state.imgMonth;
-    $('imgLayoutWrap').hidden = curPanel().items.length < 2;
-    $('btnAddImage').hidden = curPanel().items.length >= 4;
+    $('imgLayoutWrap').hidden = imgCount(curPanel()) < 2;
+    $('btnAddImage').hidden = imgCount(curPanel()) >= 4;
     buildBlockStrip();
     $('tScale').value = state.titleScale; $('tScaleOut').textContent = state.titleScale + '%';
     $('fade').value = state.fade; $('fadeOut').textContent = state.fade + '%';
