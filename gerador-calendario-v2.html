@@ -840,6 +840,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   // a linha de corte passa a vir ligada por omissão, uma única vez (não sobrepõe a escolha do utilizador depois disso)
   try { if (!localStorage.getItem('cal_cut_v14')) { state.cut = true; localStorage.setItem('cal_cut_v14', '1'); } } catch (e) {}
 
+  // o "Mês" da aba Imagem abre sempre no mês que está à vista, para não pedir imagem de outro mês
+  state.imgMonth = state.month;
+
   const save = () => { try { localStorage.setItem('cal_state_v13', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => {
     try {
@@ -1650,10 +1653,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       syncControls();
       render();
     });
-    $('month').addEventListener('change', (e) => { state.month = +e.target.value; render(); });
+    $('month').addEventListener('change', (e) => {
+      state.month = +e.target.value;
+      state.imgMonth = state.month; // a aba Imagem segue o mês que está à vista
+      syncControls(); render();
+    });
     $('btnNow').addEventListener('click', () => {
       const d = new Date();
       state.month = d.getMonth(); state.year = d.getFullYear();
+      state.imgMonth = state.month;
       syncControls(); render();
     });
     $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; render(); });
