@@ -1444,6 +1444,19 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     if (inp && inp.value.toLowerCase() !== v) inp.value = v;
   }
 
+  // the Imagem month picker only lists the months in this document, each with its year
+  function rebuildImgMonths() {
+    const sel = $('imgMonth');
+    const list = monthList();
+    const values = list.map((x) => String(x.m));
+    const same = sel.options.length === list.length && [...sel.options].every((o, i) => o.value === values[i]);
+    if (same) { sel.value = state.imgMonth; return; }
+    if (!values.includes(String(state.imgMonth))) state.imgMonth = state.month;
+    sel.textContent = '';
+    list.forEach((x) => sel.add(new Option(MONTHS[x.m] + ' ' + x.y, x.m)));
+    sel.value = state.imgMonth;
+  }
+
   function syncControls() {
     clampBlock();
     document.querySelectorAll('.layout-opt').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.per === state.per && b.dataset.ori === state.ori)));
@@ -1452,7 +1465,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('twoOpts').hidden = state.per !== 2;
     $('month').value = state.month; $('year').value = state.year; $('count').value = state.count; $('country').value = state.country;
     $('imgMonthWrap').hidden = state.imgMode !== 'month';
-    $('imgMonth').value = state.imgMonth;
+    rebuildImgMonths();
     $('imgLayoutWrap').hidden = imgCount(curPanel()) < 2;
     $('btnAddImage').hidden = imgCount(curPanel()) >= 4;
     buildBlockStrip();
