@@ -238,8 +238,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .btn-link:hover { color: var(--color-foreground); }
 .btn-link.align-start { align-self: flex-start; }
 
-.hint { margin: 0; font-size: var(--text-caption); line-height: 1.45; color: var(--color-muted-foreground); }
-.hint b { font-weight: 600; color: var(--color-foreground); }
 .sidebar-foot { margin-top: auto; flex-shrink: 0; display: flex; flex-direction: column; gap: calc(var(--spacing) * 2); padding-top: calc(var(--spacing) * 2); }
 
 /* ---- preview ---- */
@@ -506,7 +504,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Céu</div>
           <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
           <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
-          <p class="hint">Rodapé do mês. O hemisfério segue os feriados: <b>Brasil → Sul</b>, <b>Portugal → Norte</b>.</p>
         </section>
       </div>
 
@@ -531,7 +528,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
             </div>
             <label class="check">Mostrar imagem inteira<input type="checkbox" id="imgFit"><span class="switch"></span></label>
           </div>
-          <p class="hint">Arraste a imagem na prévia para enquadrar. Ctrl+V cola uma imagem.</p>
         </section>
       </div>
 
@@ -581,7 +577,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
       <div class="sidebar-foot">
         <button type="button" class="btn-send btn-block" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimir ou salvar PDF</button>
-        <p class="hint">Na janela de impressão: papel <b>A4</b>, margens <b>Nenhuma</b>, escala <b>100%</b> e <b>Gráficos de segundo plano</b> ligado.</p>
       </div>
     </aside>
 
