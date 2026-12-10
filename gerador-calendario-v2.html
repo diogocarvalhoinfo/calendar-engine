@@ -212,21 +212,16 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .pg.two.p { grid-template-rows: 1fr 1fr; }
 .pg.two.l { grid-template-columns: 1fr 1fr; }
 
-/* image tiles */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 1.5); }
-.tile { position: relative; aspect-ratio: 3 / 2; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-chip) center / cover no-repeat; cursor: pointer; padding: 0; display: grid; place-items: center; color: var(--color-muted-foreground); font-size: var(--text-micro); overflow: hidden; }
-.tile:hover { border-color: var(--color-border-strong); }
-.tile[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
-.tile .tile-in { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-
-/* block strip: which of the month's image blocks the controls edit */
+/* block strip: the month's images, and which one the controls edit */
 .block-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(var(--spacing) * 1.5); }
-.bthumb { position: relative; aspect-ratio: 3 / 2; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-chip) center / cover no-repeat; cursor: pointer; overflow: hidden; }
+.block-strip:empty { display: none; }
+.bthumb { position: relative; height: 54px; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-chip) center / cover no-repeat; cursor: pointer; overflow: hidden; }
 .bthumb:hover { border-color: var(--color-border-strong); }
 .bthumb[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
-.bthumb.empty { border-style: dashed; }
-.bthumb.empty .bthumb-n { left: 50%; bottom: 50%; transform: translate(-50%, 50%); background: transparent; color: var(--color-muted-foreground); }
 .bthumb-n { position: absolute; left: 4px; bottom: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; }
+.btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
+.btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); }
+.btn-add svg { width: 14px; height: 14px; }
 
 /* switch */
 .check { position: relative; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); font-size: var(--text-control); cursor: pointer; min-height: 26px; }
@@ -314,12 +309,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .banner { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--paper-backdrop); cursor: grab; }
 .banner:active { cursor: grabbing; }
 .banner.drop { outline: 2px dashed var(--color-primary); outline-offset: -2px; }
-.banner.empty { background: transparent; outline: 0.2mm dashed var(--paper-line); outline-offset: -0.2mm; cursor: copy; }
 .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .banner.contain img { object-fit: contain; }
+.banner-x { position: absolute; top: calc(var(--u) * 0.9); right: calc(var(--u) * 0.9); width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); transition: background var(--duration-fast-02) var(--ease-out); }
+.banner-x:hover { background: rgb(0 0 0 / 78%); }
+.banner-x svg { width: 62%; height: 62%; }
 .banner-fade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(255 255 255 / calc(var(--fade) * 100%)) 0%, rgb(255 255 255 / 0%) 52%); }
 .banner-group.scrim .banner-fade { background: linear-gradient(to top, rgb(0 0 0 / calc(var(--fade) * 100%)) 0%, rgb(0 0 0 / 0%) 52%); }
-@media print { .banner.empty { outline: 0; } }
+@media print { .banner-x { display: none; } }
 
 .title { display: flex; align-items: baseline; justify-content: space-between; color: var(--title-color); font-family: var(--f-title); letter-spacing: 0.04em; line-height: 1.05; pointer-events: none; }
 .banner-group .title { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1.68); padding: 0 calc(var(--u) * 3.16); }
@@ -410,7 +407,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   .layout-opt { padding: calc(var(--spacing) * 1.25) 0 calc(var(--spacing) * 1); gap: calc(var(--spacing) * 1); }
   .sidebar-foot { padding-top: calc(var(--spacing) * 1); gap: calc(var(--spacing) * 1.5); }
   .sidebar-foot .btn-send { height: 32px; }
-  .tile { aspect-ratio: 16 / 9; }
   #app-footer { height: 32px; margin-top: calc(var(--spacing) * -8); }
 }
 
@@ -545,15 +541,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
             <button type="button" data-v="month">Uma por mês</button>
           </div>
           <div class="field" id="imgMonthWrap"><label for="imgMonth">Mês</label><select class="input" id="imgMonth"></select></div>
-          <div class="field">
-            <span class="field-label">Blocos</span>
-            <div class="seg" data-key="imgBlocks">
-              <button type="button" data-v="1">1</button>
-              <button type="button" data-v="2">2</button>
-              <button type="button" data-v="3">3</button>
-              <button type="button" data-v="4">4</button>
-            </div>
-          </div>
+          <div class="block-strip" id="imgBlockStrip"></div>
+          <button type="button" class="btn-add" id="btnAddImage"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar imagem</button>
           <div class="field" id="imgLayoutWrap" hidden>
             <span class="field-label">Arranjo</span>
             <div class="seg" data-key="imgLayout">
@@ -561,8 +550,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
               <button type="button" data-v="mosaic">Mosaico</button>
             </div>
           </div>
-          <div class="block-strip" id="imgBlockStrip" hidden></div>
-          <div class="tiles" id="tiles"></div>
           <input type="file" id="file" accept="image/*" hidden>
           <div id="imgCtrls" class="blk">
             <div class="field">
@@ -660,6 +647,114 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 <script>
 (function () {
   'use strict';
+  const svgToDataUri = (svg) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+  // generic placeholder image, preloaded so the cover mock-up reads immediately
+  const GENERIC_SRC = svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+              <defs>
+                <radialGradient id="wash1" cx="25%" cy="35%" r="55%">
+                  <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="wash2" cx="72%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="wash3" cx="50%" cy="70%" r="45%">
+                  <stop offset="0%" stop-color="#dcfce7" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="420" fill="#fbfaf7"/>
+              <rect width="1200" height="420" fill="url(#wash1)"/>
+              <rect width="1200" height="420" fill="url(#wash2)"/>
+              <rect width="1200" height="420" fill="url(#wash3)"/>
+              <g stroke="#5b7a53" stroke-width="3" fill="none" opacity="0.85">
+                <path d="M120 420 Q165 260 220 90"/>
+                <path d="M180 420 Q130 280 75 150"/>
+                <path d="M460 420 Q450 250 480 65"/>
+                <path d="M680 420 Q720 260 760 80"/>
+                <path d="M840 420 Q890 250 930 70"/>
+                <path d="M1040 420 Q1000 280 1070 110"/>
+              </g>
+              <g fill="#7fa374" opacity="0.78">
+                <ellipse cx="145" cy="145" rx="34" ry="24" transform="rotate(-25 145 145)"/>
+                <ellipse cx="215" cy="110" rx="30" ry="22" transform="rotate(15 215 110)"/>
+                <ellipse cx="110" cy="215" rx="32" ry="22" transform="rotate(-35 110 215)"/>
+                <ellipse cx="205" cy="210" rx="28" ry="20" transform="rotate(28 205 210)"/>
+                <ellipse cx="310" cy="360" rx="30" ry="18" transform="rotate(-20 310 360)"/>
+                <ellipse cx="970" cy="300" rx="28" ry="18" transform="rotate(22 970 300)"/>
+                <ellipse cx="1095" cy="180" rx="32" ry="20" transform="rotate(35 1095 180)"/>
+              </g>
+              <g transform="translate(615,245)">
+                <g fill="#6096dc" opacity="0.9">
+                  <circle cx="-48" cy="-42" r="24"/><circle cx="-12" cy="-58" r="26"/>
+                  <circle cx="28" cy="-46" r="24"/><circle cx="-64" cy="-5" r="25"/>
+                  <circle cx="-22" cy="-12" r="28"/><circle cx="20" cy="-10" r="27"/>
+                  <circle cx="58" cy="-6" r="23"/><circle cx="-44" cy="34" r="26"/>
+                  <circle cx="-4" cy="36" r="28"/><circle cx="38" cy="34" r="25"/>
+                  <circle cx="-18" cy="72" r="24"/><circle cx="22" cy="74" r="22"/>
+                </g>
+                <g fill="#93c5fd" opacity="0.85">
+                  <circle cx="-32" cy="-26" r="16"/><circle cx="10" cy="-34" r="17"/>
+                  <circle cx="-46" cy="14" r="16"/><circle cx="2" cy="12" r="18"/>
+                  <circle cx="44" cy="14" r="15"/><circle cx="-16" cy="52" r="16"/>
+                </g>
+                <g fill="#1d4ed8" opacity="0.35">
+                  <circle cx="-22" cy="-12" r="4"/><circle cx="20" cy="-10" r="4"/>
+                  <circle cx="-4" cy="36" r="4"/><circle cx="-48" cy="-42" r="4"/>
+                </g>
+              </g>
+              <g fill="#7c6ab8" opacity="0.88">
+                <ellipse cx="755" cy="95" rx="10" ry="15" transform="rotate(-15 755 95)"/>
+                <ellipse cx="745" cy="128" rx="11" ry="15" transform="rotate(15 745 128)"/>
+                <ellipse cx="732" cy="160" rx="11" ry="15" transform="rotate(-10 732 160)"/>
+                <ellipse cx="722" cy="195" rx="12" ry="16" transform="rotate(12 722 195)"/>
+                <ellipse cx="928" cy="88" rx="10" ry="15" transform="rotate(12 928 88)"/>
+                <ellipse cx="916" cy="120" rx="11" ry="15" transform="rotate(-12 916 120)"/>
+                <ellipse cx="902" cy="155" rx="11" ry="16" transform="rotate(14 902 155)"/>
+                <ellipse cx="890" cy="190" rx="12" ry="16" transform="rotate(-10 890 190)"/>
+              </g>
+              <g id="daisy1" transform="translate(365,165)">
+                <g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5">
+                  <ellipse cx="0" cy="-48" rx="13" ry="34"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(30)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(120)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(150)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(210)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(240)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(270)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(300)"/>
+                  <ellipse cx="0" cy="-48" rx="13" ry="34" transform="rotate(330)"/>
+                </g>
+                <circle cx="0" cy="0" r="22" fill="#f59e0b"/>
+                <circle cx="-4" cy="-4" r="14" fill="#fbbf24"/>
+              </g>
+              <use href="#daisy1" transform="translate(465,60) scale(0.88)"/>
+              <use href="#daisy1" transform="translate(650,25) scale(0.75)"/>
+              <use href="#daisy1" transform="translate(-120,175) scale(0.82)"/>
+              <g transform="translate(75,260)" opacity="0.88">
+                <g fill="#93c5fd">
+                  <circle cx="0" cy="-24" r="18"/><circle cx="23" cy="-8" r="18"/>
+                  <circle cx="14" cy="19" r="18"/><circle cx="-14" cy="19" r="18"/>
+                  <circle cx="-23" cy="-8" r="18"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="#facc15"/>
+              </g>
+              <g transform="translate(1055,105) scale(0.85)" opacity="0.85">
+                <g fill="#93c5fd">
+                  <circle cx="0" cy="-24" r="18"/><circle cx="23" cy="-8" r="18"/>
+                  <circle cx="14" cy="19" r="18"/><circle cx="-14" cy="19" r="18"/>
+                  <circle cx="-23" cy="-8" r="18"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="#facc15"/>
+              </g>
+            </svg>
+  `);
+
 
 
   const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -684,24 +779,26 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     per: 2, ori: 'landscape', pair: 'next', cut: true, margin: 15,
     month: now.getMonth(), year: now.getFullYear(), count: 12,
     weekStart: 1, country: 'PT',
-    imgMode: 'month', imgMonth: 0, imgH: 45, imgBlocks: 1, imgLayout: 'side', imgBlock: 0,
+    imgMode: 'month', imgMonth: 0, imgH: 45, imgLayout: 'side', imgBlock: 0,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
     moon: true, seasons: true,
     days: {}
   };
-  const newImg = () => ({ src: null, x: 50, y: 50, z: 100, fit: 'cover' });
-  // each slot (all months, or one month) holds up to 4 image blocks, empty until the user adds one
-  const newPanel = () => ({ items: [] });
+  const newImg = (src) => ({ src: src === undefined ? GENERIC_SRC : src, x: 50, y: 50, z: 100, fit: 'cover' });
+  // each slot (all months, or one month) holds up to 4 image blocks; only blocks with an image are drawn
+  const newPanel = () => ({ items: [newImg()] });
   const asPanel = (v) => {
     if (!v) return newPanel();
     const list = Array.isArray(v.items) ? v.items : [v];
-    return {
-      items: list.map((it) => (it && it.src
-        ? { src: it.src, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' }
-        : null))
-    };
+    const items = list.map((it) => {
+      if (it && it.src) return { src: it.src, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' };
+      if (it && it.g) return { src: GENERIC_SRC, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' }; // stored mock-up, written back without repeating its bytes
+      if (it && it.p) return newImg(); // an old preset pick becomes the generic mock-up
+      return null;
+    }).filter(Boolean);
+    return { items: items.slice(0, 4) };
   };
   let state = Object.assign({}, DEFAULTS);
   let images = { all: newPanel(), months: Array.from({ length: 12 }, () => newPanel()) };
@@ -744,7 +841,13 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   try { if (!localStorage.getItem('cal_cut_v14')) { state.cut = true; localStorage.setItem('cal_cut_v14', '1'); } } catch (e) {}
 
   const save = () => { try { localStorage.setItem('cal_state_v13', JSON.stringify(state)); } catch (e) {} };
-  const saveImages = () => { try { localStorage.setItem('cal_images_v3', JSON.stringify(images)); } catch (e) {} };
+  const saveImages = () => {
+    try {
+      // the generic mock-up is stored as a marker, so the defaults stay tiny in localStorage
+      const pack = (p) => ({ items: p.items.map((it) => (it && it.src === GENERIC_SRC ? { g: 1, x: it.x, y: it.y, z: it.z, fit: it.fit } : it)) });
+      localStorage.setItem('cal_images_v3', JSON.stringify({ all: pack(images.all), months: images.months.map(pack) }));
+    } catch (e) {}
+  };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
@@ -1069,28 +1172,28 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     cal.appendChild(inner);
 
     const panel = panelFor(m);
-    const total = Math.max(1, state.imgBlocks);
-    const items = Array.from({ length: total }, (_, i) => panel.items[i] || null);
-    if (items.some((it) => srcOf(it))) {
+    const items = panel.items.slice(0, 4);
+    if (items.length) {
       const group = el('div', 'banner-group ' + (items.length > 1 ? state.imgLayout : 'side') + (isLight(state.titleColor) ? ' scrim' : ''));
       group.style.height = state.imgH + '%';
       group.style.setProperty('--rows', Math.max(1, items.length - 1));
       items.forEach((img, i) => {
-        const box = el('div', 'banner' + (img && img.fit === 'contain' ? ' contain' : '') + (srcOf(img) ? '' : ' empty'));
+        const box = el('div', 'banner' + (img.fit === 'contain' ? ' contain' : ''));
         box.dataset.block = i;
-        if (srcOf(img)) {
-          const im = document.createElement('img');
-          im.src = srcOf(img); im.alt = ''; im.draggable = false;
-          applyPos(im, img);
-          box.appendChild(im);
-          box.title = 'Arraste para enquadrar · solte uma imagem para trocar';
-          bindBanner(box, im, img, m, i);
-        } else {
-          box.title = 'Solte uma imagem aqui';
-          box.addEventListener('pointerdown', () => selectBlock(i));
-          box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('drop'); });
-          box.addEventListener('dragleave', () => box.classList.remove('drop'));
-        }
+        const im = document.createElement('img');
+        im.src = srcOf(img); im.alt = ''; im.draggable = false;
+        applyPos(im, img);
+        box.appendChild(im);
+        box.title = 'Arraste para enquadrar · solte uma imagem para trocar';
+        bindBanner(box, im, img, m, i);
+        const x = el('button', 'banner-x');
+        x.type = 'button';
+        x.title = 'Remover esta imagem';
+        x.setAttribute('aria-label', 'Remover esta imagem');
+        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        x.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(m, i); });
+        box.appendChild(x);
         group.appendChild(box);
       });
       if (state.titlePos === 'over') {
@@ -1219,7 +1322,38 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   const slotKey = () => (state.imgMode === 'all' ? 'all' : state.imgMonth);
   const curPanel = () => (slotKey() === 'all' ? images.all : images.months[slotKey()]);
   const getImg = () => curPanel().items[state.imgBlock] || null;
-  function setImg(v) { curPanel().items[state.imgBlock] = v; saveImages(); }
+  function clampBlock() {
+    const n = curPanel().items.length;
+    state.imgBlock = n ? Math.max(0, Math.min(n - 1, +state.imgBlock || 0)) : 0;
+  }
+  function addImage(src) {
+    const p = curPanel();
+    // the untouched generic mock-up gives way to the first real image instead of becoming block 1
+    if (p.items.length === 1 && p.items[0].src === GENERIC_SRC) {
+      p.items[0] = newImg(src);
+      state.imgBlock = 0;
+      saveImages(); syncControls(); render();
+      return;
+    }
+    if (p.items.length >= 4) { replaceImage(slotKey() === 'all' ? null : state.imgMonth, state.imgBlock, src); return; }
+    p.items.push(newImg(src));
+    state.imgBlock = p.items.length - 1;
+    saveImages(); syncControls(); render();
+  }
+  function replaceImage(m, i, src) {
+    const p = panelFor(m);
+    const img = p.items[i];
+    if (!img) { addImage(src); return; }
+    img.src = src; img.x = 50; img.y = 50; img.z = 100; img.fit = 'cover';
+    state.imgBlock = i;
+    saveImages(); syncControls(); render();
+  }
+  function removeImage(m, i) {
+    const p = panelFor(m);
+    if (!p.items[i]) return;
+    p.items.splice(i, 1);
+    clampBlock(); saveImages(); syncControls(); render();
+  }
   function selectBlock(i) {
     if (state.imgBlock === i) return;
     state.imgBlock = i; syncControls(); save();
@@ -1228,33 +1362,17 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   function buildBlockStrip() {
     const box = $('imgBlockStrip');
     box.textContent = '';
-    for (let i = 0; i < state.imgBlocks; i++) {
+    curPanel().items.forEach((img, i) => {
       const b = el('button', 'bthumb');
       b.type = 'button';
       b.setAttribute('aria-pressed', String(i === state.imgBlock));
-      b.title = 'Editar a imagem do bloco ' + (i + 1);
+      b.title = 'Editar a imagem ' + (i + 1);
       b.setAttribute('aria-label', b.title);
-      const src = srcOf(curPanel().items[i]);
-      if (src) b.style.backgroundImage = 'url("' + src + '")';
-      b.classList.toggle('empty', !src);
+      b.style.backgroundImage = 'url("' + srcOf(img) + '")';
       b.appendChild(el('span', 'bthumb-n', i + 1));
       b.addEventListener('click', () => selectBlock(i));
       box.appendChild(b);
-    }
-  }
-
-  function buildTiles() {
-    const box = $('tiles');
-    const own = el('button', 'tile');
-    own.type = 'button'; own.id = 'tileOwn'; own.title = 'Usar uma imagem sua';
-    own.innerHTML = '<span class="tile-in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Sua imagem</span>';
-    own.addEventListener('click', () => $('file').click());
-    box.appendChild(own);
-    const none = el('button', 'tile');
-    none.type = 'button'; none.id = 'tileNone'; none.title = 'Sem imagem';
-    none.innerHTML = '<span class="tile-in"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Sem imagem</span>';
-    none.addEventListener('click', () => { setImg(null); syncControls(); render(); });
-    box.appendChild(none);
+    });
   }
 
   function swatchRow(id, list, k) {
@@ -1289,8 +1407,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   function syncControls() {
-    state.imgBlocks = Math.max(1, Math.min(4, +state.imgBlocks || 1));
-    state.imgBlock = Math.max(0, Math.min(state.imgBlocks - 1, +state.imgBlock || 0));
+    clampBlock();
     document.querySelectorAll('.layout-opt').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.per === state.per && b.dataset.ori === state.ori)));
     document.querySelectorAll('.seg[data-key]').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(String(state[seg.dataset.key]) === b.dataset.v))));
     document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => { c.checked = !!state[c.dataset.key]; });
@@ -1298,8 +1415,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('month').value = state.month; $('year').value = state.year; $('count').value = state.count; $('country').value = state.country;
     $('imgMonthWrap').hidden = state.imgMode !== 'month';
     $('imgMonth').value = state.imgMonth;
-    $('imgLayoutWrap').hidden = state.imgBlocks < 2;
-    $('imgBlockStrip').hidden = state.imgBlocks < 2;
+    $('imgLayoutWrap').hidden = curPanel().items.length < 2;
+    $('btnAddImage').hidden = curPanel().items.length >= 4;
     buildBlockStrip();
     $('tScale').value = state.titleScale; $('tScaleOut').textContent = state.titleScale + '%';
     $('fade').value = state.fade; $('fadeOut').textContent = state.fade + '%';
@@ -1307,11 +1424,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     syncSwatches('holColors', HOL_COLORS, state.holColor);
 
     const img = getImg();
-    const own = $('tileOwn');
-    own.setAttribute('aria-pressed', String(!!img && !!img.src));
-    own.style.backgroundImage = img && img.src ? 'url("' + img.src + '")' : '';
-    own.querySelector('.tile-in').hidden = !!(img && img.src);
-    $('tileNone').setAttribute('aria-pressed', String(!img));
     $('imgZoomWrap').hidden = !img;
     $('imgFitWrap').hidden = !img;
     $('fadeWrap').hidden = !img || state.titlePos !== 'over';
@@ -1324,7 +1436,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     state.imgMonth = m; syncControls(); save();
   }
 
-  function loadImageFile(file) {
+  function loadImageFile(file, m, i) {
     if (!file || !/^image\//.test(file.type)) return;
     const reader = new FileReader();
     reader.onload = () => {
@@ -1339,8 +1451,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
           c.getContext('2d').drawImage(probe, 0, 0, c.width, c.height);
           out = c.toDataURL('image/jpeg', 0.9);
         }
-        const img = newImg(); img.src = out;
-        setImg(img); syncControls(); render();
+        if (m != null && i != null) replaceImage(m, i, out);
+        else addImage(out);
       };
       probe.src = reader.result;
     };
@@ -1508,7 +1620,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     MONTHS.forEach((n, i) => { $('month').add(new Option(n, i)); $('imgMonth').add(new Option(n, i)); });
     for (let i = 1; i <= 12; i++) $('count').add(new Option(i === 1 ? '1 mês' : i === 12 ? '12 meses' : i + ' meses', i));
     ['month', 'count', 'country', 'imgMonth'].forEach((id) => enhanceSelect($(id)));
-    buildTiles();
     swatchRow('titleColors', TITLE_COLORS, 'titleColor');
     swatchRow('holColors', HOL_COLORS, 'holColor');
 
@@ -1552,6 +1663,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('fade').addEventListener('input', (e) => { state.fade = +e.target.value; $('fadeOut').textContent = state.fade + '%'; render(); });
 
     $('file').addEventListener('change', (e) => { loadImageFile(e.target.files[0]); e.target.value = ''; });
+    $('btnAddImage').addEventListener('click', () => $('file').click());
     $('imgMonth').addEventListener('change', (e) => { state.imgMonth = +e.target.value; syncControls(); save(); });
     $('imgH').addEventListener('input', (e) => { state.imgH = +e.target.value; $('imgHOut').textContent = state.imgH + '%'; render(); });
     $('imgZ').addEventListener('input', (e) => { const img = getImg(); if (!img) return; img.z = +e.target.value; $('imgZOut').textContent = img.z + '%'; saveImages(); render(); });
@@ -1568,10 +1680,12 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       const f = e.dataTransfer && e.dataTransfer.files[0];
       if (!f) return;
       const slot = e.target.closest('.slot');
-      if (slot && slot.dataset.m != null) selectImageMonth(+slot.dataset.m);
+      const m = slot && slot.dataset.m != null ? +slot.dataset.m : null;
+      if (m != null) selectImageMonth(m);
       const block = e.target.closest('.banner');
-      if (block && block.dataset.block != null) selectBlock(+block.dataset.block);
-      loadImageFile(f);
+      const i = block && block.dataset.block != null ? +block.dataset.block : null;
+      if (i != null) selectBlock(i);
+      loadImageFile(f, m, i);
     });
 
     const steps = [0.35, 0.5, 0.65, 0.8, 1, 1.25, 1.5];
