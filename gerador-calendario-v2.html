@@ -1225,13 +1225,11 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         group.appendChild(box);
       });
       if (state.titlePos === 'over') {
-        if (state.fade > 0) group.appendChild(el('div', 'banner-fade'));
+        if (n && state.fade > 0) group.appendChild(el('div', 'banner-fade'));
         group.appendChild(titleEl(y, m));
       }
       inner.appendChild(group);
       if (state.titlePos === 'below') inner.appendChild(titleEl(y, m));
-    } else {
-      inner.appendChild(titleEl(y, m));
     }
 
     const grid = el('div', 'grid');
