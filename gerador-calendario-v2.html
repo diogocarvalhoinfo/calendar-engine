@@ -163,10 +163,12 @@ html.dark #icon-sun { display: block; }
 .sb-tab:hover { color: var(--color-foreground); }
 .sb-tab[aria-selected="true"] { background: var(--color-card); color: var(--color-foreground); font-weight: 500; box-shadow: var(--shadow-button); }
 html.dark .sb-tab[aria-selected="true"] { background: #3a3a3a; box-shadow: none; }
-.sb-pane { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4.5); flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; padding-right: calc(var(--spacing) * 1); }
-.sb-pane::-webkit-scrollbar { width: 6px; }
-.sb-pane::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: var(--radius-full); }
-.sb-pane::-webkit-scrollbar-track { background: transparent; }
+.sb-pane { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4.5); flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; -ms-overflow-style: none; }
+.sb-pane::-webkit-scrollbar { width: 0; height: 0; display: none; }
+/* só em janelas mesmo muito baixas, quando o conteúdo não cabe de todo, é que aparece a barra */
+.sb-pane.scrolls { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+.sb-pane.scrolls::-webkit-scrollbar { width: 6px; display: block; }
+.sb-pane.scrolls::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: var(--radius-full); }
 .blk { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); }
 .blk-hdr { display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); font-size: var(--text-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted-foreground); }
 .field { display: flex; flex-direction: column; gap: calc(var(--spacing) * 1); }
@@ -405,7 +407,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 /* ============================================================
    6. RESPONSIVE
    ============================================================ */
-@media (height <= 43.75rem) and (width >= 56.3125rem) {
+@media (height <= 56.25rem) and (width >= 56.3125rem) {
   #top-bar { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 16) calc(var(--spacing) * 1); min-height: 48px; }
   #brand-logo, #brand-logo svg { width: 32px; height: 32px; }
   #brand-name { font-size: var(--text-lg); }
@@ -1345,6 +1347,42 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   /* ---------- sidebar ---------- */
+  // a aba ativa encolhe o suficiente para caber inteira, sem scrollbar à vista
+  let fitRaf = 0;
+  // mede em coordenadas visuais: scrollHeight/clientHeight mentem com zoom aplicado
+  function paneFit(pane) {
+    const box = pane.getBoundingClientRect();
+    let bottom = box.top;
+    [...pane.children].forEach((el) => {
+      if (!el.offsetParent) return;
+      const r = el.getBoundingClientRect();
+      if (r.height) bottom = Math.max(bottom, r.bottom + (parseFloat(getComputedStyle(el).marginBottom) || 0));
+    });
+    return { over: bottom - box.bottom, avail: box.height, used: bottom - box.top };
+  }
+  function fitPane(pane) {
+    if (!pane || pane.hidden) return;
+    pane.style.zoom = '';
+    if (!pane.clientHeight) return;
+    let k = 1;
+    for (let i = 0; i < 10; i++) {
+      const m = paneFit(pane);
+      if (m.over <= -3) break;
+      const next = Math.max(0.7, k * (m.avail / (m.used + 2)) * 0.996);
+      if (next >= k - 0.002) break;
+      k = next;
+      pane.style.zoom = k;
+      if (k <= 0.701) break;
+    }
+    pane.classList.toggle('scrolls', paneFit(pane).over > 1);
+  }
+  function fitSidebar() {
+    cancelAnimationFrame(fitRaf);
+    fitRaf = requestAnimationFrame(() => {
+      document.querySelectorAll('.sb-pane').forEach(fitPane);
+    });
+  }
+
   const slotKey = () => (state.imgMode === 'all' ? 'all' : state.imgMonth);
   const curPanel = () => (slotKey() === 'all' ? images.all : images.months[slotKey()]);
   const getImg = () => curPanel().items[state.imgBlock] || null;
@@ -1486,6 +1524,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('fadeWrap').hidden = !img || state.titlePos !== 'over';
     $('imgH').value = state.imgH; $('imgHOut').textContent = state.imgH + '%';
     if (img) { $('imgZ').value = img.z; $('imgZOut').textContent = img.z + '%'; $('imgFit').checked = img.fit === 'contain'; }
+    fitSidebar();
   }
 
   function selectImageMonth(m) {
@@ -1662,6 +1701,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         b.tabIndex = on ? 0 : -1;
         $('panel-' + b.dataset.tab).hidden = !on;
       });
+      fitSidebar();
     };
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => activateTab(b.dataset.tab));
@@ -1756,6 +1796,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('zoomOut').addEventListener('click', () => { zoom = [...steps].reverse().find((s) => s < cur() - 0.01) || steps[0]; layoutPreview(); });
     $('zoomFit').addEventListener('click', () => { zoom = null; layoutPreview(); });
     new ResizeObserver(() => layoutPreview()).observe(stage);
+    window.addEventListener('resize', fitSidebar);
 
     const syncTheme = () => {
       const lbl = document.documentElement.classList.contains('dark') ? 'Modo claro' : 'Modo noturno';
@@ -1808,7 +1849,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   bind();
   syncControls();
   render();
-  if (document.fonts) document.fonts.ready.then(layoutPreview);
+  fitSidebar();
+  if (document.fonts) document.fonts.ready.then(() => { layoutPreview(); fitSidebar(); });
 })();
 </script>
 </body>
