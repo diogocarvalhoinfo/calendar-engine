@@ -156,14 +156,17 @@ html.dark #icon-sun { display: block; }
 .panel { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
 
 /* ---- sidebar ---- */
-.sidebar { overflow-y: auto; padding: calc(var(--spacing) * 3.5); display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); scrollbar-width: none; -ms-overflow-style: none; }
+.sidebar { overflow: hidden; padding: calc(var(--spacing) * 3.5); display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); }
 .sidebar::-webkit-scrollbar { display: none; }
 .sb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; background: var(--color-chip); border-radius: var(--radius-md); flex-shrink: 0; }
 .sb-tab { height: 30px; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: var(--text-xs); color: var(--color-muted-foreground); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out); }
 .sb-tab:hover { color: var(--color-foreground); }
 .sb-tab[aria-selected="true"] { background: var(--color-card); color: var(--color-foreground); font-weight: 500; box-shadow: var(--shadow-button); }
 html.dark .sb-tab[aria-selected="true"] { background: #3a3a3a; box-shadow: none; }
-.sb-pane { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4.5); }
+.sb-pane { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4.5); flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; padding-right: calc(var(--spacing) * 1); }
+.sb-pane::-webkit-scrollbar { width: 6px; }
+.sb-pane::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: var(--radius-full); }
+.sb-pane::-webkit-scrollbar-track { background: transparent; }
 .blk { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); }
 .blk-hdr { display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); font-size: var(--text-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted-foreground); }
 .field { display: flex; flex-direction: column; gap: calc(var(--spacing) * 1); }
@@ -424,6 +427,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   #brand-name { font-size: var(--text-base); }
   #brand, #top-actions { flex: none; }
   .workspace { grid-template-columns: minmax(0, 1fr); padding: calc(var(--spacing) * 4); gap: calc(var(--spacing) * 4); flex: none; }
+  .sidebar, .sb-pane { overflow: visible; }
   .preview { min-height: 70vh; }
   #app-footer { margin: calc(var(--spacing) * 4) 0 0; height: auto; padding-bottom: calc(var(--spacing) * 8); }
 }
@@ -788,7 +792,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     per: 2, ori: 'landscape', pair: 'next', cut: true, margin: 15,
     month: now.getMonth(), year: now.getFullYear(), count: 12,
     weekStart: 1, country: 'PT',
-    imgMode: 'month', imgMonth: 0, imgH: 45, imgLayout: 'side', imgBlock: 0,
+    imgMode: 'month', imgMonth: 0, imgH: 45, imgLayout: 'mosaic', imgBlock: 0,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
     titleColor: '#1e1e1e', holColor: '#e4e3ea',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
@@ -853,6 +857,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   // o "Mês" da aba Imagem abre sempre no mês que está à vista, para não pedir imagem de outro mês
   state.imgMonth = state.month;
+
+  // o arranjo passa a arrancar no mosaico, uma única vez (não sobrepõe a escolha do utilizador depois disso)
+  try { if (!localStorage.getItem('cal_layout_v17')) { state.imgLayout = 'mosaic'; localStorage.setItem('cal_layout_v17', '1'); } } catch (e) {}
 
   const save = () => { try { localStorage.setItem('cal_state_v13', JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => {
