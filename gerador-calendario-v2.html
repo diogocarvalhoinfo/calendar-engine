@@ -232,10 +232,7 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .bthumb-x svg { width: 9px; height: 9px; }
 .btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
 .btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); border-color: var(--color-border-strong); }
-.btn-add:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-add:disabled:hover { color: var(--color-muted-foreground); background: transparent; border-color: var(--color-border); }
 .btn-add svg { width: 14px; height: 14px; }
-.is-off { opacity: 0.45; pointer-events: none; }
 
 /* switch */
 .check { position: relative; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); font-size: var(--text-control); cursor: pointer; min-height: 26px; }
@@ -1515,12 +1512,11 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('month').value = state.month; $('year').value = state.year; $('count').value = state.count; $('country').value = state.country;
     $('imgMonthWrap').hidden = state.imgMode !== 'month';
     rebuildImgMonths();
-    // os controlos ocupam sempre o mesmo espaço: nada salta quando entra ou sai uma imagem
+    // nada neste painel muda de aspeto quando entra ou sai uma imagem:
+    // os controlos ficam sempre no mesmo sítio, ativos e com o mesmo valor por omissão
     const nImgs = imgCount(curPanel());
     $('imgLayoutWrap').hidden = false;
-    $('imgLayoutWrap').classList.toggle('is-off', nImgs < 2);
-    $('btnAddImage').disabled = nImgs >= 4;
-    $('btnAddImage').title = nImgs >= 4 ? 'Máximo de 4 imagens' : '';
+    $('btnAddImage').title = nImgs >= 4 ? 'Substituir a imagem do bloco selecionado' : '';
     buildBlockStrip();
     $('tScale').value = state.titleScale; $('tScaleOut').textContent = state.titleScale + '%';
     $('fade').value = state.fade; $('fadeOut').textContent = state.fade + '%';
@@ -1532,12 +1528,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('imgFitWrap').hidden = false;
     $('fadeWrap').hidden = !img || state.titlePos !== 'over';
     $('imgH').value = state.imgH; $('imgHOut').textContent = state.imgH + '%';
-    $('imgZoomWrap').classList.toggle('is-off', !img);
-    $('imgFitWrap').classList.toggle('is-off', !img);
-    $('imgZ').disabled = !img; $('imgFit').disabled = !img;
     $('imgZ').value = img ? img.z : 100;
-    $('imgZOut').textContent = img ? img.z + '%' : '—';
+    $('imgZOut').textContent = (img ? img.z : 100) + '%';
     $('imgFit').checked = img ? img.fit === 'contain' : false;
+    $('imgFit').disabled = !img;
     fitSidebar();
   }
 
@@ -1782,7 +1776,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     $('btnAddImage').addEventListener('click', () => $('file').click());
     $('imgMonth').addEventListener('change', (e) => { state.imgMonth = +e.target.value; syncControls(); save(); });
     $('imgH').addEventListener('input', (e) => { state.imgH = +e.target.value; $('imgHOut').textContent = state.imgH + '%'; render(); });
-    $('imgZ').addEventListener('input', (e) => { const img = getImg(); if (!img) return; img.z = +e.target.value; $('imgZOut').textContent = img.z + '%'; saveImages(); render(); });
+    $('imgZ').addEventListener('input', (e) => { const img = getImg(); if (!img) { e.target.value = 100; $('imgZOut').textContent = '100%'; return; } img.z = +e.target.value; $('imgZOut').textContent = img.z + '%'; saveImages(); render(); });
     $('imgFit').addEventListener('change', (e) => { const img = getImg(); if (!img) return; img.fit = e.target.checked ? 'contain' : 'cover'; saveImages(); render(); });
 
     document.addEventListener('paste', (e) => {
