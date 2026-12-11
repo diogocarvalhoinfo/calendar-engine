@@ -1195,13 +1195,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     const panel = panelFor(m);
     const slots = panel.items.slice(0, 4);
     const shown = slots.map((img, i) => (img ? i : -1)).filter((i) => i >= 0);
-    if (shown.length) {
+    // a faixa de imagens ocupa sempre o mesmo lugar: mesmo sem imagens fica reservada,
+    // para o calendário não saltar quando se adiciona ou remove a primeira imagem
+    {
       const n = shown.length;
       const lay = n > 1 ? state.imgLayout : 'side';
-      const group = el('div', 'banner-group ' + (lay === 'quad' ? 'quad' + (n === 3 ? ' n3' : '') : lay) + (isLight(state.titleColor) ? ' scrim' : ''));
+      const group = el('div', 'banner-group ' + (lay === 'quad' ? 'quad' + (n === 3 ? ' n3' : '') : lay) + (isLight(state.titleColor) ? ' scrim' : '') + (n ? '' : ' empty'));
       group.style.height = state.imgH + '%';
       group.style.setProperty('--rows', Math.max(1, n - 1));
-      group.style.setProperty('--rows2', Math.ceil(n / 2));
+      group.style.setProperty('--rows2', Math.max(2, Math.ceil(n / 2)));
       shown.forEach((i) => {
         const img = slots[i];
         const box = el('div', 'banner' + (img.fit === 'contain' ? ' contain' : ''));
