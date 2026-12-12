@@ -26,6 +26,8 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--color-action-hover` | `var(--color-hover-overlay)` | `var(--color-hover-overlay)` | O fundo dos botões da barra do topo ao passar o mouse |
 | `--color-stage` | `#e9e8e4` | `#171717` | O fundo da área da prévia |
 | `--color-modal-backdrop` | `rgb(0 0 0 / 72%)` | — | O fundo escurecido atrás dos modais |
+| `--color-drop-placeholder` | `color-mix(in srgb, var(--color-foreground) 5%, transparent)` | — | O lugar onde a miniatura arrastada vai cair |
+| `--color-drop-placeholder-border` | `color-mix(in srgb, var(--color-foreground) 8%, transparent)` | — | A borda desse lugar |
 
 ## 2. Papel
 
@@ -105,6 +107,7 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--duration-moderate-02` | `240ms` | — | A entrada dos modais (240 ms) |
 | `--duration-pulse` | `1.2s` | — | O pulso do botão de exportar no modo administrador (1,2 s) |
 | `--ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | — | A curva das transições |
+| `--ease-emphasized` | `cubic-bezier(0.2, 0, 0, 1)` | — | A curva das miniaturas que deslizam no arrasto |
 
 O papel da folha fica branco nos dois temas: a folha é o que se imprime.
 

@@ -89,11 +89,14 @@
   --z-modal: 1055;
   --z-dragging: 2; /* local: the block thumbnail being dragged */
   --shadow-dragging: 0 8px 20px rgb(0 0 0 / 35%);
+  --color-drop-placeholder: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+  --color-drop-placeholder-border: color-mix(in srgb, var(--color-foreground) 8%, transparent);
 
   --duration-fast-02: 110ms;
   --duration-moderate-02: 240ms;
   --duration-pulse: 1.2s;
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 }
 
 html.dark {
@@ -251,12 +254,15 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .bthumb-x { position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 60%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); }
 .bthumb-x:hover { background: rgb(0 0 0 / 82%); }
 .bthumb-x svg { width: 9px; height: 9px; }
-/* drag to reorder: the thumbnail follows the pointer, the slot it would land on is outlined */
-.bthumb:not(.empty) { touch-action: none; cursor: grab; }
-.bslot.dragging { z-index: var(--z-dragging); }
+/* Drag to reorder, as the thumbnails of the capture-engine and the shortcuts of the Workpad Engine: the held block floats
+   at 75% under the pointer, a soft place marks where it lands, and the others slide to their place */
+.bthumb:not(.empty) { cursor: grab; }
+.bslot.reorder-anim { transition: transform var(--duration-moderate-02) var(--ease-emphasized); }
+.bslot.dragging { position: fixed; margin: 0; z-index: var(--z-dragging); opacity: 0.95; transform: scale(0.75); transform-origin: top left; transition: none; pointer-events: none; }
 .bslot.dragging .bthumb { cursor: grabbing; box-shadow: var(--shadow-dragging); }
 .bslot.dragging .bthumb-x { display: none; }
-.bslot.drop-target .bthumb { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
+.reorder-placeholder { box-sizing: border-box; height: 54px; border-radius: var(--radius-md); background: var(--color-drop-placeholder); border: 1px solid var(--color-drop-placeholder-border); }
+@media (prefers-reduced-motion: reduce) { .bslot.reorder-anim { transition: none; } }
 .btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
 .btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); border-color: var(--color-border-strong); }
 .btn-add svg { width: 14px; height: 14px; }
@@ -1553,36 +1559,85 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   // the html has `zoom` on large screens; pointer distances are in screen pixels
   const uiZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  // Drag of the blocks, as the thumbnails of the capture-engine and the shortcuts of the Workpad Engine (D-0033 there):
+  // the held block floats under the pointer, a placeholder marks where it lands, and the others slide (FLIP).
+  // By the finger, the block lifts after a long press, so the panel still scrolls.
+  const DRAG_THRESHOLD = 6, LONG_PRESS = 500;
   function startBlockDrag(ev, b, slot, from) {
-    if (ev.button !== 0) return;
+    if (ev.button != null && ev.button !== 0) return;
     const strip = $('imgBlockStrip');
     const sx = ev.clientX, sy = ev.clientY;
-    const z = uiZoom();
-    let on = false, to = from;
-    b.setPointerCapture(ev.pointerId);
-    const slots = () => [...strip.querySelectorAll('.bslot')];
-    const move = (e) => {
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (!on && Math.hypot(dx, dy) < 5) return;
-      on = true;
+    let active = false, ph = null, grabDX = 0, grabDY = 0, lastX = sx, lastY = sy, longTimer = null;
+    const others = () => [...strip.children].filter((c) => c !== slot && c !== ph);
+    const place = (cx, cy) => { const z = uiZoom(); slot.style.left = (cx - grabDX) / z + 'px'; slot.style.top = (cy - grabDY) / z + 'px'; };
+    const lift = () => {
+      active = true;
+      const z = uiZoom(), r = slot.getBoundingClientRect();
+      grabDX = (sx - r.left) * 0.75; grabDY = (sy - r.top) * 0.75;
+      ph = el('div', 'reorder-placeholder');
+      strip.insertBefore(ph, slot);
+      slot.style.width = r.width / z + 'px';
       slot.classList.add('dragging');
-      b.style.transform = 'translate(' + dx / z + 'px,' + dy / z + 'px)';
-      const all = slots();
-      to = all.findIndex((s) => { const r = s.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; });
-      if (to < 0) to = e.clientX < all[0].getBoundingClientRect().left ? 0 : 3;
-      all.forEach((s, k) => s.classList.toggle('drop-target', on && k === to && k !== from));
+      place(lastX, lastY);
+      b.style.touchAction = 'none';
+      try { b.setPointerCapture(ev.pointerId); } catch (e) { /* the pointer already ended */ }
     };
+    // the index where the placeholder goes, by the resting geometry of the other blocks (the slide does not move it)
+    const targetIndex = (cx) => {
+      const z = uiZoom(), sr = strip.getBoundingClientRect(), px = (cx - sr.left) / z;
+      const list = others();
+      for (let k = 0; k < list.length; k++) {
+        const o = list[k];
+        if (px < o.offsetLeft - strip.offsetLeft + o.offsetWidth / 2) return k;
+      }
+      return list.length;
+    };
+    const placeAt = (cx, cy) => {
+      place(cx, cy);
+      const list = others(), to = targetIndex(cx);
+      const cur = [...strip.children].filter((c) => c !== slot).indexOf(ph);
+      if (to === cur) return;
+      const firsts = new Map(list.map((o) => [o, o.getBoundingClientRect()]));
+      if (to >= list.length) strip.appendChild(ph); else strip.insertBefore(ph, list[to]);
+      const z = uiZoom();
+      list.forEach((o) => {
+        const f = firsts.get(o), l = o.getBoundingClientRect();
+        const dx = (f.left - l.left) / z, dy = (f.top - l.top) / z;
+        if (!dx && !dy) return;
+        o.classList.remove('reorder-anim');
+        o.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        requestAnimationFrame(() => { o.classList.add('reorder-anim'); o.style.transform = ''; });
+      });
+    };
+    const move = (e) => {
+      lastX = e.clientX; lastY = e.clientY;
+      if (!active) {
+        if (e.pointerType === 'touch' || Math.hypot(lastX - sx, lastY - sy) < DRAG_THRESHOLD) return;
+        lift();
+      }
+      e.preventDefault();
+      placeAt(lastX, lastY);
+    };
+    const touchBlock = (e) => { if (active) e.preventDefault(); };
     const up = () => {
-      b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
-      b.style.transform = '';
-      slots().forEach((s) => s.classList.remove('dragging', 'drop-target'));
-      if (!on) return;
+      clearTimeout(longTimer);
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      strip.removeEventListener('touchmove', touchBlock);
+      b.style.touchAction = '';
+      if (!active) return;
+      const to = [...strip.children].filter((c) => c !== slot).indexOf(ph);
       b.dataset.dragged = '1';
-      moveBlock(from, to);
+      // the click that follows a drag does not open the file picker
+      const swallow = (e2) => { e2.stopPropagation(); e2.preventDefault(); };
+      window.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
+      if (to === from) buildBlockStrip(); else moveBlock(from, to);
     };
-    b.addEventListener('pointermove', move);
-    b.addEventListener('pointerup', up);
-    b.addEventListener('pointercancel', up);
+    window.addEventListener('pointermove', move, { passive: false });
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    strip.addEventListener('touchmove', touchBlock, { passive: false });
+    if (ev.pointerType === 'touch') longTimer = setTimeout(lift, LONG_PRESS);
   }
 
   function swatchRow(id, list, k) {

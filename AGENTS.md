@@ -123,7 +123,7 @@ As chaves `cal_state_v4` a `cal_state_v12` são lidas uma vez, para trazer as an
 - O "Exportar versão" grava uma cópia que abre com as opções, as anotações e as imagens, por `file://` e por `http`, e uma cópia da cópia mantém a configuração.
 - Duas cópias abertas no mesmo navegador não mudam uma a outra.
 - O "Restaurar padrão" de uma cópia volta à configuração dela.
-- As miniaturas mudam de ordem pelo arrasto e pelo Alt + setas, e a ordem fica ao recarregar.
+- As miniaturas mudam de ordem pelo arrasto e pelo Alt + setas, e a ordem fica ao recarregar. No arrasto, a miniatura segue o ponteiro e as outras deslizam, como no capture-engine. Pelo dedo, ela sobe depois de um toque longo.
 
 ## 6. Decisões
 

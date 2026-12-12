@@ -89,7 +89,7 @@ As escolhas ficam guardadas no navegador, e o calendário abre como ficou.
 ### Imagem
 
 - **Igual em todos ou uma por mês:** com uma por mês, o seletor "Mês" escolhe o mês que as miniaturas mostram.
-- **Miniaturas:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ tira a imagem, e o arrasto muda a ordem; pelo teclado, o Alt + setas.
+- **Miniaturas:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ tira a imagem, e o arrasto muda a ordem: as outras miniaturas deslizam para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
 - **Adicionar imagem:** o botão, o Ctrl+V ou uma imagem arrastada para a prévia.
 - **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado, a altura da faixa das imagens e o zoom. Na prévia, o arrasto dentro de uma imagem muda o enquadramento.
 
