@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt">
-<!--
+<html lang="pt"><!--
   © 2026 Calendar Engine · Diogo Carvalho
   https://github.com/diogocarvalhoinfo/calendar-engine
   Licensed under the MIT License. See LICENSE for full terms.
--->
-<head>
+--><head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSI2NCA2NCAzODQgMzg0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIzMjgiIHkxPSIzMjgiIHgyPSIzNzYiIHkyPSIzNzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNWE4MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmQ4MmIiLz48L2xpbmVhckdyYWRpZW50PjxzdHlsZT4uY2l7ZmlsbDojMDAwMDAwfUBtZWRpYShwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXsuY2l7ZmlsbDojZmZmZmZmfX08L3N0eWxlPjwvZGVmcz48cmVjdCB4PSIxMzYiIHk9IjE0OCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMiIgcng9IjE2IiBjbGFzcz0iY2kiLz48cmVjdCB4PSIxNzYiIHk9IjEyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGNsYXNzPSJjaSIvPjxyZWN0IHg9IjMxMiIgeT0iMTI0IiB3aWR0aD0iMjQiIGhlaWdodD0iNDgiIHJ4PSIxMiIgY2xhc3M9ImNpIi8+PHJlY3QgeD0iMTM2IiB5PSIyMDAiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE2IiBjbGFzcz0iY2kiLz48cmVjdCB4PSIyMDAiIHk9IjIwMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTYiIGNsYXNzPSJjaSIvPjxyZWN0IHg9IjI2NCIgeT0iMjAwIiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNiIgY2xhc3M9ImNpIi8+PHJlY3QgeD0iMzI4IiB5PSIyMDAiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE2IiBjbGFzcz0iY2kiLz48cmVjdCB4PSIxMzYiIHk9IjI2NCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTYiIGNsYXNzPSJjaSIvPjxyZWN0IHg9IjIwMCIgeT0iMjY0IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNiIgY2xhc3M9ImNpIi8+PHJlY3QgeD0iMjY0IiB5PSIyNjQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE2IiBjbGFzcz0iY2kiLz48cmVjdCB4PSIzMjgiIHk9IjI2NCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTYiIGNsYXNzPSJjaSIvPjxyZWN0IHg9IjEzNiIgeT0iMzI4IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNiIgY2xhc3M9ImNpIi8+PHJlY3QgeD0iMjAwIiB5PSIzMjgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE2IiBjbGFzcz0iY2kiLz48cmVjdCB4PSIyNjQiIHk9IjMyOCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTYiIGNsYXNzPSJjaSIvPjxyZWN0IHg9IjMyOCIgeT0iMzI4IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAJF0lEQVR4nOzdbWhT7RkH8Os+OWnS9vGlDtv6sinTtiot+sxW6iNIQcVXcH5zmx90U+gHxVWcfhERGSrihnbIEP0ibAw/CEXwBfTDcIoKdfhuC+6hmZu2Uxv7pE21TZPdyUnaU59cSUxO7nPM8/8hh5AmF4n59z537nOuU40AGBoBMBAOYCEcwEI4gIVwAAvhABbCASyEA1gIB7AQDmAhHMBCOICFcAAL4QAWwgEshANYCAewEA5gIRzAQjiAhXAAC+EAFsIBLIQDWAgHsBAOYCEcwNLpSzBlypSNGzcuW7Zs4sSJt2/fvnz58osXL+jLMXfu3PXr18vX39fXJ1//pUuXent7yfEEOd6ePXsOHDhQVlY2ek8oFDp79uz+/fsDgQA526RJk44ePbpjxw5dH/s99Pv9hw8fPnnyJDmbi5ytubm5tbW1uLjYfKemaQ0NDdOnT29rayNnO3/+/NatW+ULNt8p386aNWt8Pt+DBw/IwRw9csi9ycuXL0tKSrgHrFq16saNG+RUK1euvH79OvfTYDA4Y8aM9+/fk1M5ekK6ZMmSFMmg2P8+OVjqlyffWmNjIzmYo8OxaNGiHB9gry/99Tv624rX6039AI/HQw6W9uWlfYP2wjoHsBAOYCEcwEI4gGXPhHTx4sW1tbWzZ88WItVCS1NTE6UkKxw6dIicSr681A+QbzD1649EIl1dXU+ePLl//z4pp3QRTC4hy7XwgwcPlpaWEnyOgYEBGSO54i4PHZAq6sKxdOnSc+fOLViwgCBbz5492759+507d0gJdeG4du3a6tWrCXJz9erVdevWkRKKDrzJ42e7d+8myFlVVVVPT097ezvln6KRo6Ojo6amhsAKnZ2d8+bNo/xTEQ75lUROoz45bA1ZGxkZKSoqCofDlGcqPjA5ZiAZFnK5XNXV1ZR/+MyApWi30t/fn/rMDMjc4OCgXCiS62OUZypGDvk2Hj9+TGCRR48eKUgGKdutHD9+nMAix44dIyUUrXM8f/582rRp9fX1BLk5c+bMiRMnSAl1K6RyznHv3j15vI0gW0+fPm1oaJBzDlJC3beVYDBYV1e3ZcsWOTkl+EzyP23z5s3yV0tZMsiu1oQMD9nDD+iQPXxZsAgGLIQDWAgHsBAOYCEcwEI4gIVwAMu2RupZs2YlXQQzln18Ph9lC5Wtojoc8+fPP3XqVGNj44QJE1I8LBAI3L17t6WlRR5NIFT+/MqWUHrZp507d168eLGmpibttQnkA+bMmbNt27Z3795lcqY1KueDunA0NzefPn3afN20tNxu94YNG9KeiY/KeaLo2IoM/sOHD7PrghwYGKiurn716hUqp61sLUXfVnbt2pV1f6x84r59+1A5k8rWUjQhTdsvn/XTUTl/VOxWJk+e3Nvbm8upG+FweOrUqd+/6i8q55WK3YpMeo4n9Wiatnz5clROXdlyKnYrllyHNWkRVM4rLJ8DC+EAFsIBLIQDWAgHsBAOYKn4KtvR0UE5S1oElfNK0YG37u7uiooKypY8FFlZWYnKaStbS9FuJce/V5Xi6aicP4rCceTIkawvcDY8PCyfjsqZVLaWopN9fD7f0NBQdn91a+/evRcuXEDlTCpbS92ZYLdu3ZI7yxUrVrjd7gyf8uHDh5aWltbWVlTOvLKFlJ5D2t7e3tbWVlVVVV5envrEyUAgcPPmzU2bNl25coVQ+TMrW8W2SzCggUBN5Vzg+hzAwgopsBAOYCEcwEI4gIVwAAtd9gVeORfosi/MypZAl30BVrYKuuzRZc9Clz267FnoskeXPQtd9k1Z/Mixla2FLnt02bPQZY8uexa67NFlz8LyObAQDmAhHMBCOICFcAAL4QAWuuzRZc9Clz267FnoskeXPQtd9uiyZ6HLHl32LHTZF1plC6HLvgArWwVd9gVeORfosgcWVkiBhXAAC+EAFsIBLIQDWOiyd0TlkqmitFxogmTt2Ma4QSJC3/VE+v6X5Vp7jtBlb2flr2aK2l9r5fNc3hJRpGlyRdIthC7kbRG9rWk6RW+HBiOvO8KX/xzs7hohhdBlb1vlWWu1Jfv0splaUZGQmTD+yWS4NeEmYSQjelsIb5FWMcP1zdriwUDk350hUgVd9vZU/slqbeEOl8etRccJoRmZMMYMPT5mfLr1uMXX33j7/eEuVflAl70NlUsqRdMfdW9xYqiIbXXTyGGMGYl75L5GG92GP4rf/fKN/62KWQi67G2o/NN1mrfYGC00PZGM6JghExBLRnz8EMZWi2+jP9VKi8XPf/UVKYEu+6YsfpRj5Yo6YySIfva6abTQTWOG/r0xI5ESsfBnHlICXfaqK7tLadNfPNHvJoJi30qMZCSfZ4wlw3S/DNAv1r4OfJf3PQu67FVXLq/V3MYeRMSSIYzRQotvhXn76ZgRy0c0TAu/VjF4oMtedeVQkMzzjNh6RnyekVjnMM02RNIRRQz0q5iQ2rZC+oMlEitdKecZpu8ppjEjsTWWT/MO4VBNfq6jY4Y+9nnHhpPR0cJIRrIxw0iSmhUIhEM1Y+RIzEPZ9QxuzDAej3AUJvnBmtczXMx6BjNmxBOjJh0Ih2oicUQt7XpGsjEjPl/BnKMwacTNM1KPGbGtiG8LZ7eCXniz3pcj8ZUMkWy2wc8zzAdivu0aovxTsQjW3d0tj1JSDuTTZZHCqNzvj3zwR5KvZ8S3Y8frx9bHTEnq6w2/eavixA502dtQ+c234bH1DC2Deca4kUPr6PxISqDL3obKf//boE7j1zOSjxnikzFDbiMj9KdzflICXfY2VPb3hMMhqqv3mGYb48/kGJ1njB8z5Pb3f3jbdi1ASqDL3p7K/3o83O8PL6z3yoCw84zx62MjQ5HDJ96e/auiYYPQZW9j5a7O0P1/fJz5Y/1HZa4Sj5ZizPgYpPZ/Dv7mt6+v3xwghdBl74jK5ZWuadN1bbQvIbaQKldEKEL/eRX67+thsgO67IGFjjdgIRzAQjiAhXAAC+EAFsIBLIQDWAgHsBAOYCEcwEI4gIVwAAvhABbCASyEA1gIB7AQDmAhHMBCOICFcAAL4QAWwgEshANYCAewEA5gIRzAQjiAhXAAC+EAFsIBLIQDWAgHsP4PAAD//z4lxgIAAAAGSURBVAMAiVJpI19TyZ0AAAAASUVORK5CYII=">
@@ -19,8 +17,8 @@
 <title>Calendar Engine</title>
 <!-- calendar typefaces; without internet the sheet falls back to Georgia / system fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@600;700&family=Kaushan+Script&family=Montserrat:wght@400;500;600&family=Patrick+Hand&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Kaushan+Script&amp;family=Montserrat:wght@400;500;600&amp;family=Patrick+Hand&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
 <style id="page-rule">@page { size: A4 portrait; margin: 0; }</style>
 <style>
 /* ============================================================
@@ -492,16 +490,16 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   <header id="top-bar">
     <div id="brand">
-      <div id="brand-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="45.59 45.59 420.82 420.82" aria-hidden="true"><defs><linearGradient id="brand-logo-gradient" x1="328" y1="328" x2="376" y2="376" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#35a800"/><stop offset="1" stop-color="#ffd82b"/></linearGradient></defs><rect x="136" y="148" width="240" height="32" rx="16" fill="currentColor"/><rect x="176" y="124" width="24" height="48" rx="12" fill="currentColor"/><rect x="312" y="124" width="24" height="48" rx="12" fill="currentColor"/><rect x="136" y="200" width="48" height="48" rx="16" fill="currentColor"/><rect x="200" y="200" width="48" height="48" rx="16" fill="currentColor"/><rect x="264" y="200" width="48" height="48" rx="16" fill="currentColor"/><rect x="328" y="200" width="48" height="48" rx="16" fill="currentColor"/><rect x="136" y="264" width="48" height="48" rx="16" fill="currentColor"/><rect x="200" y="264" width="48" height="48" rx="16" fill="currentColor"/><rect x="264" y="264" width="48" height="48" rx="16" fill="currentColor"/><rect x="328" y="264" width="48" height="48" rx="16" fill="currentColor"/><rect x="136" y="328" width="48" height="48" rx="16" fill="currentColor"/><rect x="200" y="328" width="48" height="48" rx="16" fill="currentColor"/><rect x="264" y="328" width="48" height="48" rx="16" fill="currentColor"/><rect x="328" y="328" width="48" height="48" rx="16" fill="url(#brand-logo-gradient)"/></svg></div>
+      <div id="brand-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="45.59 45.59 420.82 420.82" aria-hidden="true"><defs><linearGradient id="brand-logo-gradient" x1="328" y1="328" x2="376" y2="376" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#35a800"></stop><stop offset="1" stop-color="#ffd82b"></stop></linearGradient></defs><rect x="136" y="148" width="240" height="32" rx="16" fill="currentColor"></rect><rect x="176" y="124" width="24" height="48" rx="12" fill="currentColor"></rect><rect x="312" y="124" width="24" height="48" rx="12" fill="currentColor"></rect><rect x="136" y="200" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="200" y="200" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="264" y="200" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="328" y="200" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="136" y="264" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="200" y="264" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="264" y="264" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="328" y="264" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="136" y="328" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="200" y="328" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="264" y="328" width="48" height="48" rx="16" fill="currentColor"></rect><rect x="328" y="328" width="48" height="48" rx="16" fill="url(#brand-logo-gradient)"></rect></svg></div>
       <div id="brand-name"><span id="ui-title-start">Calendar </span><span id="ui-title-accent">Engine</span></div>
     </div>
     <div id="top-actions">
       <button class="action-btn" id="btnReset" type="button" title="Restaurar padrão" aria-label="Restaurar padrão">
-        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
       </button>
       <button class="action-btn" id="btnTheme" type="button" title="Modo noturno" aria-label="Modo noturno">
-        <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
       </button>
     </div>
   </header>
@@ -509,14 +507,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   <div class="workspace">
     <aside class="sidebar panel">
       <div class="sb-tabs" role="tablist" aria-label="Configurações do calendário">
-        <button type="button" class="sb-tab" role="tab" id="tab-page" aria-selected="true" aria-controls="panel-page" data-tab="page"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Folha</button>
-        <button type="button" class="sb-tab" role="tab" id="tab-image" aria-selected="false" aria-controls="panel-image" data-tab="image" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Imagem</button>
-        <button type="button" class="sb-tab" role="tab" id="tab-style" aria-selected="false" aria-controls="panel-style" data-tab="style" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Estilo</button>
+        <button type="button" class="sb-tab" role="tab" id="tab-page" aria-selected="true" aria-controls="panel-page" data-tab="page"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Folha</button>
+        <button type="button" class="sb-tab" role="tab" id="tab-image" aria-selected="false" aria-controls="panel-image" data-tab="image" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Imagem</button>
+        <button type="button" class="sb-tab" role="tab" id="tab-style" aria-selected="false" aria-controls="panel-style" data-tab="style" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>Estilo</button>
       </div>
 
       <div class="sb-pane" role="tabpanel" id="panel-page" aria-labelledby="tab-page">
         <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>Folha A4</div>
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg>Folha A4</div>
           <div class="layouts" role="group" aria-label="Disposição na folha">
             <button type="button" class="layout-opt" data-per="1" data-ori="portrait"><span class="pg p"><i></i></span>Retrato</button>
             <button type="button" class="layout-opt" data-per="1" data-ori="landscape"><span class="pg l"><i></i></span>Paisagem</button>
@@ -542,7 +540,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         </section>
 
         <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Período<button type="button" class="btn-link hdr-action" id="btnNow">Hoje</button></div>
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Período<button type="button" class="btn-link hdr-action" id="btnNow">Hoje</button></div>
           <div class="row">
             <div class="field"><label for="month">Mês inicial</label><select class="input" id="month"></select></div>
             <div class="field" style="flex:0 0 5.5rem"><label for="year">Ano</label><input class="input" id="year" type="number" min="1900" max="2200"></div>
@@ -563,23 +561,23 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         </section>
 
         <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>Astronomia</div>
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>Astronomia</div>
           <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
           <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
         </section>
       </div>
 
-      <div class="sb-pane" role="tabpanel" id="panel-image" aria-labelledby="tab-image" hidden>
+      <div class="sb-pane" role="tabpanel" id="panel-image" aria-labelledby="tab-image" hidden="">
         <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Imagem</div>
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Imagem</div>
           <div class="seg" data-key="imgMode">
             <button type="button" data-v="all">Igual em todos</button>
             <button type="button" data-v="month">Uma por mês</button>
           </div>
           <div class="field" id="imgMonthWrap"><label for="imgMonth">Mês</label><select class="input" id="imgMonth"></select></div>
           <div class="block-strip" id="imgBlockStrip"></div>
-          <button type="button" class="btn-add" id="btnAddImage"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar imagem</button>
-          <div class="field" id="imgLayoutWrap" hidden>
+          <button type="button" class="btn-add" id="btnAddImage"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Adicionar imagem</button>
+          <div class="field" id="imgLayoutWrap" hidden="">
             <span class="field-label">Arranjo</span>
             <div class="seg" data-key="imgLayout">
               <button type="button" data-v="mosaic">Mosaico</button>
@@ -587,7 +585,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
               <button type="button" data-v="side">Lado a lado</button>
             </div>
           </div>
-          <input type="file" id="file" accept="image/*" hidden>
+          <input type="file" id="file" accept="image/*" hidden="">
           <div id="imgCtrls" class="blk">
             <div class="field">
               <div class="range-head"><span>Altura</span><output id="imgHOut"></output></div>
@@ -602,9 +600,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         </section>
       </div>
 
-      <div class="sb-pane" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden>
+      <div class="sb-pane" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden="">
         <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Título e letras</div>
+          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>Título e letras</div>
           <div class="seg seg-grid" data-key="theme">
             <button type="button" data-v="floral" style="font-family:'Kaushan Script',cursive">Floral</button>
             <button type="button" data-v="modern" style="font-family:'Playfair Display',Georgia,serif">Clássico</button>
@@ -646,7 +644,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       </div>
 
       <div class="sidebar-foot">
-        <button type="button" class="btn-send btn-block" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimir ou salvar PDF</button>
+        <button type="button" class="btn-send btn-block" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>Imprimir ou salvar PDF</button>
+        <button type="button" class="btn-add btn-block" id="btnExport" title="Gravar um arquivo que abre com estas configurações e imagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>Exportar versão</button>
       </div>
     </aside>
 
@@ -654,10 +653,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       <div class="preview-bar">
         <div class="status"><span class="dot"></span><span id="status"></span></div>
         <div class="zoom">
-          <button class="btn-icon" type="button" id="zoomOut" aria-label="Diminuir"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button class="btn-icon" type="button" id="zoomOut" aria-label="Diminuir"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
           <output id="zoomVal"></output>
-          <button class="btn-icon" type="button" id="zoomIn" aria-label="Aumentar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="btn-icon" type="button" id="zoomFit" title="Ajustar à tela" aria-label="Ajustar à tela"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+          <button class="btn-icon" type="button" id="zoomIn" aria-label="Aumentar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button>
+          <button class="btn-icon" type="button" id="zoomFit" title="Ajustar à tela" aria-label="Ajustar à tela"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button>
         </div>
       </div>
       <div class="stage" id="stage"></div>
@@ -666,9 +665,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   <footer id="app-footer"></footer>
 
-<div class="modal" id="modal" hidden>
+<div class="modal" id="modal" hidden="">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="btn-icon modal-close" type="button" id="modalClose" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="btn-icon modal-close" type="button" id="modalClose" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <h2 class="modal-title" id="modalTitle"></h2>
     <p class="modal-sub" id="modalSub"></p>
     <div class="field"><label for="noteIn">Texto no dia</label><input class="input" id="noteIn" maxlength="40" placeholder="Aniversário, reunião, viagem…"></div>
@@ -683,6 +682,36 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 <script>
 (function () {
   'use strict';
+
+  /* ---------- Quine: "Exportar versão" writes this file again with the current settings ---------- */
+  // The settings baked into an exported copy, and the storage name that keeps each copy apart. Both stay
+  // empty in the engine. One line each, single quotes: the regex of exportVersion() matches only this form.
+  const TOKEN_STORE = '';
+  const TOKEN_CONFIG = '';
+  // Fallback for file://, where the fetch below fails: the page as parsed, taken before any script changes it,
+  // without the theme class of this computer, so the copy follows the theme of whoever opens it.
+  let PRISTINE_HTML = (() => {
+    const root = document.documentElement, dark = root.classList.contains('dark');
+    root.classList.remove('dark');
+    if (!root.classList.length) root.removeAttribute('class');
+    const html = '<!DOCTYPE html>\n' + root.outerHTML;
+    if (dark) root.classList.add('dark');
+    return html;
+  })();
+  // Over http the file itself is read again, byte for byte
+  const pristinePromise = (async () => {
+    try {
+      if (!/^https?:$/.test(location.protocol)) return;
+      const r = await fetch(location.href, { cache: 'no-store' });
+      if (r.ok) PRISTINE_HTML = await r.text();
+    } catch (e) { /* the copy comes from the parsed page */ }
+  })();
+  // each storage key gets the copy's own prefix, so two copies on the same computer never overwrite each other
+  const SK = (k) => (TOKEN_STORE ? TOKEN_STORE + ':' : '') + k;
+  const BAKED = (() => {
+    if (!TOKEN_CONFIG) return null;
+    try { return JSON.parse(decodeURIComponent(escape(atob(TOKEN_CONFIG)))); } catch (e) { return null; }
+  })();
   const svgToDataUri = (svg) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
   // generic placeholder image, preloaded so the cover mock-up reads immediately
   const GENERIC_SRC = svgToDataUri(`
@@ -838,28 +867,33 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     }
     return { items };
   };
-  let state = Object.assign({}, DEFAULTS);
-  let images = { all: newPanel(), months: Array.from({ length: 12 }, () => newPanel()) };
+  // an exported copy opens with the settings it was exported with; "Restaurar padrão" goes back to them
+  if (BAKED && BAKED.state) Object.keys(DEFAULTS).forEach((k) => { if (k in BAKED.state) DEFAULTS[k] = BAKED.state[k]; });
+  const defaultImages = () => (BAKED && BAKED.images && BAKED.images.months
+    ? { all: asPanel(BAKED.images.all), months: Array.from({ length: 12 }, (_, i) => asPanel(BAKED.images.months[i])) }
+    : { all: newPanel(), months: Array.from({ length: 12 }, () => newPanel()) });
+  let state = Object.assign({}, DEFAULTS, { days: Object.assign({}, DEFAULTS.days) });
+  let images = defaultImages();
   let zoom = null;
   let modalKey = null;
 
   try {
     // v13 = restore #e4e3ea gray default for holiday background
-    let s = JSON.parse(localStorage.getItem('cal_state_v13') || 'null');
+    let s = JSON.parse(localStorage.getItem(SK('cal_state_v13')) || 'null');
     if (s) {
       Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
     } else {
-      const prev12 = JSON.parse(localStorage.getItem('cal_state_v12') || localStorage.getItem('cal_state_v11') || localStorage.getItem('cal_state_v10') || 'null');
+      const prev12 = JSON.parse(localStorage.getItem(SK('cal_state_v12')) || localStorage.getItem(SK('cal_state_v11')) || localStorage.getItem(SK('cal_state_v10')) || 'null');
       if (prev12) {
         Object.keys(DEFAULTS).forEach((k) => { if (k in prev12 && !(k === 'holColor' && prev12[k] === '#fce7f3')) state[k] = prev12[k]; });
       } else {
-        const prev = JSON.parse(localStorage.getItem('cal_state_v9') || localStorage.getItem('cal_state_v8') || localStorage.getItem('cal_state_v7') || localStorage.getItem('cal_state_v6') || localStorage.getItem('cal_state_v5') || localStorage.getItem('cal_state_v4') || 'null');
+        const prev = JSON.parse(localStorage.getItem(SK('cal_state_v9')) || localStorage.getItem(SK('cal_state_v8')) || localStorage.getItem(SK('cal_state_v7')) || localStorage.getItem(SK('cal_state_v6')) || localStorage.getItem(SK('cal_state_v5')) || localStorage.getItem(SK('cal_state_v4')) || 'null');
         if (prev && prev.days) state.days = prev.days;
       }
     }
   } catch (e) {}
   try {
-    const im = JSON.parse(localStorage.getItem('cal_images_v3') || 'null');
+    const im = JSON.parse(localStorage.getItem(SK('cal_images_v3')) || 'null');
     if (im && im.months) {
       images = { all: asPanel(im.all), months: im.months.map(asPanel) };
       while (images.months.length < 12) images.months.push(newPanel());
@@ -868,15 +902,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   // o calendário passa a arrancar no mês atual; só à primeira abertura, para não sobrepor a escolha do utilizador
   try {
-    if (!localStorage.getItem('cal_start_v15')) {
+    if (!BAKED && !localStorage.getItem(SK('cal_start_v15'))) {
       state.month = now.getMonth();
       state.year = now.getFullYear();
-      localStorage.setItem('cal_start_v15', '1');
+      localStorage.setItem(SK('cal_start_v15'), '1');
     }
   } catch (e) {}
 
   // a linha de corte passa a vir ligada por omissão, uma única vez (não sobrepõe a escolha do utilizador depois disso)
-  try { if (!localStorage.getItem('cal_cut_v14')) { state.cut = true; localStorage.setItem('cal_cut_v14', '1'); } } catch (e) {}
+  try { if (!BAKED && !localStorage.getItem(SK('cal_cut_v14'))) { state.cut = true; localStorage.setItem(SK('cal_cut_v14'), '1'); } } catch (e) {}
 
   // o "Mês" da aba Imagem abre sempre no mês que está à vista, para não pedir imagem de outro mês
   state.imgMonth = state.month;
@@ -885,14 +919,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   if (state.theme === 'classic') state.theme = 'modern';
 
   // o arranjo passa a arrancar no mosaico, uma única vez (não sobrepõe a escolha do utilizador depois disso)
-  try { if (!localStorage.getItem('cal_layout_v17')) { state.imgLayout = 'mosaic'; localStorage.setItem('cal_layout_v17', '1'); } } catch (e) {}
+  try { if (!BAKED && !localStorage.getItem(SK('cal_layout_v17'))) { state.imgLayout = 'mosaic'; localStorage.setItem(SK('cal_layout_v17'), '1'); } } catch (e) {}
 
-  const save = () => { try { localStorage.setItem('cal_state_v13', JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem(SK('cal_state_v13'), JSON.stringify(state)); } catch (e) {} };
   const saveImages = () => {
     try {
       // the generic mock-up is stored as a marker, so the defaults stay tiny in localStorage
       const pack = (p) => ({ items: p.items.map((it) => (it && it.src === GENERIC_SRC ? { g: 1, x: it.x, y: it.y, z: it.z, fit: it.fit } : it)) });
-      localStorage.setItem('cal_images_v3', JSON.stringify({ all: pack(images.all), months: images.months.map(pack) }));
+      localStorage.setItem(SK('cal_images_v3'), JSON.stringify({ all: pack(images.all), months: images.months.map(pack) }));
     } catch (e) {}
   };
 
@@ -1782,6 +1816,25 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     CSEL.list.push({ close: close });
   }
 
+  // Writes a copy of this file whose defaults are the settings on screen: options, day notes and images.
+  // Always works on a copy of PRISTINE_HTML. The token names are split so the regex never matches this code.
+  async function exportVersion() {
+    await pristinePromise;
+    const pack = (p) => ({ items: p.items.map((it) => (it && it.src === GENERIC_SRC ? { g: 1, x: it.x, y: it.y, z: it.z, fit: it.fit } : it)) });
+    const cfg = { state: Object.assign({}, state), images: { all: pack(images.all), months: images.months.map(pack) } };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+    const store = 'cal-' + Date.now().toString(36);
+    let html = PRISTINE_HTML;
+    html = html.replace(new RegExp('const TOKEN_' + 'CONFIG = \'[^\']*\';'), () => 'const TOKEN_' + "CONFIG = '" + b64 + "';");
+    html = html.replace(new RegExp('const TOKEN_' + 'STORE = \'[^\']*\';'), () => 'const TOKEN_' + "STORE = '" + store + "';");
+    const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = 'calendar-engine-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
   function bind() {
     const tabs = [...document.querySelectorAll('.sb-tab')];
     const activateTab = (name) => {
@@ -1824,15 +1877,17 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
     $('btnReset').addEventListener('click', () => {
       const d = new Date();
-      state = Object.assign({}, DEFAULTS, { days: {}, month: d.getMonth(), year: d.getFullYear() });
-      images = { all: newPanel(), months: Array.from({ length: 12 }, () => newPanel()) };
+      state = BAKED
+        ? Object.assign({}, DEFAULTS, { days: Object.assign({}, DEFAULTS.days) })
+        : Object.assign({}, DEFAULTS, { days: {}, month: d.getMonth(), year: d.getFullYear() });
+      images = defaultImages();
       zoom = null;
       try {
-        localStorage.removeItem('cal_state_v13');
-        localStorage.removeItem('cal_state_v12');
-        localStorage.removeItem('cal_state_v11');
-        localStorage.removeItem('cal_state_v10');
-        localStorage.removeItem('cal_images_v3');
+        localStorage.removeItem(SK('cal_state_v13'));
+        localStorage.removeItem(SK('cal_state_v12'));
+        localStorage.removeItem(SK('cal_state_v11'));
+        localStorage.removeItem(SK('cal_state_v10'));
+        localStorage.removeItem(SK('cal_images_v3'));
       } catch (e) {}
       syncControls();
       render();
@@ -1900,6 +1955,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     });
     syncTheme();
 
+    $('btnExport').addEventListener('click', exportVersion);
     $('btnPrint').addEventListener('click', () => { (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => window.print()); });
 
     $('modalClose').addEventListener('click', closeModal);
@@ -1942,7 +1998,4 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   fitSidebar();
   if (document.fonts) document.fonts.ready.then(() => { layoutPreview(); fitSidebar(); });
 })();
-</script>
-</body>
-</html>
-
+</script></body></html>
