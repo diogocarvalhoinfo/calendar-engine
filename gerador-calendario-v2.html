@@ -413,11 +413,17 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 /* ============================================================
    6. RESPONSIVE
    ============================================================ */
-@media (height <= 56.25rem) and (width >= 56.3125rem) {
+/* frame: compact only when the height is short, the same limit as every Engine (reference modelos/moldura) */
+@media (height <= 43.75rem) and (width >= 56.3125rem) {
   #top-bar { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 16) calc(var(--spacing) * 1); min-height: 48px; }
   #brand-logo, #brand-logo svg { width: 32px; height: 32px; }
   #brand-name { font-size: var(--text-lg); }
   .workspace { padding: calc(var(--spacing) * 1) calc(var(--spacing) * 14.5) calc(var(--spacing) * 8); gap: calc(var(--spacing) * 3); }
+  #app-footer { height: 32px; margin-top: calc(var(--spacing) * -8); }
+}
+
+/* content: the options panel tightens earlier, so it fits on notebook screens */
+@media (height <= 56.25rem) and (width >= 56.3125rem) {
   .sidebar { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); gap: calc(var(--spacing) * 2); }
   .sb-pane { gap: calc(var(--spacing) * 2); }
   .blk { gap: calc(var(--spacing) * 1.5); }
@@ -426,7 +432,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   .layout-opt { padding: calc(var(--spacing) * 1.25) 0 calc(var(--spacing) * 1); gap: calc(var(--spacing) * 1); }
   .sidebar-foot { padding-top: calc(var(--spacing) * 1); gap: calc(var(--spacing) * 1.5); }
   .sidebar-foot .btn-send { height: 32px; }
-  #app-footer { height: 32px; margin-top: calc(var(--spacing) * -8); }
 }
 
 @media (width <= 56.25rem) {
