@@ -140,7 +140,22 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 
 - **P-0001:** as letras do calendário vêm do Google Fonts, e os outros Engines funcionam sem internet. Embutir as fontes no arquivo segue o padrão, e deixa o arquivo maior. Origem: o dono, em 12 de dezembro de 2026.
 
-Os achados da auditoria de 12 de dezembro de 2026 (`F-`) ficam listados aqui quando o dono decidir o destino de cada um.
+Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o capture-engine e o Workpad Engine:
+
+- **F-0001** (`Médio`): o CSS tem 323 problemas no stylelint do modelo da referência, e os outros Engines têm 0. São 186 regras com várias declarações em uma linha e 76 valores escritos sem token, como os pesos `500` e `600` e as cores `#fff` e `#3a3a3a`.
+- **F-0002** (`Médio`): o `validate.sh` confere 2 coisas, e os dos outros conferem 21 e 31. Faltam a sintaxe do JavaScript, o stylelint, a escrita, a cópia do `design-tokens.md`, o fecho do README e as imagens do README.
+- **F-0003** (`Médio`): os fluxos críticos não têm testes no `fluxos.py` da referência, nos 4 navegadores. São o "Exportar versão", a impressão e a ordem dos blocos.
+- **F-0004** (`Médio`): os tokens do papel (`--paper-*`) fogem dos nomes do `regras/visual.md`, que pede `--color-<componente>-<papel>`, como `--color-paper-ink`.
+- **F-0005** (`Médio`): os botões só com ícone mostram o tooltip nativo do navegador, e os outros Engines mostram o tooltip do app (Workpad Engine D-0035).
+- **F-0006** (`Médio`): o ícone de imprimir não está no `icones.md` da referência, que não tem o conceito "Imprimir".
+- **F-0007** (`Médio`): o "Exportar versão" fica à vista e grava só as escolhas do calendário. Os outros Engines exportam pelo modo administrador, com as cópias "Administrador" e "Lite", e o título, a cor principal e o rodapé são `TOKEN_*` editáveis.
+- **F-0008** (`Médio`): 63 dos 68 commits levam o e-mail pessoal e a linha `Co-Authored-By`, e o `regras/git.md` pede a identidade `diogocarvalhoinfo`, sem linha de IA. A correção é reescrever o histórico local antes do primeiro push.
+- **F-0009** (`Baixo`): o arquivo exportado chama-se `calendar-engine-AAAA-MM-DD.html`, e o Workpad Engine usa o título em maiúsculas, a hora e a data (D-0043 de lá).
+- **F-0010** (`Baixo`): parte dos comentários do código está em português, e a zona do código é em inglês.
+- **F-0011** (`Baixo`): o console não usa o `SysLogger` dos outros Engines.
+- **F-0012** (`Baixo`): não há limite de tamanho declarado para o arquivo, como os 200 000 a 600 000 bytes do Workpad Engine (D-0020 de lá).
+- **F-0013** (`Baixo`): a imagem anotada do README mostra a imagem de exemplo, sem um preparo com dados de exemplo em `projetos/calendar-engine/preparos/`.
+- **F-0014** (`Baixo`): o primeiro gerador (`gerador-calendario.html`) continua na raiz, e os outros Engines têm só o arquivo principal. Apagar um arquivo versionado pede o CONFIRMO.
 
 ## 8. IDs
 
