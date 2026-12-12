@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>Calendário A4</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1917' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='1'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3Crect x='13' y='14' width='4' height='3' fill='%23e86b2e' stroke='none'/%3E%3C/svg%3E">
+<title>Calendar Engine</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSI2NCA2NCAzODQgMzg0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIyNzQiIHkxPSIyNzQiIHgyPSIzMjIiIHkyPSIzMjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNWE4MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmQ4MmIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIxODAiIHk9IjEyMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0IiByeD0iMjAiIGZpbGw9IiMxYTE5MTciLz48cmVjdCB4PSIyOTIiIHk9IjEyMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0IiByeD0iMjAiIGZpbGw9IiMxYTE5MTciLz48cGF0aCBmaWxsPSIjMWExOTE3IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNzYsMTU2IEgzMzYgQTQwLDQwIDAgMCAxIDM3NiwxOTYgVjMzNiBBNDAsNDAgMCAwIDEgMzM2LDM3NiBIMTc2IEE0MCw0MCAwIDAgMSAxMzYsMzM2IFYxOTYgQTQwLDQwIDAgMCAxIDE3NiwxNTYgWiBNMTkwLDIyNiBBMTQsMTQgMCAwIDAgMTc2LDI0MCBWMzIyIEExNCwxNCAwIDAgMCAxOTAsMzM2IEgzMjIgQTE0LDE0IDAgMCAwIDMzNiwzMjIgVjI0MCBBMTQsMTQgMCAwIDAgMzIyLDIyNiBaIi8+PHJlY3QgeD0iMjcwIiB5PSIyNjYiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+">
 <!-- calendar typefaces; without internet the sheet falls back to Georgia / system fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -468,8 +468,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   <header id="top-bar">
     <div id="brand">
-      <div id="brand-logo"><svg viewBox="-4 -4 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="13" y="14" width="4" height="3" fill="var(--color-primary)" stroke="none"/></svg></div>
-      <div id="brand-name"><span id="ui-title-start">Calendário </span><span id="ui-title-accent">A4</span></div>
+      <div id="brand-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="45.59 45.59 420.82 420.82" aria-hidden="true"><defs><linearGradient id="brand-logo-gradient" x1="274" y1="274" x2="322" y2="322" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#35a800"/><stop offset="1" stop-color="#ffd82b"/></linearGradient></defs><rect x="180" y="122" width="40" height="64" rx="20" fill="currentColor"/><rect x="292" y="122" width="40" height="64" rx="20" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M176,156 H336 A40,40 0 0 1 376,196 V336 A40,40 0 0 1 336,376 H176 A40,40 0 0 1 136,336 V196 A40,40 0 0 1 176,156 Z M190,226 A14,14 0 0 0 176,240 V322 A14,14 0 0 0 190,336 H322 A14,14 0 0 0 336,322 V240 A14,14 0 0 0 322,226 Z"/><rect x="270" y="266" width="50" height="50" rx="16" fill="url(#brand-logo-gradient)"/></svg></div>
+      <div id="brand-name"><span id="ui-title-start">Calendar </span><span id="ui-title-accent">Engine</span></div>
     </div>
     <div id="top-actions">
       <button class="action-btn" id="btnReset" type="button" title="Restaurar padrão" aria-label="Restaurar padrão">
@@ -1837,7 +1837,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     });
     $('modalReset').addEventListener('click', () => { delete state.days[modalKey]; closeModal(); render(); });
 
-    $('app-footer').textContent = '© ' + now.getFullYear() + ' Calendário A4 · Diogo Carvalho';
+    $('app-footer').textContent = '© ' + now.getFullYear() + ' Calendar Engine · Diogo Carvalho';
   }
 
   function openModal(y, m, d) {
