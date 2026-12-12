@@ -155,7 +155,6 @@ Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o 
 - **F-0011** (`Baixo`): o console não usa o `SysLogger` dos outros Engines.
 - **F-0012** (`Baixo`): não há limite de tamanho declarado para o arquivo, como os 200 000 a 600 000 bytes do Workpad Engine (D-0020 de lá).
 - **F-0013** (`Baixo`): a imagem anotada do README mostra a imagem de exemplo, sem um preparo com dados de exemplo em `projetos/calendar-engine/preparos/`.
-- **F-0014** (`Baixo`): o primeiro gerador (`gerador-calendario.html`) continua na raiz, e os outros Engines têm só o arquivo principal. Apagar um arquivo versionado pede o CONFIRMO.
 
 ## 8. IDs
 
