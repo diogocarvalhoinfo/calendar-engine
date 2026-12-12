@@ -16,6 +16,7 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 
 ### Adicionado
 
+- **Painel novo:** uma coluna na ordem da tarefa (Fotos, Meses, Ajustes, Imprimir), com a bandeja de fotos, os meses livres em qualquer ano, as vistas Folha e Estilo, as cores dos Engines e a lista de feriados personalizados. A prévia não salta ao mudar uma opção. Configurações e cópias antigas abrem convertidas.
 - **Calendário em A4:** retrato ou paisagem, com um ou dois calendários por folha. Com dois, os meses seguem ou o mesmo mês se repete, com a linha de corte. A margem é de 6, 10 ou 15 mm.
 - **Período:** o mês inicial, o ano e de 1 a 12 meses, com a semana a começar na segunda ou no domingo. Os feriados são os nacionais do Brasil ou de Portugal.
 - **Fases da lua e estações do ano** no pé de cada mês, com os ícones do Phosphor.
