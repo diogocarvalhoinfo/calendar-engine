@@ -17,6 +17,9 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--color-primary` | `#e86b2e` | — | A cor principal: o botão de imprimir, os interruptores e as escolhas |
 | `--color-primary-foreground` | `#fff` | — | O texto sobre a cor principal |
 | `--color-primary-hover` | `#d4450f` | — | A cor principal ao passar o mouse |
+| `--color-white` | `#fff` | — | O ícone do botão de exportar no modo administrador |
+| `--color-green-500` | `#22c55e` | — | O fundo do botão de exportar no modo administrador |
+| `--color-success` | `#16a34a` | — | O fundo desse botão ao passar o mouse |
 | `--color-ring` | `color-mix(in srgb, var(--color-primary) 85%, var(--color-foreground))` | `var(--color-primary)` | O contorno do foco do teclado |
 | `--color-chip` | `#f4f3f0` | `#2a2a2a` | O fundo dos campos e dos grupos de opções |
 | `--color-hover-overlay` | `rgb(0 0 0 / 5%)` | `rgb(255 255 255 / 6%)` | O fundo de um botão ao passar o mouse |
@@ -100,6 +103,7 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 |---|---|---|---|
 | `--duration-fast-02` | `110ms` | — | Os hovers e os interruptores (110 ms) |
 | `--duration-moderate-02` | `240ms` | — | A entrada dos modais (240 ms) |
+| `--duration-pulse` | `1.2s` | — | O pulso do botão de exportar no modo administrador (1,2 s) |
 | `--ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | — | A curva das transições |
 
 O papel da folha fica branco nos dois temas: a folha é o que se imprime.

@@ -119,6 +119,7 @@ As chaves `cal_state_v4` a `cal_state_v12` são lidas uma vez, para trazer as an
 ### Teste no navegador
 
 - A folha impressa em PDF tem o tamanho do A4 e as cores, em retrato, em paisagem e com 2 por folha.
+- Os 6 cliques no logo mostram o "Exportar versão", e os 3 cliques o escondem.
 - O "Exportar versão" grava uma cópia que abre com as opções, as anotações e as imagens, por `file://` e por `http`, e uma cópia da cópia mantém a configuração.
 - Duas cópias abertas no mesmo navegador não mudam uma a outra.
 - O "Restaurar padrão" de uma cópia volta à configuração dela.
@@ -135,6 +136,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0005:** o logo é o V3c, escolhido pelo dono entre 18 propostas em três rodadas. É um calendário com argolas, o cabeçalho e 4 × 3 dias, com o último dia no gradiente. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0006:** as versões seguem o SemVer, e o changelog, o Keep a Changelog 1.1.0, como nos outros Engines. A primeira versão ainda não foi fechada. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0007:** a licença é a MIT, como nos outros Engines. O repositório fica local até o dono decidir publicar. Origem: o dono, em 12 de dezembro de 2026 ("Tudo local por enquanto").
+- **D-0008:** o "Exportar versão" fica no modo administrador, como no Workpad Engine. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, e 3 cliques em 1 segundo para escondê-lo. A cópia exportada abre com o botão escondido. Origem: o dono, em 12 de dezembro de 2026 ("Fica ao clicar 6x no logo").
 
 ## 7. Pendentes
 
@@ -148,7 +150,7 @@ Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o 
 - **F-0004** (`Médio`): os tokens do papel (`--paper-*`) fogem dos nomes do `regras/visual.md`, que pede `--color-<componente>-<papel>`, como `--color-paper-ink`.
 - **F-0005** (`Médio`): os botões só com ícone mostram o tooltip nativo do navegador, e os outros Engines mostram o tooltip do app (Workpad Engine D-0035).
 - **F-0006** (`Médio`): o ícone de imprimir não está no `icones.md` da referência, que não tem o conceito "Imprimir".
-- **F-0007** (`Médio`): o "Exportar versão" fica à vista e grava só as escolhas do calendário. Os outros Engines exportam pelo modo administrador, com as cópias "Administrador" e "Lite", e o título, a cor principal e o rodapé são `TOKEN_*` editáveis.
+- **F-0007** (`Médio`): o "Exportar versão" grava só as escolhas do calendário. Os outros Engines exportam as cópias "Administrador" e "Lite", e o título, a cor principal e o rodapé são `TOKEN_*` editáveis. O botão já fica no modo administrador (D-0008).
 - **F-0009** (`Baixo`): o arquivo exportado chama-se `calendar-engine-AAAA-MM-DD.html`, e o Workpad Engine usa o título em maiúsculas, a hora e a data (D-0043 de lá).
 - **F-0010** (`Baixo`): parte dos comentários do código está em português, e a zona do código é em inglês.
 - **F-0011** (`Baixo`): o console não usa o `SysLogger` dos outros Engines.

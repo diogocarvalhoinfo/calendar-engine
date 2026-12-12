@@ -23,7 +23,7 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 - **Estilo:** cinco conjuntos de letras, o título abaixo ou sobre a imagem e as cores do título e do fundo dos feriados. Os dias da semana levam borda ou fundo, e há as linhas da grade, os números centralizados e os domingos e feriados em vermelho.
 - **Anotações nos dias:** um clique no dia escreve um texto e pinta o fundo.
 - **Imprimir ou salvar PDF:** a folha sai no tamanho exato do A4, com a moldura e as cores.
-- **Exportar versão:** grava uma cópia do arquivo que abre com as configurações, as anotações e as imagens da tela. Cada cópia guarda as suas escolhas à parte.
+- **Exportar versão:** grava uma cópia do arquivo que abre com as configurações, as anotações e as imagens da tela. Cada cópia guarda as suas escolhas à parte. O botão fica no modo administrador, aberto por 6 cliques no logo, como no Workpad Engine.
 - **Restaurar padrão**, os temas claro e escuro e a moldura comum dos Engines, com o logo, o kit do aplicativo e o rodapé da família.
 - **Página no GitHub Pages** (`index.html`), que abre o arquivo no navegador.
 

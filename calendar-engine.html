@@ -34,6 +34,9 @@
   --color-primary: #e86b2e;
   --color-primary-foreground: #fff;
   --color-primary-hover: #d4450f;
+  --color-white: #fff;
+  --color-green-500: #22c55e;
+  --color-success: #16a34a;
   --color-ring: color-mix(in srgb, var(--color-primary) 85%, var(--color-foreground));
   --color-chip: #f4f3f0;
   --color-hover-overlay: rgb(0 0 0 / 5%);
@@ -89,6 +92,7 @@
 
   --duration-fast-02: 110ms;
   --duration-moderate-02: 240ms;
+  --duration-pulse: 1.2s;
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
@@ -155,6 +159,10 @@ svg.i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor;
 .action-btn { width: 40px; height: 40px; border-radius: var(--radius-circle); background: transparent; border: none; display: flex; align-items: center; justify-content: center; color: var(--color-muted-foreground); cursor: pointer; transition: color var(--duration-moderate-02), background var(--duration-moderate-02); }
 .action-btn:hover { color: var(--color-foreground); background: var(--color-action-hover); }
 .action-btn svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The admin mode (6 clicks on the logo) shows the export button, as in the Workpad Engine */
+#btn-admin-save.admin-active { background: var(--color-green-500); color: var(--color-white); animation: pulse var(--duration-pulse) ease-in-out infinite; }
+#btn-admin-save.admin-active:hover { background: var(--color-success); color: var(--color-white); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
 #icon-moon { display: block; }
 #icon-sun { display: none; }
 html.dark #icon-moon { display: none; }
@@ -497,6 +505,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       <button class="action-btn" id="btnReset" type="button" title="Restaurar padrão" aria-label="Restaurar padrão">
         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
       </button>
+      <button class="action-btn" id="btn-admin-save" type="button" style="display: none;" title="Exportar versão" aria-label="Exportar versão">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
+      </button>
       <button class="action-btn" id="btnTheme" type="button" title="Modo noturno" aria-label="Modo noturno">
         <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         <svg id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -645,7 +656,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
       <div class="sidebar-foot">
         <button type="button" class="btn-send btn-block" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>Imprimir ou salvar PDF</button>
-        <button type="button" class="btn-add btn-block" id="btnExport" title="Gravar um arquivo que abre com estas configurações e imagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>Exportar versão</button>
       </div>
     </aside>
 
@@ -1955,7 +1965,21 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     });
     syncTheme();
 
-    $('btnExport').addEventListener('click', exportVersion);
+    $('btn-admin-save').addEventListener('click', exportVersion);
+
+    // Admin mode, as in the Workpad Engine: 6 clicks on the logo within 3 s show the export button, 3 within 1 s hide it
+    let isAdminMode = false, adminClickCount = 0, adminClickTimer = null;
+    $('brand').addEventListener('click', () => {
+      adminClickCount++;
+      const targetClicks = isAdminMode ? 3 : 6;
+      if (adminClickCount === 1) adminClickTimer = setTimeout(() => { adminClickCount = 0; }, isAdminMode ? 1000 : 3000);
+      else if (adminClickCount === targetClicks) {
+        clearTimeout(adminClickTimer); adminClickCount = 0;
+        isAdminMode = !isAdminMode;
+        $('btn-admin-save').style.display = isAdminMode ? 'flex' : 'none';
+        $('btn-admin-save').classList.toggle('admin-active', isAdminMode);
+      }
+    });
     $('btnPrint').addEventListener('click', () => { (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => window.print()); });
 
     $('modalClose').addEventListener('click', closeModal);

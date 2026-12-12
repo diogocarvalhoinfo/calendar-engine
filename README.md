@@ -25,12 +25,11 @@ Gerador de calendários para imprimir em A4, com imagens por mês, feriados e fa
 ## 1. O que é
 
 <!-- imagem-anotada: url=http://127.0.0.1:8841/calendar-engine.html; saida=docs/images/overview.svg; navegador=chromium -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview.svg" alt="Primeira tela do Calendar Engine, com o painel de opções, a prévia das folhas A4 e os botões de imprimir e exportar anotados"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview.svg" alt="Primeira tela do Calendar Engine, com o painel de opções, a prévia das folhas A4 e o botão de imprimir anotados"></picture>
 
 1. **Opções**: as abas Folha, Imagem e Estilo mudam o calendário. <!-- anotação: alvo=.sb-tabs; lado=esquerda; ponto=0,0.5 -->
 2. **Imprimir ou salvar PDF**: abre a janela de impressão do navegador. <!-- anotação: alvo=#btnPrint; lado=esquerda; ponto=0,0.5 -->
-3. **Exportar versão**: grava uma cópia com estas escolhas. <!-- anotação: alvo=#btnExport; lado=esquerda; ponto=0,0.5 -->
-4. **Prévia**: as folhas A4 como saem no papel; um clique em um dia escreve nele. <!-- anotação: alvo=#stage .sheet; lado=direita; ponto=1,0.4 -->
+3. **Prévia**: as folhas A4 como saem no papel; um clique em um dia escreve nele. <!-- anotação: alvo=#stage .sheet; lado=direita; ponto=1,0.4 -->
 
 O Calendar Engine é um arquivo HTML que monta calendários para imprimir em folhas A4: um por folha, ou dois, um em cima do outro ou lado a lado. Cada mês leva até 4 imagens, os feriados do Brasil ou de Portugal, as fases da lua e a estação do ano. Não precisa de instalação nem de servidor.
 
@@ -111,7 +110,7 @@ Um clique em um dia da prévia abre uma janela para escrever um texto curto e pi
 
 ## 7. Exportar uma versão
 
-"Exportar versão" grava um arquivo `calendar-engine-AAAA-MM-DD.html`, igual ao Motor, com as escolhas da tela: as opções, as anotações dos dias e as imagens de cada mês e bloco. Quem abre a cópia vê o calendário como ficou, e o "Restaurar padrão" dela volta a essas escolhas.
+O "Exportar versão" fica no modo administrador. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, ao lado do tema. Com 3 cliques em 1 segundo, ele some. O botão grava um arquivo `calendar-engine-AAAA-MM-DD.html`, igual ao Motor, com as escolhas da tela: as opções, as anotações dos dias e as imagens de cada mês e bloco. Quem abre a cópia vê o calendário como ficou, e o "Restaurar padrão" dela volta a essas escolhas.
 
 Cada cópia guarda as suas mudanças à parte, mesmo no mesmo navegador: duas cópias abertas não mudam uma a outra. Uma cópia também exporta, e a cópia dela mantém a configuração.
 
@@ -259,7 +258,8 @@ liga: TOKEN_* -> Quine
 ### Fluxo do export
 
 <!-- diagrama: forma=fluxo; saida=docs/images/architecture-export.svg; cor=#e86b2e
-passo: Exportar | clique no botão | ícone=save
+passo: Logo | 6 cliques | ícone=lock-open
+passo: Exportar | botão verde | ícone=save
 passo: `pristinePromise` | tirado ao abrir
 decisão: `fetch` | lê o próprio arquivo?
   sim (http): HTML original | igual ao arquivo
