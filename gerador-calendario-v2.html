@@ -75,6 +75,8 @@
   --sidebar-w: 19rem;
   --app-zoom: 1;
   --z-modal: 1055;
+  --z-dragging: 2; /* local: the block thumbnail being dragged */
+  --shadow-dragging: 0 8px 20px rgb(0 0 0 / 35%);
 
   --duration-fast-02: 110ms;
   --duration-moderate-02: 240ms;
@@ -232,6 +234,12 @@ html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: no
 .bthumb-x { position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 60%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); }
 .bthumb-x:hover { background: rgb(0 0 0 / 82%); }
 .bthumb-x svg { width: 9px; height: 9px; }
+/* drag to reorder: the thumbnail follows the pointer, the slot it would land on is outlined */
+.bthumb:not(.empty) { touch-action: none; cursor: grab; }
+.bslot.dragging { z-index: var(--z-dragging); }
+.bslot.dragging .bthumb { cursor: grabbing; box-shadow: var(--shadow-dragging); }
+.bslot.dragging .bthumb-x { display: none; }
+.bslot.drop-target .bthumb { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
 .btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
 .btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); border-color: var(--color-border-strong); }
 .btn-add svg { width: 14px; height: 14px; }
@@ -1421,6 +1429,17 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     p.items[i] = null; // keeps the block numbering; an empty block only disappears from the sheet
     clampBlock(); saveImages(); syncControls(); render();
   }
+  // moves the image of block `from` to block `to`; the blocks in between shift by one
+  function moveBlock(from, to) {
+    if (from === to) return;
+    const p = curPanel();
+    const arr = [0, 1, 2, 3].map((k) => p.items[k] || null);
+    const [it] = arr.splice(from, 1);
+    arr.splice(to, 0, it);
+    arr.forEach((v, k) => { p.items[k] = v; });
+    state.imgBlock = to;
+    saveImages(); syncControls(); render();
+  }
   function selectBlock(i) {
     if (state.imgBlock === i) return;
     state.imgBlock = i; syncControls(); save();
@@ -1442,9 +1461,22 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       else b.innerHTML = '<svg class="bthumb-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
       if (img) b.appendChild(el('span', 'bthumb-n', i + 1)); // the number only marks blocks that hold an image
       b.addEventListener('click', () => {
+        if (b.dataset.dragged) { delete b.dataset.dragged; return; } // a drag is not a click
         if (img) selectBlock(i);
         else { selectBlock(i); $('file').click(); }
       });
+      if (img) {
+        b.title += ' (arraste para mudar a ordem)';
+        b.addEventListener('pointerdown', (ev) => startBlockDrag(ev, b, slot, i));
+        b.addEventListener('keydown', (ev) => { // keyboard alternative to dragging
+          if (!ev.altKey || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
+          ev.preventDefault();
+          const to = Math.max(0, Math.min(3, i + (ev.key === 'ArrowLeft' ? -1 : 1)));
+          moveBlock(i, to);
+          const again = $('imgBlockStrip').querySelectorAll('.bthumb')[to];
+          if (again) again.focus();
+        });
+      }
       slot.appendChild(b);
       if (img) {
         const x = el('button', 'bthumb-x');
@@ -1457,6 +1489,40 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       }
       box.appendChild(slot);
     }
+  }
+
+  // the html has `zoom` on large screens; pointer distances are in screen pixels
+  const uiZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  function startBlockDrag(ev, b, slot, from) {
+    if (ev.button !== 0) return;
+    const strip = $('imgBlockStrip');
+    const sx = ev.clientX, sy = ev.clientY;
+    const z = uiZoom();
+    let on = false, to = from;
+    b.setPointerCapture(ev.pointerId);
+    const slots = () => [...strip.querySelectorAll('.bslot')];
+    const move = (e) => {
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!on && Math.hypot(dx, dy) < 5) return;
+      on = true;
+      slot.classList.add('dragging');
+      b.style.transform = 'translate(' + dx / z + 'px,' + dy / z + 'px)';
+      const all = slots();
+      to = all.findIndex((s) => { const r = s.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; });
+      if (to < 0) to = e.clientX < all[0].getBoundingClientRect().left ? 0 : 3;
+      all.forEach((s, k) => s.classList.toggle('drop-target', on && k === to && k !== from));
+    };
+    const up = () => {
+      b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up);
+      b.style.transform = '';
+      slots().forEach((s) => s.classList.remove('dragging', 'drop-target'));
+      if (!on) return;
+      b.dataset.dragged = '1';
+      moveBlock(from, to);
+    };
+    b.addEventListener('pointermove', move);
+    b.addEventListener('pointerup', up);
+    b.addEventListener('pointercancel', up);
   }
 
   function swatchRow(id, list, k) {
