@@ -1,0 +1,26 @@
+# Changelog
+
+As versões do projeto, da mais nova para a mais antiga.
+
+Cada entrada diz o que mudou, por que mudou e o impacto real.
+
+## [Unreleased]
+
+Primeira versão em preparação. Um gerador de calendários para imprimir em A4, com uma ou duas folhas por página, imagens por mês e feriados, em um único arquivo HTML que abre no navegador.
+
+O histórico de 6 a 11 de dezembro de 2026 foi reconstruído a partir das conversas no Antigravity, no Claude Code e no OpenCode, com a data de cada pedido. O nome, a estrutura e as regras dos Engines entraram em 12 de dezembro de 2026.
+
+Teste no navegador (`AGENTS.md`, seção 5): o "Exportar versão" foi testado com o Playwright, por `file://`, no Chromium, no Firefox e no WebKit, e por `http` no Chromium. A cópia sai igual ao Motor, fora os dois `TOKEN_*`, abre com as opções, as anotações e as imagens, e uma cópia da cópia mantém a configuração. A moldura passa nas 10 telas da verificação do repositório de referência.
+
+### Adicionado
+
+- **Calendário em A4:** retrato ou paisagem, com um ou dois calendários por folha. Com dois, os meses seguem ou o mesmo mês se repete, com a linha de corte. A margem é de 6, 10 ou 15 mm.
+- **Período:** o mês inicial, o ano e de 1 a 12 meses, com a semana a começar na segunda ou no domingo. Os feriados são os nacionais do Brasil ou de Portugal.
+- **Fases da lua e estações do ano** no pé de cada mês, com os ícones do Phosphor.
+- **Imagens:** a mesma imagem em todos os meses ou uma por mês, com até 4 blocos em mosaico, 4 blocos ou lado a lado. A altura e o zoom mudam no painel, e o enquadramento, pelo arrasto. As miniaturas mudam de ordem pelo arrasto ou pelo teclado (Alt + setas).
+- **Estilo:** cinco conjuntos de letras, o título abaixo ou sobre a imagem e as cores do título e do fundo dos feriados. Os dias da semana levam borda ou fundo, e há as linhas da grade, os números centralizados e os domingos e feriados em vermelho.
+- **Anotações nos dias:** um clique no dia escreve um texto e pinta o fundo.
+- **Imprimir ou salvar PDF:** a folha sai no tamanho exato do A4, com a moldura e as cores.
+- **Exportar versão:** grava uma cópia do arquivo que abre com as configurações, as anotações e as imagens da tela. Cada cópia guarda as suas escolhas à parte.
+- **Restaurar padrão**, os temas claro e escuro e a moldura comum dos Engines, com o logo, o kit do aplicativo e o rodapé da família.
+- **Página no GitHub Pages** (`index.html`), que abre o arquivo no navegador.

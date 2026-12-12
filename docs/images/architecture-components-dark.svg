@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="368" viewBox="0 0 838 368" role="img" aria-label="Componentes: as abas e os dias gravam no armazenamento do navegador; o TOKEN_CONFIG guarda as escolhas de uma cópia exportada."><title>Componentes: as abas e os dias gravam no armazenamento do navegador; o TOKEN_CONFIG guarda as escolhas de uma cópia exportada.</title><rect width="838" height="368" rx="12" fill="#0d1117"/>
+<rect x="12" y="28" width="392" height="192" rx="12" fill="#13171f"/>
+<text x="28" y="53" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9a9a9a" text-anchor="start">Gravam no navegador</text>
+<rect x="24" y="68" width="178" height="64" rx="8" fill="#1c2129"/>
+<text x="40" y="95" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">Folha</text>
+<text x="40" y="116" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="start">formato e período</text>
+<rect x="214" y="68" width="178" height="64" rx="8" fill="#1c2129"/>
+<text x="230" y="95" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">Imagem</text>
+<text x="230" y="116" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="start">blocos de cada mês</text>
+<rect x="24" y="144" width="178" height="64" rx="8" fill="#1c2129"/>
+<text x="40" y="171" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">Estilo</text>
+<text x="40" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="start">letras e cores</text>
+<rect x="214" y="144" width="178" height="64" rx="8" fill="#1c2129"/>
+<text x="230" y="171" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">Dias</text>
+<text x="230" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="start">anotações</text>
+<path d="M208 220 L208 268" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="208 268 204.5 262 211.5 262" fill="#9a9a9a"/>
+<rect x="12" y="268" width="392" height="64" rx="8" fill="#1c2129"/>
+<g transform="translate(146 282) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="168" y="295" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">localStorage</text>
+<text x="208" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">com o prefixo da cópia</text>
+<rect x="416" y="28" width="410" height="144" rx="12" fill="#13171f"/>
+<text x="432" y="53" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9a9a9a" text-anchor="start">Escolhas</text>
+<rect x="428" y="68" width="122" height="92" rx="8" fill="#1c2129"/>
+<g transform="translate(481 80) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></g>
+<text x="489" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="middle">Painel</text>
+<text x="489" y="139" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">abas e dias</text>
+<rect x="560" y="68" width="122" height="92" rx="8" fill="#1c2129"/>
+<text x="621" y="109" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="middle">DEFAULTS</text>
+<text x="621" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">de fábrica</text>
+<rect x="692" y="68" width="122" height="92" rx="8" fill="#1c2129"/>
+<text x="753" y="109" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="middle">TOKEN_*</text>
+<text x="753" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">da cópia</text>
+<path d="M552 114 L558 114" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="558 114 552 110.5 552 117.5" fill="#9a9a9a"/>
+<path d="M684 114 L690 114" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="690 114 684 110.5 684 117.5" fill="#9a9a9a"/>
+<rect x="416" y="196" width="410" height="144" rx="12" fill="#13171f"/>
+<text x="432" y="221" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9a9a9a" text-anchor="start">Saída</text>
+<rect x="428" y="236" width="122" height="92" rx="8" fill="#1c2129"/>
+<g transform="translate(481 248) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></g>
+<text x="489" y="286" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="middle">Imprimir</text>
+<text x="489" y="307" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">PDF ou papel</text>
+<rect x="560" y="236" width="122" height="92" rx="8" fill="#1c2129"/>
+<g transform="translate(613 248) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></g>
+<text x="621" y="286" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="middle">Exportar</text>
+<text x="621" y="307" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">cópia do arquivo</text>
+<rect x="692" y="236" width="122" height="92" rx="8" fill="#1c2129"/>
+<g transform="translate(745 248) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><line x1="15" x2="15" y1="12" y2="18"/><line x1="12" x2="18" y1="15" y2="15"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>
+<text x="753" y="286" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="middle">Quine</text>
+<text x="753" y="307" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">autocópia</text>
+<path d="M753 160 L753 236" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="753 236 749.5 230 756.5 230" fill="#9a9a9a"/>
+</svg>
