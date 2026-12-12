@@ -18,7 +18,7 @@
 <!-- calendar typefaces; without internet the sheet falls back to Georgia / system fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Kaushan+Script&amp;family=Montserrat:wght@400;500;600&amp;family=Patrick+Hand&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
 <style id="page-rule">@page { size: A4 portrait; margin: 0; }</style>
 <style>
 /* ============================================================
@@ -177,132 +177,1115 @@ html.dark #icon-sun { display: block; }
 .workspace { display: grid; grid-template-columns: var(--sidebar-w) 1fr; gap: calc(var(--spacing) * 4); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 14.5) calc(var(--spacing) * 14.5); flex: 1; min-height: 0; }
 .panel { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
 
-/* ---- sidebar ---- */
-.sidebar { overflow: hidden; padding: calc(var(--spacing) * 3.5); display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); }
-.sidebar::-webkit-scrollbar { display: none; }
-.sb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; background: var(--color-chip); border-radius: var(--radius-md); flex-shrink: 0; }
-.sb-tab { height: 30px; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: var(--text-xs); color: var(--color-muted-foreground); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out); }
-.sb-tab:hover { color: var(--color-foreground); }
-.sb-tab[aria-selected="true"] { background: var(--color-card); color: var(--color-foreground); font-weight: 500; box-shadow: var(--shadow-button); }
-html.dark .sb-tab[aria-selected="true"] { background: #3a3a3a; box-shadow: none; }
-.sb-pane { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4.5); flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; -ms-overflow-style: none; }
-.sb-pane::-webkit-scrollbar { width: 0; height: 0; display: none; }
-/* só em janelas mesmo muito baixas, quando o conteúdo não cabe de todo, é que aparece a barra */
-.sb-pane.scrolls { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
-.sb-pane.scrolls::-webkit-scrollbar { width: 6px; display: block; }
-.sb-pane.scrolls::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: var(--radius-full); }
-.blk { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); }
-.blk-hdr { display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); font-size: var(--text-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted-foreground); }
-.field { display: flex; flex-direction: column; gap: calc(var(--spacing) * 1); }
-.field > label, .field-label { font-size: var(--text-caption); color: var(--color-muted-foreground); }
-.row { display: flex; gap: calc(var(--spacing) * 2); }
-.row > * { flex: 1; min-width: 0; }
+/* ---- sidebar: one column in the order of the task (Fotos, Meses, Ajustes, Imprimir), as the capture-engine ---- */
+/* Spacing scale of this panel (D-0009): 24 between sections, 16 between groups, 12 from a title to its content, 8 between pieces */
+.sidebar {
+  overflow: hidden;
+  padding: calc(var(--spacing) * 4);
+  display: flex;
+  flex-direction: column;
+}
 
-.input, select.input { height: 32px; width: 100%; padding: 0 calc(var(--spacing) * 2.5); font-size: var(--text-control); background: var(--color-chip); border: 1px solid transparent; border-radius: var(--radius-sm); outline: none; }
-.input:focus { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sb-view {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  padding: calc(var(--spacing) * 1);
+  margin: calc(var(--spacing) * -1);
+}
+
+.sb-view::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.sb-view.scrolls {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.sb-view.scrolls::-webkit-scrollbar {
+  width: 6px;
+  display: block;
+}
+
+.sb-view.scrolls::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+.sec-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  min-height: 16px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted-foreground);
+}
+
+.sec-hdr > span {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.sec-hdr small {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-normal);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hdr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.hdr-link svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hdr-link:hover { color: var(--color-primary-hover); }
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.grp {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.fld-label {
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+}
+
+.fld-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 2);
+}
+
+.is-off {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.view-top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  height: 32px;
+  margin-left: -7px;
+  flex-shrink: 0;
+}
+
+.view-top b {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nav-btn {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-circle);
+  background: transparent;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-btn:hover {
+  background: var(--color-hover-overlay);
+  color: var(--color-foreground);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+
+.nav-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-btn em {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: var(--font-weight-semibold);
+  line-height: 14px;
+  text-align: center;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin: 0 -7px;
+}
+
+.nav-row b {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-control);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Fotos: a tray of loose photos, dragged (or picked and clicked) into a month */
+.tray {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 2);
+}
+
+.tray:empty { display: none; }
+
+.tph {
+  position: relative;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-chip) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tph.used::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-circle);
+  background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / 8px no-repeat;
+}
+
+.tph.picked { box-shadow: 0 0 0 2px var(--color-primary); }
+
+.tph-x {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  display: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 70%);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.tph-x svg {
+  width: 8px;
+  height: 8px;
+}
+
+.tph:hover .tph-x, .tph:focus-within .tph-x { display: grid; }
+
+.tph-more {
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-chip);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+}
+
+.tph-more:hover { color: var(--color-foreground); }
+
+.tray-hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: var(--z-modal);
+  width: 52px;
+  height: 35px;
+  border-radius: var(--radius-sm);
+  background: center / cover no-repeat;
+  box-shadow: var(--shadow-dragging);
+  pointer-events: none;
+  transform: translate(-50%, -60%) rotate(-3deg);
+}
+
+.drop-on { box-shadow: 0 0 0 2px var(--color-primary) !important; }
+
+/* Meses: free choice of months, in any year */
+.mgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 2);
+}
+
+.mchip {
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+}
+
+.mchip:hover { color: var(--color-foreground); }
+
+.mchip.on {
+  background: var(--color-chip);
+  box-shadow: none;
+  color: var(--color-foreground);
+  font-weight: var(--font-weight-medium);
+}
+
+.mchip.act {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: var(--font-weight-medium);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-chip);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+}
+
+.stepper button:hover {
+  color: var(--color-foreground);
+  background: var(--color-hover-overlay);
+}
+
+.stepper svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Ajustes: buttons in the style of "Adicionar imagem" of the capture-engine */
+.cbtns {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.cbtn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(var(--spacing) * 2);
+  width: 100%;
+  height: 34px;
+  padding: 0 calc(var(--spacing) * 3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: var(--shadow-button);
+  color: var(--color-muted-foreground);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.cbtn:hover { color: var(--color-foreground); }
+
+html.dark .cbtn {
+  background: rgb(255 255 255 / 6%);
+  box-shadow: none;
+}
+
+.cbtn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* colours: a grid of 9 columns, 8 apart, as wide as the content; the last one opens the picker */
+.pal {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 2);
+  align-items: center;
+}
+
+.pal button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: var(--radius-circle);
+  cursor: pointer;
+}
+
+html.dark .pal button { border-color: rgb(255 255 255 / 14%); }
+
+.pal button[aria-pressed="true"] {
+  outline: var(--focus-width) solid var(--color-foreground);
+  outline-offset: var(--focus-offset);
+}
+
+.pal .none { background: var(--color-card); }
+
+.pal .none::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-circle);
+  background: linear-gradient(-45deg, transparent 45%, #ef4444 46%, #ef4444 54%, transparent 55%);
+}
+
+.pal .rb {
+  border: 0;
+  background: conic-gradient(hsl(0deg 90% 55%), hsl(60deg 90% 55%), hsl(120deg 75% 45%), hsl(180deg 80% 45%), hsl(240deg 85% 60%), hsl(300deg 80% 55%), hsl(360deg 90% 55%));
+}
+
+.pal .rb.is-custom {
+  background: var(--custom-color);
+  border: 1px solid rgb(0 0 0 / 10%);
+}
+
+.cpick {
+  position: fixed;
+  z-index: calc(var(--z-modal) - 1);
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 3);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 16%), 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.cpick-top {
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+}
+
+.cpick-sv {
+  position: relative;
+  flex: 1;
+  height: 110px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--hue-color));
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cpick-hue {
+  position: relative;
+  width: 14px;
+  height: 110px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(to bottom, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.cpick-sv i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: var(--radius-circle);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 40%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cpick-hue i {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 40%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cpick-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.cpick-pv {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--radius-circle);
+  border: 1px solid rgb(0 0 0 / 15%);
+}
+
+.cpick-row .input {
+  height: 28px;
+  font-family: ui-monospace, consolas, monospace;
+  font-size: var(--text-xs);
+}
+
+/* Feriados personalizados */
+.fe-help {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-muted-foreground);
+}
+
+.fe-help code {
+  font-family: ui-monospace, consolas, monospace;
+  color: var(--color-foreground);
+}
+
+.fe-edit {
+  position: relative;
+  display: flex;
+  height: 216px;
+  border-radius: var(--radius-md);
+  background: var(--color-chip);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  overflow: hidden;
+  font-family: ui-monospace, consolas, monospace;
+  font-size: var(--text-xs);
+  line-height: 24px;
+}
+
+.fe-edit:focus-within { box-shadow: var(--shadow-input-focus); }
+
+.fe-gut {
+  flex: none;
+  width: 28px;
+  padding: 8px 6px 8px 0;
+  text-align: right;
+  color: var(--color-muted-foreground);
+  overflow: hidden;
+  user-select: none;
+}
+
+.fe-gut div.err {
+  color: var(--paper-red);
+  font-weight: var(--font-weight-semibold);
+}
+
+.fe-edit textarea {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 8px 8px 8px 4px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--color-foreground);
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+  overflow: auto;
+}
+
+.fe-stat {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+}
+
+.fe-stat div {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.fe-stat i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: var(--radius-circle);
+  background: var(--color-green-500);
+}
+
+.fe-stat .bad { color: var(--paper-red); }
+
+.fe-stat .bad i { background: #ef4444; }
+
+html.dark .fe-stat .bad { color: #f87171; }
+
+.blk {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2.5);
+}
+
+.blk-hdr {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted-foreground);
+}
+
+.input, select.input {
+  height: 32px;
+  width: 100%;
+  padding: 0 calc(var(--spacing) * 2.5);
+  font-size: var(--text-control);
+  background: var(--color-chip);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-input-focus);
+}
 
 /* native widgets replaced: no number spinners, selects drawn by the app */
-input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
 input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
 
-.csel { position: relative; display: block; }
-.csel-src { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.csel-btn { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); padding-right: calc(var(--spacing) * 2.5); text-align: left; cursor: pointer; }
-.csel-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.csel-btn > svg { width: 14px; height: 14px; flex: none; color: var(--color-muted-foreground); transition: transform var(--duration-fast-02) var(--ease-out); }
-.csel-btn[aria-expanded="true"] { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
+.csel {
+  position: relative;
+  display: block;
+}
+
+.csel-src {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.csel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  padding-right: calc(var(--spacing) * 2.5);
+  text-align: left;
+  cursor: pointer;
+}
+
+.csel-btn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.csel-btn > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--color-muted-foreground);
+  transition: transform var(--duration-fast-02) var(--ease-out);
+}
+
+.csel-btn[aria-expanded="true"] {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-input-focus);
+}
+
 .csel-btn[aria-expanded="true"] > svg { transform: rotate(180deg); }
-.csel-menu { position: fixed; z-index: calc(var(--z-modal) - 1); min-width: 7rem; max-height: 15rem; overflow-y: auto; padding: calc(var(--spacing) * 1); background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: 0 10px 28px rgb(0 0 0 / 16%), 0 2px 6px rgb(0 0 0 / 8%); }
-.csel-opt { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); height: 30px; padding: 0 calc(var(--spacing) * 2); border-radius: var(--radius-sm); font-size: var(--text-control); color: var(--color-foreground); cursor: pointer; }
-.csel-opt[data-active="true"] { background: var(--color-hover-overlay); }
-.csel-opt[aria-selected="true"] { font-weight: 500; }
-.csel-opt > svg { width: 13px; height: 13px; flex: none; color: var(--color-primary); }
 
-.seg { display: flex; gap: 2px; padding: 2px; background: var(--color-chip); border-radius: var(--radius-md); }
-.seg.seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-/* com 5 opções a última ocupa as duas colunas que sobram, para não ficar um buraco */
-.seg.seg-grid > button:last-child:nth-child(3n+2) { grid-column: span 2; }
-.seg button { flex: 1; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: var(--text-xs); color: var(--color-muted-foreground); cursor: pointer; transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out); }
+.csel-menu {
+  position: fixed;
+  z-index: calc(var(--z-modal) - 1);
+  min-width: 7rem;
+  max-height: 15rem;
+  overflow-y: auto;
+  padding: calc(var(--spacing) * 1);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 16%), 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.csel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  height: 30px;
+  padding: 0 calc(var(--spacing) * 2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-control);
+  color: var(--color-foreground);
+  cursor: pointer;
+}
+
+.csel-opt[data-active="true"] { background: var(--color-hover-overlay); }
+
+.csel-opt[aria-selected="true"] { font-weight: 500; }
+
+.csel-opt > svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--color-primary);
+}
+
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-chip);
+  border-radius: var(--radius-md);
+}
+
+.seg button {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+  transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out);
+}
+
 .seg button:hover { color: var(--color-foreground); }
-.seg button[aria-pressed="true"] { background: var(--color-card); color: var(--color-foreground); font-weight: 500; box-shadow: var(--shadow-button); }
-html.dark .seg button[aria-pressed="true"] { background: #3a3a3a; box-shadow: none; }
+
+.seg button[aria-pressed="true"] {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font-weight: 500;
+  box-shadow: var(--shadow-button);
+}
+
+html.dark .seg button[aria-pressed="true"] {
+  background: #3a3a3a;
+  box-shadow: none;
+}
 
 /* sheet layout picker */
-.layouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--spacing) * 1.5); }
-.layout-opt { display: grid; grid-template-rows: 29px auto; align-items: center; justify-items: center; gap: calc(var(--spacing) * 1.5); padding: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 1.5); border: 0; border-radius: var(--radius-md); background: transparent; cursor: pointer; font-size: var(--text-micro); line-height: 1.2; color: var(--color-muted-foreground); transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out); }
-.layout-opt:hover { background: var(--color-hover-overlay); color: var(--color-foreground); }
-.layout-opt[aria-pressed="true"] { color: var(--color-foreground); font-weight: 500; }
-.pg { display: grid; gap: 2px; }
-.pg.p { width: 21px; height: 29px; }
-.pg.l { width: 29px; height: 21px; }
-.pg i { background: currentColor; opacity: 0.2; border-radius: 2px; }
-.layout-opt[aria-pressed="true"] .pg i { background: var(--color-primary); opacity: 0.8; }
+.layouts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.layout-opt {
+  display: grid;
+  grid-template-rows: 29px auto;
+  align-items: center;
+  justify-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  padding: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 1.5);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  font-size: var(--text-micro);
+  line-height: 1.2;
+  color: var(--color-muted-foreground);
+  transition: background var(--duration-fast-02) var(--ease-out), color var(--duration-fast-02) var(--ease-out);
+}
+
+.layout-opt:hover {
+  background: var(--color-hover-overlay);
+  color: var(--color-foreground);
+}
+
+.layout-opt[aria-pressed="true"] {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+
+.pg {
+  display: grid;
+  gap: 2px;
+}
+
+.pg.p {
+  width: 21px;
+  height: 29px;
+}
+
+.pg.l {
+  width: 29px;
+  height: 21px;
+}
+
+.pg i {
+  background: currentcolor;
+  opacity: 0.2;
+  border-radius: 2px;
+}
+
+.layout-opt[aria-pressed="true"] .pg i {
+  background: var(--color-primary);
+  opacity: 0.8;
+}
+
 .pg.two.p { grid-template-rows: 1fr 1fr; }
+
 .pg.two.l { grid-template-columns: 1fr 1fr; }
 
 /* block strip: the month's 4 image blocks, and which one the controls edit */
-.block-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--spacing) * 1.5); }
-.bslot { position: relative; min-width: 0; }
-.bthumb { display: block; width: 100%; height: 54px; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-chip) center / cover no-repeat; cursor: pointer; overflow: hidden; }
+.block-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 2);
+}
+
+.bslot {
+  position: relative;
+  min-width: 0;
+}
+
+.bthumb {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-chip) center / cover no-repeat;
+  cursor: pointer;
+  overflow: hidden;
+}
+
 .bthumb:hover { border-color: var(--color-border-strong); }
-.bthumb[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: var(--shadow-input-focus); }
-.bthumb.empty { display: grid; place-items: center; color: var(--color-muted-foreground); background: var(--color-chip); }
+
+.bthumb[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-input-focus);
+}
+
+.bthumb.empty {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted-foreground);
+  background: var(--color-chip);
+}
+
 .bthumb.empty:hover { color: var(--color-foreground); }
-.bthumb-plus { width: 13px; height: 13px; opacity: 0.75; }
-.bthumb-n { position: absolute; left: 4px; bottom: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; pointer-events: none; }
-.bthumb-x { position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 60%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); }
+
+.bthumb-plus {
+  width: 13px;
+  height: 13px;
+  opacity: 0.75;
+}
+
+.bthumb-n {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 55%);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.bthumb-x {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 60%);
+  color: var(--color-white);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 45%);
+}
+
 .bthumb-x:hover { background: rgb(0 0 0 / 82%); }
-.bthumb-x svg { width: 9px; height: 9px; }
+
+.bthumb-x svg {
+  width: 9px;
+  height: 9px;
+}
+
 /* Drag to reorder, as the thumbnails of the capture-engine and the shortcuts of the Workpad Engine: the held block floats
    at 75% under the pointer, a soft place marks where it lands, and the others slide to their place */
 .bthumb:not(.empty) { cursor: grab; }
+
 .bslot.reorder-anim { transition: transform var(--duration-moderate-02) var(--ease-emphasized); }
-.bslot.dragging { position: fixed; margin: 0; z-index: var(--z-dragging); opacity: 0.95; transform: scale(0.75); transform-origin: top left; transition: none; pointer-events: none; }
-.bslot.dragging .bthumb { cursor: grabbing; box-shadow: var(--shadow-dragging); }
+
+.bslot.dragging {
+  position: fixed;
+  margin: 0;
+  z-index: var(--z-dragging);
+  opacity: 0.95;
+  transform: scale(0.75);
+  transform-origin: top left;
+  transition: none;
+  pointer-events: none;
+}
+
+.bslot.dragging .bthumb {
+  cursor: grabbing;
+  box-shadow: var(--shadow-dragging);
+}
+
 .bslot.dragging .bthumb-x { display: none; }
-.reorder-placeholder { box-sizing: border-box; height: 54px; border-radius: var(--radius-md); background: var(--color-drop-placeholder); border: 1px solid var(--color-drop-placeholder-border); }
+
+.reorder-placeholder {
+  box-sizing: border-box;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-drop-placeholder);
+  border: 1px solid var(--color-drop-placeholder-border);
+}
+
 @media (prefers-reduced-motion: reduce) { .bslot.reorder-anim { transition: none; } }
-.btn-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5); height: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
-.btn-add:hover { color: var(--color-foreground); background: var(--color-hover-overlay); border-color: var(--color-border-strong); }
-.btn-add svg { width: 14px; height: 14px; }
 
 /* switch */
-.check { position: relative; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 2); font-size: var(--text-control); cursor: pointer; min-height: 26px; }
-.check input { position: absolute; opacity: 0; pointer-events: none; }
-.switch { position: relative; width: 28px; height: 16px; flex: none; border-radius: var(--radius-full); background: var(--color-border-strong); transition: background var(--duration-fast-02) var(--ease-out); }
-.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: var(--radius-circle); background: #fff; transition: transform var(--duration-fast-02) var(--ease-out); }
+.check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  transition: background var(--duration-fast-02) var(--ease-out);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-circle);
+  background: #fff;
+  transition: transform var(--duration-fast-02) var(--ease-out);
+}
+
 .check input:checked + .switch { background: var(--color-primary); }
+
 .check input:checked + .switch::after { transform: translateX(12px); }
-.check input:focus-visible + .switch { outline: var(--focus-width) solid var(--color-ring); outline-offset: var(--focus-offset); }
 
-/* swatches */
-.swatches { display: flex; flex-wrap: wrap; gap: 4px; }
-.swatch { position: relative; width: 18px; height: 18px; border-radius: var(--radius-circle); border: 0; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 16%); overflow: hidden; }
-html.dark .swatch { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%); }
-.swatch[aria-pressed="true"] { outline: 2px solid var(--color-foreground); outline-offset: 1.5px; }
-.swatch-none::after { content: ""; position: absolute; inset: 0; background: linear-gradient(-45deg, transparent 44%, #c62828 45%, #c62828 55%, transparent 56%); }
-.swatch-custom { background: conic-gradient(#f43f5e, #f59e0b, #10b981, #38bdf8, #8b5cf6, #f43f5e); display: grid; place-items: center; }
-.swatch-custom::after { content: "+"; width: 12px; height: 12px; border-radius: var(--radius-circle); background: var(--color-card); color: var(--color-foreground); font-size: 11px; font-weight: 700; line-height: 12px; text-align: center; pointer-events: none; }
-.swatch-custom.is-custom::after { content: ""; background: var(--custom-color); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 20%); }
-.swatch-custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
-
-/* range */
-.range-head { display: flex; justify-content: space-between; font-size: var(--text-caption); color: var(--color-muted-foreground); }
-.range-head output { font-variant-numeric: tabular-nums; }
-input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0; height: 18px; }
+.check input:focus-visible + .switch {
+  outline: var(--focus-width) solid var(--color-ring);
+  outline-offset: var(--focus-offset);
+}
 
 /* buttons */
-.btn-send { height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 2); padding: 0 calc(var(--spacing) * 4.5); border: 0; border-radius: var(--radius-md); cursor: pointer; font-size: var(--text-control); font-weight: 500; background: var(--color-primary); color: var(--color-primary-foreground); transition: background var(--duration-fast-02) var(--ease-out); }
-.btn-send:hover { background: var(--color-primary-hover); }
-.btn-ghost { height: 36px; padding: 0 calc(var(--spacing) * 3); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-muted-foreground); font-size: var(--text-control); cursor: pointer; }
-.btn-ghost:hover { background: var(--color-hover-overlay); color: var(--color-foreground); }
-.btn-block { width: 100%; }
-.btn-link { border: 0; background: none; padding: 0; font-size: var(--text-micro); font-weight: 500; color: var(--color-muted-foreground); cursor: pointer; }
-.btn-link:hover { color: var(--color-foreground); }
-.hdr-action { margin-left: auto; }
+.btn-send {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 4.5);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--text-control);
+  font-weight: 500;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  transition: background var(--duration-fast-02) var(--ease-out);
+}
 
-.sidebar-foot { margin-top: auto; flex-shrink: 0; display: flex; flex-direction: column; gap: calc(var(--spacing) * 2); padding-top: calc(var(--spacing) * 2); }
+.btn-send:hover { background: var(--color-primary-hover); }
+
+.btn-ghost {
+  height: 36px;
+  padding: 0 calc(var(--spacing) * 3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-muted-foreground);
+  font-size: var(--text-control);
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--color-hover-overlay);
+  color: var(--color-foreground);
+}
+
+.btn-block { width: 100%; }
+
+.sidebar-foot {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 6);
+}
+
+.sidebar-foot .btn-send {
+  justify-content: flex-start;
+  padding: 0 calc(var(--spacing) * 3);
+}
+
+.sb-status {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+}
+
+.sb-status i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: var(--radius-circle);
+  background: var(--color-green-500);
+}
+
+.sb-status.warn i { background: #f59e0b; }
 
 /* ---- preview ---- */
 .preview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
@@ -333,15 +1316,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
 .cal {
   container-type: size; width: 100%; height: 100%;
-  --title-color: #1e1e1e; --holiday-bg: #e4e3ea; --title-scale: 1; --fade: 0.25;
-  --f-title: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-  --f-script: 'Kaushan Script', 'Segoe Script', 'Brush Script MT', cursive;
-  --f-day: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', sans-serif;
+  --title-color: #1e1e1e; --holiday-bg: #e4e4e7; --title-scale: 1; --fade: 0.25;
+  --f-title: 'Dancing Script', 'Segoe Script', cursive;
+  --f-script: 'Caveat', 'Segoe Script', cursive;
+  --f-day: 'Caveat', 'Segoe Print', sans-serif;
 }
 .cal.t-modern { --f-title: 'Playfair Display', Georgia, serif; --f-script: var(--font-sans); --f-day: var(--font-sans); }
 .cal.t-minimal { --f-title: var(--font-sans); --f-script: var(--font-sans); --f-day: var(--font-sans); }
 .cal.t-script { --f-title: 'Dancing Script', 'Segoe Script', cursive; --f-script: 'Caveat', 'Segoe Script', cursive; --f-day: 'Caveat', 'Segoe Print', sans-serif; }
-.cal.t-geo { --f-title: 'Montserrat', var(--font-sans); --f-script: 'Montserrat', var(--font-sans); --f-day: 'Montserrat', var(--font-sans); }
 
 .cal-in { --u: min(1cqw, 0.69cqh); width: 100%; height: 100%; display: flex; flex-direction: column; gap: calc(var(--u) * 1.32); color: var(--paper-ink); }
 
@@ -371,7 +1353,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .t-minimal .t-month { font-weight: 600; letter-spacing: 0.02em; }
 .t-minimal .t-year { font-weight: 300; }
 .t-script .t-month { text-transform: none; font-size: calc(var(--u) * 8.2 * var(--title-scale)); font-weight: 700; letter-spacing: 0.01em; }
-.t-geo .t-month { letter-spacing: 0.08em; }
 
 .grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-left: 0.3mm; }
 /* outer frame drawn by the cells themselves: a container border at the slot edge was dropped by some printer drivers */
@@ -382,7 +1363,6 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .wd { display: flex; align-items: center; justify-content: center; padding: 0 0.5mm; border-right: 0.15mm solid var(--paper-line); border-bottom: 0.15mm solid var(--paper-line); font-family: var(--f-script); font-size: calc(var(--u) * 2.74); line-height: 1.25; white-space: nowrap; }
 .t-modern .wd, .t-minimal .wd { font-size: calc(var(--u) * 2); font-weight: 600; letter-spacing: 0.04em; }
 .t-script .wd { font-size: calc(var(--u) * 2.85); font-weight: 600; }
-.t-geo .wd { font-size: calc(var(--u) * 1.85); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .days { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(var(--rows), 1fr); }
 .day { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-right: 0.15mm solid var(--paper-line); border-bottom: 0.15mm solid var(--paper-line); padding: calc(var(--u) * 0.65) calc(var(--u) * 0.65); display: flex; flex-direction: column; align-items: center; background: var(--paper); cursor: pointer; transition: background-color var(--duration-fast-02) var(--ease-out); }
 .day.empty { cursor: default; }
@@ -391,9 +1371,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 .num { font-family: var(--f-day); font-size: calc(var(--u) * 3.26); line-height: 1.1; }
 .t-modern .num, .t-minimal .num { font-size: calc(var(--u) * 2.74); font-weight: 500; }
 .t-script .num { font-size: calc(var(--u) * 3.6); font-weight: 600; }
-.t-geo .num { font-size: calc(var(--u) * 2.65); font-weight: 500; }
 .note { margin-top: calc(var(--u) * 0.55); font-family: var(--f-script); font-size: max(calc(var(--u) * 1.68), 2mm); line-height: 1.12; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
-.t-modern .note, .t-minimal .note, .t-geo .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
+.t-modern .note, .t-minimal .note { font-size: max(calc(var(--u) * 1.42), 1.9mm); font-weight: 500; }
 .t-script .note { font-size: max(calc(var(--u) * 2.05), 2.2mm); font-weight: 500; }
 
 /* moon phases & seasons footer */
@@ -445,16 +1424,10 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   #app-footer { height: 32px; margin-top: calc(var(--spacing) * -8); }
 }
 
-/* content: the options panel tightens earlier, so it fits on notebook screens */
+/* content: on short screens the options keep the scale; the panel shrinks as a whole if it still does not fit */
 @media (height <= 56.25rem) and (width >= 56.3125rem) {
-  .sidebar { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); gap: calc(var(--spacing) * 2); }
-  .sb-pane { gap: calc(var(--spacing) * 2); }
-  .blk { gap: calc(var(--spacing) * 1.5); }
-  .sidebar .input, .sidebar select.input { height: 28px; }
   .sidebar .seg button { height: 24px; }
   .layout-opt { padding: calc(var(--spacing) * 1.25) 0 calc(var(--spacing) * 1); gap: calc(var(--spacing) * 1); }
-  .sidebar-foot { padding-top: calc(var(--spacing) * 1); gap: calc(var(--spacing) * 1.5); }
-  .sidebar-foot .btn-send { height: 32px; }
 }
 
 @media (width <= 56.25rem) {
@@ -463,7 +1436,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   #brand-name { font-size: var(--text-base); }
   #brand, #top-actions { flex: none; }
   .workspace { grid-template-columns: minmax(0, 1fr); padding: calc(var(--spacing) * 4); gap: calc(var(--spacing) * 4); flex: none; }
-  .sidebar, .sb-pane { overflow: visible; }
+  .sidebar, .sb-view { overflow: visible; }
   .preview { min-height: 70vh; }
   #app-footer { margin: calc(var(--spacing) * 4) 0 0; height: auto; padding-bottom: calc(var(--spacing) * 8); }
 }
@@ -482,7 +1455,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   :root { --app-zoom: 1 !important; }
   html { zoom: 1 !important; overflow: visible; }
   html, body { display: block !important; height: auto; background: #fff; overflow: visible; }
-  #top-bar, .sidebar, .preview-bar, #app-footer, .sheet-label, .modal, .csel-menu { display: none !important; }
+  #top-bar, .sidebar, .preview-bar, #app-footer, .sheet-label, .modal, .cpick, .drag-ghost { display: none !important; }
   .workspace, .preview, .stage { display: block; padding: 0; margin: 0; border: 0; box-shadow: none; background: none; overflow: visible; height: auto; }
   .sheet-frame { width: auto !important; height: auto !important; break-after: page; }
   .sheet-frame:last-child { break-after: auto; }
@@ -522,146 +1495,105 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   </header>
 
   <div class="workspace">
-    <aside class="sidebar panel">
-      <div class="sb-tabs" role="tablist" aria-label="Configurações do calendário">
-        <button type="button" class="sb-tab" role="tab" id="tab-page" aria-selected="true" aria-controls="panel-page" data-tab="page"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Folha</button>
-        <button type="button" class="sb-tab" role="tab" id="tab-image" aria-selected="false" aria-controls="panel-image" data-tab="image" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Imagem</button>
-        <button type="button" class="sb-tab" role="tab" id="tab-style" aria-selected="false" aria-controls="panel-style" data-tab="style" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>Estilo</button>
-      </div>
-
-      <div class="sb-pane" role="tabpanel" id="panel-page" aria-labelledby="tab-page">
-        <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg>Folha A4</div>
-          <div class="layouts" role="group" aria-label="Disposição na folha">
-            <button type="button" class="layout-opt" data-per="1" data-ori="portrait"><span class="pg p"><i></i></span>Retrato</button>
-            <button type="button" class="layout-opt" data-per="1" data-ori="landscape"><span class="pg l"><i></i></span>Paisagem</button>
-            <button type="button" class="layout-opt" data-per="2" data-ori="portrait"><span class="pg p two"><i></i><i></i></span>2 por folha</button>
-            <button type="button" class="layout-opt" data-per="2" data-ori="landscape"><span class="pg l two"><i></i><i></i></span>2 lado a lado</button>
-          </div>
-          <div class="field" id="twoOpts">
-            <span class="field-label">Na mesma folha</span>
-            <div class="seg" data-key="pair">
-              <button type="button" data-v="next">Meses seguidos</button>
-              <button type="button" data-v="same">Mês repetido</button>
-            </div>
-            <label class="check">Linha de corte<input type="checkbox" data-key="cut"><span class="switch"></span></label>
-          </div>
-          <div class="field">
-            <span class="field-label">Margem</span>
-            <div class="seg" data-key="margin">
-              <button type="button" data-v="6">6 mm</button>
-              <button type="button" data-v="10">10 mm</button>
-              <button type="button" data-v="15">15 mm</button>
-            </div>
-          </div>
+    <aside class="sidebar panel" id="sidebar">
+      <div class="sb-view" id="view-main">
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Fotos</span><button type="button" class="hdr-link" id="btnAddPhotos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</button></div>
+          <div class="tray" id="tray"></div>
+          <div class="tray-hint" id="trayHint">Ctrl+V ou arraste fotos para cá. Depois, leve cada foto para um mês.</div>
+          <input type="file" id="file" accept="image/*" multiple="" hidden="">
         </section>
-
-        <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Período<button type="button" class="btn-link hdr-action" id="btnNow">Hoje</button></div>
-          <div class="row">
-            <div class="field"><label for="month">Mês inicial</label><select class="input" id="month"></select></div>
-            <div class="field" style="flex:0 0 5.5rem"><label for="year">Ano</label><input class="input" id="year" type="number" min="1900" max="2200"></div>
-          </div>
-          <div class="field"><label for="count">Quantidade</label><select class="input" id="count"></select></div>
-          <div class="row">
-            <div class="field">
-              <span class="field-label">Semana começa</span>
-              <div class="seg" data-key="weekStart">
-                <button type="button" data-v="1">Seg</button>
-                <button type="button" data-v="0">Dom</button>
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Meses</span><small id="mCount"></small></div>
+          <div class="sub">
+            <div class="grp">
+              <div class="nav-row"><button type="button" class="nav-btn" id="yPrev" aria-label="Ano anterior"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><b id="yName"></b><button type="button" class="nav-btn" id="yNext" aria-label="Ano seguinte"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div>
+              <div class="mgrid" id="mgrid" role="group" aria-label="Meses do calendário"></div>
+            </div>
+            <div class="sec">
+              <div class="nav-row"><button type="button" class="nav-btn" id="mPrev" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><b id="mName"></b><button type="button" class="nav-btn" id="mNext" aria-label="Mês seguinte"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div>
+              <div class="grp">
+                <div class="block-strip" id="imgBlockStrip" role="group" aria-label="Blocos de imagem do mês"></div>
+                <div class="seg" data-key="imgLayout"><button type="button" data-v="mosaic">Mosaico</button><button type="button" data-v="quad">4 blocos</button><button type="button" data-v="side">Lado a lado</button></div>
+                <div class="pair"><div class="seg" data-key="imgH"><button type="button" data-v="35">P</button><button type="button" data-v="45">M</button><button type="button" data-v="55">G</button></div><div class="stepper" id="imgZWrap"><button type="button" id="imgZOut" aria-label="Diminuir o zoom da imagem"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button><output id="imgZ">100%</output><button type="button" id="imgZIn" aria-label="Aumentar o zoom da imagem"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button></div></div>
+                <div class="seg" id="imgFit"><button type="button" data-v="cover">Preencher</button><button type="button" data-v="contain">Imagem inteira</button></div>
+                <label class="check">Mesma imagem em todos os meses<input type="checkbox" data-key="imgAll"><span class="switch"></span></label>
               </div>
             </div>
-            <div class="field"><label for="country">Feriados</label>
-              <select class="input" id="country"><option value="BR">Brasil</option><option value="PT">Portugal</option><option value="NONE">Nenhum</option></select>
-            </div>
           </div>
         </section>
-
-        <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>Astronomia</div>
-          <label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label>
-          <label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label>
-        </section>
-      </div>
-
-      <div class="sb-pane" role="tabpanel" id="panel-image" aria-labelledby="tab-image" hidden="">
-        <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Imagem</div>
-          <div class="seg" data-key="imgMode">
-            <button type="button" data-v="all">Igual em todos</button>
-            <button type="button" data-v="month">Uma por mês</button>
-          </div>
-          <div class="field" id="imgMonthWrap"><label for="imgMonth">Mês</label><select class="input" id="imgMonth"></select></div>
-          <div class="block-strip" id="imgBlockStrip"></div>
-          <button type="button" class="btn-add" id="btnAddImage"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Adicionar imagem</button>
-          <div class="field" id="imgLayoutWrap" hidden="">
-            <span class="field-label">Arranjo</span>
-            <div class="seg" data-key="imgLayout">
-              <button type="button" data-v="mosaic">Mosaico</button>
-              <button type="button" data-v="quad">4 blocos</button>
-              <button type="button" data-v="side">Lado a lado</button>
-            </div>
-          </div>
-          <input type="file" id="file" accept="image/*" hidden="">
-          <div id="imgCtrls" class="blk">
-            <div class="field">
-              <div class="range-head"><span>Altura</span><output id="imgHOut"></output></div>
-              <input type="range" id="imgH" min="15" max="50" step="1">
-            </div>
-            <div class="field" id="imgZoomWrap">
-              <div class="range-head"><span>Zoom</span><output id="imgZOut"></output></div>
-              <input type="range" id="imgZ" min="100" max="300" step="5">
-            </div>
-            <label class="check" id="imgFitWrap">Mostrar imagem inteira<input type="checkbox" id="imgFit"><span class="switch"></span></label>
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>Ajustes</span></div>
+          <div class="cbtns">
+            <button type="button" class="cbtn" data-open="folha"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg>Folha</button>
+            <button type="button" class="cbtn" data-open="estilo"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>Estilo</button>
           </div>
         </section>
       </div>
 
-      <div class="sb-pane" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden="">
-        <section class="blk">
-          <div class="blk-hdr"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>Título e letras</div>
-          <div class="seg seg-grid" data-key="theme">
-            <button type="button" data-v="floral" style="font-family:'Kaushan Script',cursive">Floral</button>
-            <button type="button" data-v="modern" style="font-family:'Playfair Display',Georgia,serif">Clássico</button>
-            <button type="button" data-v="minimal">Simples</button>
-            <button type="button" data-v="script" style="font-family:'Caveat',cursive">Manuscrito</button>
-            <button type="button" data-v="geo" style="font-family:'Montserrat',sans-serif">Geométrico</button>
-          </div>
-          <div class="field">
-            <span class="field-label">Posição do título</span>
-            <div class="seg" data-key="titlePos">
-              <button type="button" data-v="below">Abaixo</button>
-              <button type="button" data-v="over">Sobre a imagem</button>
+      <div class="sb-view" id="view-folha" hidden="">
+        <div class="view-top"><button type="button" class="nav-btn" data-back="main" title="Voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><b>Folha</b></div>
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg>Folha A4</span></div>
+          <div class="sub">
+            <div class="layouts" role="group" aria-label="Disposição na folha">
+              <button type="button" class="layout-opt" data-per="1" data-ori="portrait"><span class="pg p"><i></i></span>Retrato</button>
+              <button type="button" class="layout-opt" data-per="1" data-ori="landscape"><span class="pg l"><i></i></span>Paisagem</button>
+              <button type="button" class="layout-opt" data-per="2" data-ori="portrait"><span class="pg p two"><i></i><i></i></span>2 por folha</button>
+              <button type="button" class="layout-opt" data-per="2" data-ori="landscape"><span class="pg l two"><i></i><i></i></span>2 lado a lado</button>
             </div>
-          </div>
-          <div class="field">
-            <div class="range-head"><span>Tamanho do título</span><output id="tScaleOut"></output></div>
-            <input type="range" id="tScale" min="60" max="140" step="5">
-          </div>
-          <div class="field" id="fadeWrap">
-            <div class="range-head"><span>Clarear a base da imagem</span><output id="fadeOut"></output></div>
-            <input type="range" id="fade" min="0" max="80" step="5">
-          </div>
-          <div class="row">
-            <div class="field"><span class="field-label">Cor do título</span><div class="swatches" id="titleColors"></div></div>
-            <div class="field"><span class="field-label">Fundo dos feriados</span><div class="swatches" id="holColors"></div></div>
-          </div>
-          <div class="field">
-            <span class="field-label">Dias da semana</span>
-            <div class="seg" data-key="wdStyle">
-              <button type="button" data-v="none">Desativado</button>
-              <button type="button" data-v="border">Borda</button>
-              <button type="button" data-v="fill">Fundo</button>
+            <div class="grp" id="twoOpts">
+              <div class="fld"><span class="fld-label">Na mesma folha</span><div class="seg" data-key="pair"><button type="button" data-v="next">Meses seguidos</button><button type="button" data-v="same">Mês repetido</button></div></div>
+              <label class="check">Linha de corte<input type="checkbox" data-key="cut"><span class="switch"></span></label>
             </div>
+            <div class="fld"><span class="fld-label">Margem</span><div class="seg" data-key="margin"><button type="button" data-v="6">6 mm</button><button type="button" data-v="10">10 mm</button><button type="button" data-v="15">15 mm</button></div></div>
           </div>
-          <label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label>
-          <label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label>
-          <label class="check">Domingos e feriados em vermelho<input type="checkbox" data-key="redSunHol"><span class="switch"></span></label>
+        </section>
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendário</span></div>
+          <div class="sub">
+            <div class="fld"><span class="fld-label">Semana começa</span><div class="seg" data-key="weekStart"><button type="button" data-v="1">Segunda</button><button type="button" data-v="0">Domingo</button></div></div>
+            <div class="fld"><div class="fld-row"><span class="fld-label">Feriados</span><button type="button" class="hdr-link" data-open="feriados" id="lnkCustomHol">Personalizados<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div><div class="seg" data-key="country"><button type="button" data-v="BR">Brasil</button><button type="button" data-v="PT">Portugal</button><button type="button" data-v="NONE">Nenhum</button></div></div>
+            <div><label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label><label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label></div>
+          </div>
         </section>
       </div>
 
-      <div class="sidebar-foot">
-        <button type="button" class="btn-send btn-block" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>Imprimir ou salvar PDF</button>
+      <div class="sb-view" id="view-estilo" hidden="">
+        <div class="view-top"><button type="button" class="nav-btn" data-back="main" title="Voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><b>Estilo</b></div>
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>Título</span></div>
+          <div class="sub">
+            <div class="fld"><span class="fld-label">Letras</span><div class="seg" data-key="theme"><button type="button" data-v="script" style="font-family:'Caveat',cursive;font-size:1.05em">Manuscrito</button><button type="button" data-v="modern" style="font-family:'Playfair Display',Georgia,serif">Clássico</button><button type="button" data-v="minimal">Simples</button></div></div>
+            <div class="grp">
+              <div class="pair"><div class="fld"><span class="fld-label">Posição</span><div class="seg" data-key="titlePos"><button type="button" data-v="below">Abaixo</button><button type="button" data-v="over">Sobre</button></div></div><div class="fld"><span class="fld-label">Tamanho</span><div class="seg" data-key="titleScale"><button type="button" data-v="85">P</button><button type="button" data-v="100">M</button><button type="button" data-v="120">G</button></div></div></div>
+              <div class="fld" id="fadeWrap"><span class="fld-label">Clarear a base da imagem</span><div class="seg" data-key="fade"><button type="button" data-v="0">Nenhum</button><button type="button" data-v="25">Leve</button><button type="button" data-v="50">Forte</button></div></div>
+            </div>
+            <div class="fld"><span class="fld-label">Cor</span><div class="pal" id="titleColors" role="group" aria-label="Cor do título"></div></div>
+          </div>
+        </section>
+        <section class="sec">
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Dias</span></div>
+          <div class="sub">
+            <div class="fld"><span class="fld-label">Fundo dos feriados</span><div class="pal" id="holColors" role="group" aria-label="Fundo dos feriados"></div></div>
+            <div class="fld"><span class="fld-label">Dias da semana</span><div class="seg" data-key="wdStyle"><button type="button" data-v="none">Nenhum</button><button type="button" data-v="border">Borda</button><button type="button" data-v="fill">Fundo</button></div></div>
+            <div><label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label><label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label><label class="check">Domingos e feriados em vermelho<input type="checkbox" data-key="redSunHol"><span class="switch"></span></label></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="sb-view" id="view-feriados" hidden="">
+        <div class="view-top"><button type="button" class="nav-btn" data-back="folha" title="Voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><b>Feriados personalizados</b></div>
+        <section class="sec">
+          <div class="fe-help">Um por linha, no formato <code>dia/mês/ano - nome</code>.<br>Sem o ano, o feriado se repete todo ano.</div>
+          <div class="fe-edit"><div class="fe-gut" id="feGut" aria-hidden="true"></div><textarea id="feText" spellcheck="false" aria-label="Feriados personalizados, um por linha" placeholder="13/06 - Santo António"></textarea></div>
+          <div class="fe-stat" id="feStat" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="sidebar-foot" id="sbFoot">
+        <button type="button" class="btn-send btn-block" id="btnPrint" title="Abre a janela de impressão. Para ter o arquivo, escolha Salvar como PDF."><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>Imprimir</button>
+        <div class="sb-status" id="sbStatus"><i></i><span></span></div>
       </div>
     </aside>
 
@@ -840,33 +1772,52 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
 
   const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   const WEEKDAYS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  // the colours of the Engines (Tailwind 500), and the same hues light for the holiday background (D-0010)
   const TITLE_COLORS = [
-    { v: '#1e1e1e', n: 'Carvão' }, { v: '#e11d48', n: 'Rosé vivo' }, { v: '#ec4899', n: 'Pink chiclete' },
-    { v: '#f472b6', n: 'Rosé claro' }, { v: '#db8a9d', n: 'Rosé pastel' }, { v: '#ea580c', n: 'Laranja vivo' },
-    { v: '#16a34a', n: 'Verde vivo' }, { v: '#0891b2', n: 'Turquesa' }, { v: '#2563eb', n: 'Azul vivo' },
-    { v: '#7c3aed', n: 'Violeta vivo' }, { v: '#ffffff', n: 'Branco (para imagens escuras)' }
+    { v: '#1e1e1e', n: 'Preto' }, { v: '#ef4444', n: 'Vermelho' }, { v: '#f97316', n: 'Laranja' }, { v: '#eab308', n: 'Amarelo' },
+    { v: '#22c55e', n: 'Verde' }, { v: '#3b82f6', n: 'Azul' }, { v: '#a855f7', n: 'Roxo' }, { v: '#ffffff', n: 'Branco (para imagens escuras)' }
   ];
   const HOL_COLORS = [
-    { v: '#ffffff', n: 'Sem fundo', none: true }, { v: '#e4e3ea', n: 'Cinza-lilás (padrão)' }, { v: '#fce7f3', n: 'Rosé suave' },
-    { v: '#fbcfe8', n: 'Rosé pastel' }, { v: '#fda4af', n: 'Rosé coral' }, { v: '#f472b6', n: 'Rosé vivo' },
-    { v: '#fef08a', n: 'Amarelo manteiga' }, { v: '#fed7aa', n: 'Pêssego pastel' }, { v: '#bbf7d0', n: 'Verde menta' },
-    { v: '#bae6fd', n: 'Azul céu' }, { v: '#a78bfa', n: 'Violeta vivo' }
+    { v: '#ffffff', n: 'Sem fundo', none: true }, { v: '#e4e4e7', n: 'Cinza' }, { v: '#fee2e2', n: 'Vermelho claro' }, { v: '#ffedd5', n: 'Laranja claro' },
+    { v: '#fef9c3', n: 'Amarelo claro' }, { v: '#dcfce7', n: 'Verde claro' }, { v: '#dbeafe', n: 'Azul claro' }, { v: '#f3e8ff', n: 'Roxo claro' }
   ];
   const MM_PX = 96 / 25.4;
 
   /* ---------- state ---------- */
   const now = new Date();
+  // a month of the calendar is 'YYYY-MM'; the calendar is any set of months, in any year (D-0009)
+  const ymKey = (y, m) => y + '-' + String(m + 1).padStart(2, '0');
+  const ymParse = (k) => ({ y: +k.slice(0, 4), m: +k.slice(5, 7) - 1 });
+  const validYm = (k) => typeof k === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(k);
+  const monthsFrom = (y, m, n) => Array.from({ length: n }, (_, i) => { const t = m + i; return ymKey(y + Math.floor(t / 12), t % 12); });
   const DEFAULTS = {
     per: 2, ori: 'landscape', pair: 'next', cut: true, margin: 15,
-    month: now.getMonth(), year: now.getFullYear(), count: 12,
-    weekStart: 1, country: 'PT',
-    imgMode: 'month', imgMonth: 0, imgH: 45, imgLayout: 'mosaic', imgBlock: 0,
+    months: monthsFrom(now.getFullYear(), now.getMonth(), 12),
+    weekStart: 1, country: 'PT', customHol: '',
+    imgMode: 'month', imgMonth: '', imgH: 45, imgLayout: 'mosaic', imgBlock: 0,
     theme: 'script', titlePos: 'below', titleScale: 100, fade: 25,
-    titleColor: '#1e1e1e', holColor: '#e4e3ea',
+    titleColor: '#1e1e1e', holColor: '#e4e4e7',
     gridLines: false, wdStyle: 'none', centerDays: true, redSunHol: true,
     moon: true, seasons: true,
     days: {}
   };
+  // a saved or exported state from before D-0009 (month, year, count; month index; five letter sets) is brought up to date
+  function normState(st, src) {
+    if (!Array.isArray(st.months) || !st.months.some(validYm)) {
+      if (src && src.month != null && src.year != null) st.months = monthsFrom(+src.year, +src.month, Math.max(1, Math.min(12, +src.count || 12)));
+      else st.months = DEFAULTS.months.slice();
+    }
+    st.months = [...new Set(st.months.filter(validYm))].sort();
+    if (!st.months.length) st.months = DEFAULTS.months.slice();
+    if (typeof st.imgMonth === 'number') st.imgMonth = st.months.find((k) => ymParse(k).m === st.imgMonth) || st.months[0];
+    if (!st.months.includes(st.imgMonth)) st.imgMonth = st.months[0];
+    if (st.theme === 'floral') st.theme = 'script';
+    if (st.theme === 'geo') st.theme = 'minimal';
+    if (st.theme === 'classic') st.theme = 'modern';
+    if (st.holColor === '#e4e3ea') st.holColor = '#e4e4e7';
+    if (typeof st.customHol !== 'string') st.customHol = '';
+    return st;
+  }
   const newImg = (src) => ({ src: src === undefined ? GENERIC_SRC : src, x: 50, y: 50, z: 100, fit: 'cover' });
   // each slot (all months, or one month) always has 4 blocks: [0] comes with the generic mock-up, the rest start empty
   const newPanel = () => ({ items: [newImg(), null, null, null] });
@@ -876,75 +1827,75 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     const items = [];
     for (let i = 0; i < 4; i++) {
       const it = list[i];
-      if (it && it.src) items.push({ src: it.src, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' });
-      else if (it && it.g) items.push({ src: GENERIC_SRC, x: it.x == null ? 50 : it.x, y: it.y == null ? 50 : it.y, z: it.z == null ? 100 : it.z, fit: it.fit === 'contain' ? 'contain' : 'cover' }); // stored mock-up, written back without repeating its bytes
+      const pos = (o) => ({ x: o.x == null ? 50 : o.x, y: o.y == null ? 50 : o.y, z: o.z == null ? 100 : o.z, fit: o.fit === 'contain' ? 'contain' : 'cover' });
+      if (it && it.src) items.push(Object.assign({ src: it.src }, pos(it)));
+      else if (it && it.g) items.push(Object.assign({ src: GENERIC_SRC }, pos(it))); // stored mock-up, written back without re-encoding
       else if (it && it.p) items.push(newImg()); // an old preset pick becomes the generic mock-up
       else items.push(null); // empty block stays empty, so the four slots keep their numbers
     }
     return { items };
   };
+  // images: one panel for "all months", one per month key, and the tray of loose photos.
+  // A photo in a month that is also in the tray is stored once, as a reference to the tray ({ t: id })
+  function unpackImages(o, months) {
+    const tray = Array.isArray(o && o.tray) ? o.tray.filter((t) => t && t.id && t.src) : [];
+    const byId = new Map(tray.map((t) => [t.id, t.src]));
+    const res = (p) => (p && Array.isArray(p.items) ? { items: p.items.map((it) => (it && it.t ? (byId.has(it.t) ? Object.assign({}, it, { src: byId.get(it.t) }) : null) : it)) } : p);
+    const out = { all: asPanel(res(o && o.all)), months: {}, tray };
+    if (o && Array.isArray(o.months)) {
+      // before D-0009 the panels were by month number (0 to 11): each one goes to the chosen months with that number
+      months.forEach((k) => { const v = o.months[ymParse(k).m]; if (v) out.months[k] = asPanel(res(v)); });
+    } else if (o && o.months) Object.keys(o.months).forEach((k) => { if (validYm(k)) out.months[k] = asPanel(res(o.months[k])); });
+    return out;
+  }
   // an exported copy opens with the settings it was exported with; "Restaurar padrão" goes back to them
-  if (BAKED && BAKED.state) Object.keys(DEFAULTS).forEach((k) => { if (k in BAKED.state) DEFAULTS[k] = BAKED.state[k]; });
-  const defaultImages = () => (BAKED && BAKED.images && BAKED.images.months
-    ? { all: asPanel(BAKED.images.all), months: Array.from({ length: 12 }, (_, i) => asPanel(BAKED.images.months[i])) }
-    : { all: newPanel(), months: Array.from({ length: 12 }, () => newPanel()) });
-  let state = Object.assign({}, DEFAULTS, { days: Object.assign({}, DEFAULTS.days) });
+  if (BAKED && BAKED.state) {
+    Object.keys(DEFAULTS).forEach((k) => { if (k in BAKED.state) DEFAULTS[k] = BAKED.state[k]; });
+    normState(DEFAULTS, BAKED.state);
+  } else DEFAULTS.imgMonth = DEFAULTS.months[0];
+  const defaultImages = () => (BAKED && BAKED.images ? unpackImages(BAKED.images, DEFAULTS.months) : { all: newPanel(), months: {}, tray: [] });
+  let state = Object.assign({}, DEFAULTS, { days: Object.assign({}, DEFAULTS.days), months: DEFAULTS.months.slice() });
   let images = defaultImages();
   let zoom = null;
   let modalKey = null;
 
   try {
-    // v13 = restore #e4e3ea gray default for holiday background
-    let s = JSON.parse(localStorage.getItem(SK('cal_state_v13')) || 'null');
-    if (s) {
-      Object.keys(DEFAULTS).forEach((k) => { if (k in s) state[k] = s[k]; });
+    const s4 = JSON.parse(localStorage.getItem(SK('cal_state_v14')) || 'null');
+    // v13 and before: month, year and count; the older versions only kept the notes of the days
+    const old = s4 ? null : JSON.parse(localStorage.getItem(SK('cal_state_v13')) || localStorage.getItem(SK('cal_state_v12')) || localStorage.getItem(SK('cal_state_v11')) || localStorage.getItem(SK('cal_state_v10')) || 'null');
+    const src = s4 || old;
+    if (src) {
+      Object.keys(DEFAULTS).forEach((k) => { if (k in src) state[k] = src[k]; });
+      if (old && !('months' in old)) state.months = null;
     } else {
-      const prev12 = JSON.parse(localStorage.getItem(SK('cal_state_v12')) || localStorage.getItem(SK('cal_state_v11')) || localStorage.getItem(SK('cal_state_v10')) || 'null');
-      if (prev12) {
-        Object.keys(DEFAULTS).forEach((k) => { if (k in prev12 && !(k === 'holColor' && prev12[k] === '#fce7f3')) state[k] = prev12[k]; });
-      } else {
-        const prev = JSON.parse(localStorage.getItem(SK('cal_state_v9')) || localStorage.getItem(SK('cal_state_v8')) || localStorage.getItem(SK('cal_state_v7')) || localStorage.getItem(SK('cal_state_v6')) || localStorage.getItem(SK('cal_state_v5')) || localStorage.getItem(SK('cal_state_v4')) || 'null');
-        if (prev && prev.days) state.days = prev.days;
-      }
+      const prev = JSON.parse(localStorage.getItem(SK('cal_state_v9')) || localStorage.getItem(SK('cal_state_v8')) || localStorage.getItem(SK('cal_state_v7')) || localStorage.getItem(SK('cal_state_v6')) || 'null');
+      if (prev && prev.days) state.days = prev.days;
     }
-  } catch (e) {}
+    normState(state, src);
+  } catch (e) { normState(state, null); }
   try {
-    const im = JSON.parse(localStorage.getItem(SK('cal_images_v3')) || 'null');
-    if (im && im.months) {
-      images = { all: asPanel(im.all), months: im.months.map(asPanel) };
-      while (images.months.length < 12) images.months.push(newPanel());
-    }
-  } catch (e) {}
-
-  // o calendário passa a arrancar no mês atual; só à primeira abertura, para não sobrepor a escolha do utilizador
-  try {
-    if (!BAKED && !localStorage.getItem(SK('cal_start_v15'))) {
-      state.month = now.getMonth();
-      state.year = now.getFullYear();
-      localStorage.setItem(SK('cal_start_v15'), '1');
-    }
+    const im = JSON.parse(localStorage.getItem(SK('cal_images_v4')) || localStorage.getItem(SK('cal_images_v3')) || 'null');
+    if (im) images = unpackImages(im, state.months);
   } catch (e) {}
 
   // a linha de corte passa a vir ligada por omissão, uma única vez (não sobrepõe a escolha do utilizador depois disso)
   try { if (!BAKED && !localStorage.getItem(SK('cal_cut_v14'))) { state.cut = true; localStorage.setItem(SK('cal_cut_v14'), '1'); } } catch (e) {}
-
-  // o "Mês" da aba Imagem abre sempre no mês que está à vista, para não pedir imagem de outro mês
-  state.imgMonth = state.month;
-
-  // o estilo "Clássico" antigo (Cormorant) foi fundido no editorial: garante uma escolha válida
-  if (state.theme === 'classic') state.theme = 'modern';
-
   // o arranjo passa a arrancar no mosaico, uma única vez (não sobrepõe a escolha do utilizador depois disso)
   try { if (!BAKED && !localStorage.getItem(SK('cal_layout_v17'))) { state.imgLayout = 'mosaic'; localStorage.setItem(SK('cal_layout_v17'), '1'); } } catch (e) {}
 
-  const save = () => { try { localStorage.setItem(SK('cal_state_v13'), JSON.stringify(state)); } catch (e) {} };
-  const saveImages = () => {
-    try {
-      // the generic mock-up is stored as a marker, so the defaults stay tiny in localStorage
-      const pack = (p) => ({ items: p.items.map((it) => (it && it.src === GENERIC_SRC ? { g: 1, x: it.x, y: it.y, z: it.z, fit: it.fit } : it)) });
-      localStorage.setItem(SK('cal_images_v3'), JSON.stringify({ all: pack(images.all), months: images.months.map(pack) }));
-    } catch (e) {}
-  };
+  const isGeneric = (it) => !!it && it.src === GENERIC_SRC;
+  const isReal = (it) => !!it && !isGeneric(it);
+  function packImages() {
+    const ids = new Map(images.tray.map((t) => [t.src, t.id]));
+    const pos = (it) => ({ x: it.x, y: it.y, z: it.z, fit: it.fit });
+    const pk = (it) => (!it ? null : isGeneric(it) ? Object.assign({ g: 1 }, pos(it)) : ids.has(it.src) ? Object.assign({ t: ids.get(it.src) }, pos(it)) : it);
+    const pp = (p) => ({ items: p.items.map(pk) });
+    const months = {};
+    Object.keys(images.months).forEach((k) => { if (state.months.includes(k) || images.months[k].items.some(isReal)) months[k] = pp(images.months[k]); });
+    return { v: 4, all: pp(images.all), months, tray: images.tray };
+  }
+  const save = () => { try { localStorage.setItem(SK('cal_state_v14'), JSON.stringify(state)); } catch (e) {} };
+  const saveImages = () => { try { localStorage.setItem(SK('cal_images_v4'), JSON.stringify(packImages())); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
@@ -961,7 +1912,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   const holidayCache = {};
-  function holidays(y) {
+  function baseHolidays(y) {
     const ck = y + state.country;
     if (holidayCache[ck]) return holidayCache[ck];
     const map = {};
@@ -980,6 +1931,30 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       put(10, 1, 'Todos os Santos'); put(11, 1, 'Restauração'); put(11, 8, 'Imac. Conceição'); put(11, 25, 'Natal');
     }
     return (holidayCache[ck] = map);
+  }
+  // custom holidays, one per line: 'dd/mm/aaaa - nome', or 'dd/mm - nome' to repeat every year (D-0011)
+  let customCache = { text: null, list: [], errs: [] };
+  function parseCustomHol(text) {
+    if (customCache.text === text) return customCache;
+    const list = [], errs = [];
+    String(text || '').split(/\r?\n/).forEach((line, i) => {
+      const t = line.trim();
+      if (!t) return;
+      const mm = t.match(/^(\d{1,2})[/.\-](\d{1,2})(?:[/.\-](\d{4}|\d{2}))?(?:\s*[-–—:;|\t]\s*|\s+)(.+)$/);
+      if (!mm) { errs.push({ line: i + 1, msg: 'use dia/mês/ano - nome' }); return; }
+      const d = +mm[1], m = +mm[2] - 1;
+      let y = mm[3] ? +mm[3] : null;
+      if (y != null && y < 100) y += 2000;
+      const probe = new Date(y == null ? 2024 : y, m, d);
+      if (m < 0 || m > 11 || probe.getMonth() !== m || probe.getDate() !== d) { errs.push({ line: i + 1, msg: t.split(/\s/)[0] + ' não existe' }); return; }
+      list.push({ d, m, y, name: mm[4].trim().slice(0, 40) });
+    });
+    return (customCache = { text, list, errs });
+  }
+  function holidays(y) {
+    const map = Object.assign({}, baseHolidays(y));
+    parseCustomHol(state.customHol).list.forEach((h) => { if (h.y == null || h.y === y) map[key(y, h.m, h.d)] = h.name; });
+    return map;
   }
 
   /* ---------- moon phases & seasons ---------- */
@@ -1221,9 +2196,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   function monthList() {
-    const out = [];
-    for (let i = 0; i < state.count; i++) { const t = state.month + i; out.push({ y: state.year + Math.floor(t / 12), m: t % 12 }); }
-    return out;
+    return state.months.map(ymParse);
   }
   function sheets() {
     const list = monthList();
@@ -1235,7 +2208,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   /* ---------- calendar ---------- */
-  const panelFor = (m) => (state.imgMode === 'all' ? images.all : images.months[m]);
+  const panelForKey = (k) => (k === 'all' ? images.all : (images.months[k] || (images.months[k] = newPanel())));
+  const panelFor = (y, m) => panelForKey(state.imgMode === 'all' ? 'all' : ymKey(y, m));
   const isLight = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 160; };
   const relLum = (hex) => {
     const n = parseInt(hex.slice(1), 16);
@@ -1268,7 +2242,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     const inner = el('div', 'cal-in');
     cal.appendChild(inner);
 
-    const panel = panelFor(m);
+    const panel = panelFor(y, m);
+    const mk = ymKey(y, m);
     const slots = panel.items.slice(0, 4);
     const shown = slots.map((img, i) => (img ? i : -1)).filter((i) => i >= 0);
     // a faixa de imagens ocupa sempre o mesmo lugar: mesmo sem imagens fica reservada,
@@ -1289,14 +2264,14 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         applyPos(im, img);
         box.appendChild(im);
         box.title = 'Arraste para enquadrar · solte uma imagem para trocar';
-        bindBanner(box, im, img, m, i);
+        bindBanner(box, im, img, mk, i);
         const x = el('button', 'banner-x');
         x.type = 'button';
         x.title = 'Remover esta imagem';
         x.setAttribute('aria-label', 'Remover esta imagem');
         x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
         x.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-        x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(m, i); });
+        x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(state.imgMode === 'all' ? 'all' : mk, i); });
         box.appendChild(x);
         group.appendChild(box);
       });
@@ -1352,12 +2327,12 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     im.style.transform = 'scale(' + img.z / 100 + ')';
   }
 
-  function bindBanner(box, im, img, m, block) {
+  function bindBanner(box, im, img, mk, block) {
     box.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0) return;
       ev.preventDefault();
-      selectImageMonth(m);
-      selectBlock(block);
+      if (picked) return; // a photo picked in the tray goes into this block on the click
+      selectMonth(mk, block);
       box.setPointerCapture(ev.pointerId);
       const sx = ev.clientX, sy = ev.clientY, ox = img.x, oy = img.y;
       const r = box.getBoundingClientRect();
@@ -1377,12 +2352,19 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   /* ---------- sheets & preview ---------- */
   const stage = $('stage');
 
+  // The preview never jumps: the new sheets are built apart and swapped in at once, and the month that was at the top
+  // of the view stays at the same place (an option changed does not move the scroll)
   function render() {
     $('page-rule').textContent = '@page { size: A4 ' + state.ori + '; margin: 0; }';
-    stage.textContent = '';
+    let anchorK = null, anchorOff = 0;
+    for (const f of stage.children) {
+      if (f.offsetTop + f.offsetHeight > stage.scrollTop + 1) { anchorK = f.dataset.k; anchorOff = f.offsetTop - stage.scrollTop; break; }
+    }
+    const frag = document.createDocumentFragment();
     const list = sheets();
     list.forEach((pair, idx) => {
       const frame = el('div', 'sheet-frame');
+      frame.dataset.k = pair.filter(Boolean).map((x) => ymKey(x.y, x.m)).join(' ');
       frame.appendChild(el('div', 'sheet-label', 'Folha ' + (idx + 1) + ' de ' + list.length));
       const sheet = el('div', 'sheet ' + state.ori);
       if (state.per === 2) sheet.classList.add(state.ori === 'portrait' ? 'stack' : 'side');
@@ -1390,18 +2372,28 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       sheet.style.setProperty('--m', state.margin + 'mm');
       pair.forEach((x) => {
         const slot = el('div', 'slot');
-        if (x) slot.dataset.m = x.m;
-        slot.appendChild(x ? renderCalendar(x.y, x.m) : el('div', 'slot-empty'));
+        if (x) {
+          slot.dataset.k = ymKey(x.y, x.m);
+          slot.appendChild(renderCalendar(x.y, x.m));
+          slot.addEventListener('click', (e) => { if (!e.target.closest('.day, .banner')) onSlotClick(slot.dataset.k); });
+        } else slot.appendChild(el('div', 'slot-empty'));
         sheet.appendChild(slot);
       });
       frame.appendChild(sheet);
-      stage.appendChild(frame);
+      frag.appendChild(frame);
     });
+    stage.replaceChildren(frag);
     const ml = monthList(), a = ml[0], b = ml[ml.length - 1];
     const range = ml.length === 1 ? MONTHS[a.m] + ' ' + a.y : MONTHS[a.m].slice(0, 3) + ' ' + a.y + ' – ' + MONTHS[b.m].slice(0, 3) + ' ' + b.y;
     const lay = state.per === 1 ? (state.ori === 'portrait' ? 'A4 retrato' : 'A4 paisagem') : (state.ori === 'portrait' ? 'A4 · 2 por folha' : 'A4 · 2 lado a lado');
     $('status').textContent = lay + ' · ' + range + ' · ' + list.length + (list.length === 1 ? ' folha' : ' folhas');
     layoutPreview();
+    if (anchorK) {
+      const first = anchorK.split(' ')[0];
+      const f = [...stage.children].find((x) => x.dataset.k.split(' ').includes(first)) || [...stage.children].find((x) => x.dataset.k.split(' ')[0] >= first);
+      if (f) stage.scrollTop = f.offsetTop - anchorOff;
+    }
+    syncStatus();
     save();
   }
 
@@ -1421,29 +2413,29 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   /* ---------- sidebar ---------- */
-  // a aba ativa encolhe o suficiente para caber inteira, sem scrollbar à vista
+  // the open view shrinks as a whole if it does not fit, so the scale of the spacing stays (no scrollbar in sight)
   let fitRaf = 0;
-  // mede em coordenadas visuais: scrollHeight/clientHeight mentem com zoom aplicado
+  // measures in visual coordinates: scrollHeight/clientHeight lie with zoom applied
   function paneFit(pane) {
     const box = pane.getBoundingClientRect();
     let bottom = box.top;
-    [...pane.children].forEach((el) => {
-      if (!el.offsetParent) return;
-      const r = el.getBoundingClientRect();
-      if (r.height) bottom = Math.max(bottom, r.bottom + (parseFloat(getComputedStyle(el).marginBottom) || 0));
+    [...pane.children].forEach((c) => {
+      if (!c.offsetParent) return;
+      const r = c.getBoundingClientRect();
+      if (r.height) bottom = Math.max(bottom, r.bottom + (parseFloat(getComputedStyle(c).marginBottom) || 0));
     });
     return { over: bottom - box.bottom, avail: box.height, used: bottom - box.top };
   }
   function fitPane(pane) {
     if (!pane || pane.hidden) return;
     pane.style.zoom = '';
-    // empilhado (telemóvel/tablet): o painel cresce com o conteúdo, não há nada para encaixar
+    // stacked (phone, tablet): the panel grows with the content, nothing to fit
     if (matchMedia('(width <= 56.25rem)').matches) { pane.classList.remove('scrolls'); return; }
     if (!pane.clientHeight) return;
     let k = 1;
-    for (let i = 0; i < 10; i++) {
+    for (let n = 0; n < 10; n++) {
       const m = paneFit(pane);
-      if (m.over <= -3) break;
+      if (m.over <= 0.5) break;
       const next = Math.max(0.7, k * (m.avail / (m.used + 2)) * 0.996);
       if (next >= k - 0.002) break;
       k = next;
@@ -1454,48 +2446,48 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
   function fitSidebar() {
     cancelAnimationFrame(fitRaf);
-    fitRaf = requestAnimationFrame(() => {
-      document.querySelectorAll('.sb-pane').forEach(fitPane);
-    });
+    fitRaf = requestAnimationFrame(() => fitPane($('view-' + view)));
   }
 
-  const slotKey = () => (state.imgMode === 'all' ? 'all' : state.imgMonth);
-  const curPanel = () => (slotKey() === 'all' ? images.all : images.months[slotKey()]);
+  let view = 'main';
+  function showView(v, from) {
+    view = v;
+    ['main', 'folha', 'estilo', 'feriados'].forEach((n) => { $('view-' + n).hidden = n !== v; });
+    $('sbFoot').hidden = v !== 'main'; // Imprimir and the status only on the first view
+    closePicker();
+    if (v === 'feriados') syncCustomHol();
+    fitSidebar();
+    const focus = from ? document.querySelector('[data-open="' + from + '"]') : $('view-' + v).querySelector('.nav-btn');
+    if (focus) focus.focus();
+  }
+
+  const curKey = () => (state.imgMode === 'all' ? 'all' : state.imgMonth);
+  const curPanel = () => panelForKey(curKey());
   const getImg = () => curPanel().items[state.imgBlock] || null;
   const imgCount = (p) => p.items.filter(Boolean).length;
-  const isGeneric = (it) => !!it && it.src === GENERIC_SRC;
   function clampBlock() {
     state.imgBlock = Math.max(0, Math.min(3, +state.imgBlock || 0));
   }
-  function addImage(src) {
-    const p = curPanel();
-    const sel = +state.imgBlock || 0;
-    let at = p.items[sel] ? -1 : sel; // the selected block, when it is still empty
-    if (at < 0) {
-      const mock = p.items.findIndex(isGeneric); // the untouched mock-up gives way to the first real image
-      if (mock >= 0) at = mock;
-      else at = p.items.findIndex((it) => !it);
+  // puts a photo in a month (or in "all months"): in block i, or where it fits (the mock-up gives way first)
+  function placeSrc(k, src, i) {
+    const p = panelForKey(k);
+    let at = i;
+    if (at == null) {
+      at = p.items.findIndex(isGeneric);
+      if (at < 0) at = p.items.findIndex((it) => !it);
+      if (at < 0) at = k === curKey() ? state.imgBlock : 0;
     }
-    if (at < 0) at = sel; // all four taken: replace the selected image
     p.items[at] = newImg(src);
+    if (k !== 'all') state.imgMonth = k;
     state.imgBlock = at;
     saveImages(); syncControls(); render();
   }
-  function replaceImage(m, i, src) {
-    const p = panelFor(m);
-    const img = p.items[i];
-    if (!img) { p.items[i] = newImg(src); state.imgBlock = i; saveImages(); syncControls(); render(); return; }
-    img.src = src; img.x = 50; img.y = 50; img.z = 100; img.fit = 'cover';
-    state.imgBlock = i;
-    saveImages(); syncControls(); render();
-  }
-  function removeImage(m, i) {
-    const p = panelFor(m);
+  function removeImage(k, i) {
+    const p = panelForKey(k);
     if (!p.items[i]) return;
     p.items[i] = null; // keeps the block numbering; an empty block only disappears from the sheet
     clampBlock(); saveImages(); syncControls(); render();
   }
-  // moves the image of block `from` to block `to`; the blocks in between shift by one
   function moveBlock(from, to) {
     if (from === to) return;
     const p = curPanel();
@@ -1514,11 +2506,12 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   function buildBlockStrip() {
     const box = $('imgBlockStrip');
     box.textContent = '';
-    const key = slotKey();
+    const key = curKey();
     for (let i = 0; i < 4; i++) {
       const img = curPanel().items[i];
       const slot = el('div', 'bslot');
       const b = el('button', 'bthumb' + (img ? '' : ' empty'));
+      b.dataset.i = i;
       b.type = 'button';
       b.setAttribute('aria-pressed', String(i === state.imgBlock));
       b.title = img ? 'Editar a imagem do bloco ' + (i + 1) : 'Adicionar imagem no bloco ' + (i + 1);
@@ -1528,8 +2521,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       if (img) b.appendChild(el('span', 'bthumb-n', i + 1)); // the number only marks blocks that hold an image
       b.addEventListener('click', () => {
         if (b.dataset.dragged) { delete b.dataset.dragged; return; } // a drag is not a click
+        if (picked) { placePicked(curKey(), i); return; }
         if (img) selectBlock(i);
-        else { selectBlock(i); $('file').click(); }
+        else { selectBlock(i); fileTarget = { k: curKey(), i }; $('file').click(); }
       });
       if (img) {
         b.title += ' (arraste para mudar a ordem)';
@@ -1550,7 +2544,7 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
         x.title = 'Remover a imagem do bloco ' + (i + 1);
         x.setAttribute('aria-label', x.title);
         x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-        x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(key === 'all' ? null : key, i); });
+        x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(key, i); });
         slot.appendChild(x);
       }
       box.appendChild(slot);
@@ -1640,253 +2634,361 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
     if (ev.pointerType === 'touch') longTimer = setTimeout(lift, LONG_PRESS);
   }
 
-  function swatchRow(id, list, k) {
-    const wrap = $(id);
-    list.forEach((c) => {
-      const b = el('button', 'swatch' + (c.none ? ' swatch-none' : ''));
-      b.type = 'button'; b.dataset.v = c.v; b.title = c.n; b.setAttribute('aria-label', c.n);
-      b.style.background = c.v;
-      b.addEventListener('click', () => { state[k] = c.v; syncControls(); render(); });
-      wrap.appendChild(b);
+  /* Fotos: the tray. A photo goes into a month by dragging it, or by a click on it and then a click on the month
+     (the click is the alternative to dragging, WCAG 2.2, 2.5.7) */
+  let picked = null, trayOpen = false, fileTarget = null;
+  const XSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const trayId = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function addToTray(src) {
+    let t = images.tray.find((x) => x.src === src);
+    if (!t) { t = { id: trayId(), src }; images.tray.push(t); }
+    return t;
+  }
+  function usedSrcs() {
+    const set = new Set();
+    [images.all, ...state.months.map((k) => panelForKey(k))].forEach((p) => p.items.forEach((it) => { if (isReal(it)) set.add(it.src); }));
+    return set;
+  }
+  function buildTray() {
+    const box = $('tray');
+    box.textContent = '';
+    const list = images.tray, used = usedSrcs();
+    const max = trayOpen || list.length <= 8 ? list.length : 7;
+    list.slice(0, max).forEach((t) => {
+      const b = el('button', 'tph' + (used.has(t.src) ? ' used' : '') + (picked === t.id ? ' picked' : ''));
+      b.type = 'button';
+      b.style.backgroundImage = 'url("' + t.src + '")';
+      b.title = 'Arraste para um mês, ou clique aqui e depois no mês';
+      b.setAttribute('aria-label', 'Foto' + (used.has(t.src) ? ', já num mês' : ''));
+      b.setAttribute('aria-pressed', String(picked === t.id));
+      const x = el('span', 'tph-x');
+      x.innerHTML = XSVG;
+      x.title = 'Tirar da bandeja';
+      x.addEventListener('pointerdown', (e) => e.stopPropagation());
+      x.addEventListener('click', (e) => {
+        e.stopPropagation();
+        images.tray = images.tray.filter((z) => z !== t);
+        if (picked === t.id) picked = null;
+        saveImages(); buildTray(); fitSidebar();
+      });
+      b.appendChild(x);
+      bindTrayPhoto(b, t);
+      box.appendChild(b);
     });
-    const custom = el('label', 'swatch swatch-custom');
-    custom.title = 'Escolher outra cor';
-    const inp = document.createElement('input');
-    inp.type = 'color'; inp.setAttribute('aria-label', 'Escolher outra cor');
-    inp.addEventListener('input', () => { state[k] = inp.value.toLowerCase(); syncControls(); render(); });
-    custom.appendChild(inp);
-    wrap.appendChild(custom);
+    if (list.length > max) {
+      const more = el('button', 'tph-more', '+' + (list.length - max));
+      more.type = 'button';
+      more.title = 'Mostrar todas as fotos';
+      more.addEventListener('click', () => { trayOpen = true; buildTray(); fitSidebar(); });
+      box.appendChild(more);
+    }
+    $('trayHint').hidden = list.length > 0;
+  }
+  // where a photo can land: a month in the grid, a block of the open month, or a month on the sheet
+  function dropTarget(x, y) {
+    const n = document.elementFromPoint(x, y);
+    if (!n) return null;
+    const chip = n.closest('.mchip');
+    if (chip) return { el: chip, k: chip.dataset.k };
+    const th = n.closest('#imgBlockStrip .bthumb');
+    if (th) return { el: th, k: curKey(), i: +th.dataset.i };
+    const banner = n.closest('.slot .banner');
+    const slot = n.closest('.slot[data-k]');
+    if (slot) return { el: banner || slot, k: slot.dataset.k, i: banner ? +banner.dataset.block : null };
+    return null;
+  }
+  function placeInto(tg, src) {
+    if (!tg) return;
+    if (!state.months.includes(tg.k) && tg.k !== 'all') addMonth(tg.k);
+    placeSrc(state.imgMode === 'all' ? 'all' : tg.k, src, tg.i);
+  }
+  function placePicked(k, i) {
+    const t = images.tray.find((x) => x.id === picked);
+    picked = null;
+    if (t) placeInto({ k, i }, t.src); else buildTray();
+  }
+  function bindTrayPhoto(b, t) {
+    b.addEventListener('pointerdown', (ev) => {
+      if (ev.button != null && ev.button !== 0) return;
+      const sx = ev.clientX, sy = ev.clientY;
+      let ghost = null, over = null;
+      const mark = (tg) => { if (over && (!tg || over !== tg.el)) over.classList.remove('drop-on'); over = tg ? tg.el : null; if (over) over.classList.add('drop-on'); };
+      const move = (e) => {
+        if (!ghost) {
+          if (Math.hypot(e.clientX - sx, e.clientY - sy) < DRAG_THRESHOLD) return;
+          ghost = el('div', 'drag-ghost');
+          ghost.style.backgroundImage = 'url("' + t.src + '")';
+          document.body.appendChild(ghost);
+        }
+        e.preventDefault();
+        const z = uiZoom();
+        ghost.style.left = e.clientX / z + 'px';
+        ghost.style.top = e.clientY / z + 'px';
+        mark(dropTarget(e.clientX, e.clientY));
+      };
+      const up = (e) => {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        if (!ghost) { picked = picked === t.id ? null : t.id; buildTray(); return; } // a click: picks the photo
+        ghost.remove(); mark(null);
+        const swallow = (e2) => { e2.stopPropagation(); e2.preventDefault(); };
+        window.addEventListener('click', swallow, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
+        if (e.type === 'pointerup') placeInto(dropTarget(e.clientX, e.clientY), t.src);
+      };
+      window.addEventListener('pointermove', move, { passive: false });
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  }
+  // files from the disk, the clipboard or a drop: they go to the tray; on a target, the first one also goes there
+  function loadImageFiles(files, target) {
+    [...files].filter((f) => f && /^image\//.test(f.type)).forEach((file, n) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const probe = new Image();
+        probe.onload = () => {
+          let out = reader.result;
+          const max = 2400;
+          if (probe.naturalWidth > max || probe.naturalHeight > max) {
+            const k = max / Math.max(probe.naturalWidth, probe.naturalHeight);
+            const c = document.createElement('canvas');
+            c.width = Math.round(probe.naturalWidth * k); c.height = Math.round(probe.naturalHeight * k);
+            c.getContext('2d').drawImage(probe, 0, 0, c.width, c.height);
+            out = c.toDataURL('image/jpeg', 0.9);
+          }
+          addToTray(out);
+          if (target && n === 0) placeInto(target, out);
+          else { saveImages(); buildTray(); fitSidebar(); }
+        };
+        probe.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
-  function syncSwatches(id, list, val) {
+  /* Meses: the twelve months of a year; a click puts a month in the calendar and opens it, a second click takes it out */
+  let viewYear = ymParse(state.imgMonth).y;
+  function addMonth(k) {
+    if (!state.months.includes(k)) { state.months.push(k); state.months.sort(); }
+  }
+  function monthClick(k) {
+    if (picked) { if (!state.months.includes(k)) addMonth(k); placePicked(k, null); return; }
+    if (!state.months.includes(k)) { addMonth(k); state.imgMonth = k; }
+    else if (state.imgMode === 'all' || state.imgMonth === k) {
+      if (state.months.length > 1) {
+        const at = state.months.indexOf(k);
+        state.months.splice(at, 1);
+        if (state.imgMonth === k) state.imgMonth = state.months[Math.min(at, state.months.length - 1)];
+      }
+    } else state.imgMonth = k;
+    state.imgBlock = 0;
+    syncControls(); render();
+  }
+  function selectMonth(k, block) {
+    if (state.imgMode === 'all') { if (block != null) selectBlock(block); return; }
+    if (!state.months.includes(k)) return;
+    const changed = state.imgMonth !== k || (block != null && state.imgBlock !== block);
+    state.imgMonth = k;
+    if (block != null) state.imgBlock = block;
+    viewYear = ymParse(k).y;
+    if (changed) { syncControls(); save(); }
+  }
+  function onSlotClick(k) {
+    if (picked) { placePicked(state.imgMode === 'all' ? 'all' : k, null); return; }
+    selectMonth(k);
+  }
+  function buildMonths() {
+    const g = $('mgrid');
+    g.textContent = '';
+    for (let m = 0; m < 12; m++) {
+      const k = ymKey(viewYear, m);
+      const on = state.months.includes(k);
+      const act = on && state.imgMode !== 'all' && state.imgMonth === k;
+      const b = el('button', 'mchip' + (on ? ' on' : '') + (act ? ' act' : ''), MONTHS[m].slice(0, 3));
+      b.type = 'button';
+      b.dataset.k = k;
+      b.setAttribute('aria-pressed', String(on));
+      b.title = !on ? 'Pôr ' + MONTHS[m] + ' de ' + viewYear + ' no calendário'
+        : (act || state.imgMode === 'all') ? 'Clique de novo para tirar ' + MONTHS[m] + ' do calendário' : 'Abrir ' + MONTHS[m] + ' de ' + viewYear;
+      b.setAttribute('aria-label', MONTHS[m] + ' de ' + viewYear + (on ? ', no calendário' : ''));
+      b.addEventListener('click', () => monthClick(k));
+      g.appendChild(b);
+    }
+    $('yName').textContent = viewYear;
+    const badge = (btn, n) => { let e = btn.querySelector('em'); if (!n) { if (e) e.remove(); return; } if (!e) { e = el('em'); btn.appendChild(e); } e.textContent = n; };
+    badge($('yPrev'), state.months.filter((k) => +k.slice(0, 4) < viewYear).length);
+    badge($('yNext'), state.months.filter((k) => +k.slice(0, 4) > viewYear).length);
+    $('mCount').textContent = state.months.length + (state.months.length === 1 ? ' mês' : ' meses');
+  }
+
+  /* colours: the palette of the family and "Outra cor", a picker with a square of tones, a bar of hues and the HEX (as the capture-engine) */
+  function buildPal(id, list, k) {
+    const w = $(id);
+    w.textContent = '';
+    list.forEach((c) => {
+      const b = el('button', c.none ? 'none' : '');
+      b.type = 'button'; b.dataset.v = c.v; b.title = c.n; b.setAttribute('aria-label', c.n);
+      if (!c.none) b.style.background = c.v;
+      b.addEventListener('click', () => { state[k] = c.v; closePicker(); syncControls(); render(); });
+      w.appendChild(b);
+    });
+    const rb = el('button', 'rb');
+    rb.type = 'button'; rb.title = 'Outra cor'; rb.setAttribute('aria-label', 'Outra cor');
+    rb.addEventListener('click', () => openPicker(rb, k));
+    w.appendChild(rb);
+  }
+  function syncPal(id, list, val) {
     const v = String(val || '').toLowerCase();
-    const isPreset = list.some((c) => c.v.toLowerCase() === v);
-    document.querySelectorAll('#' + id + ' .swatch[data-v]').forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.v.toLowerCase() === v)));
-    const custom = document.querySelector('#' + id + ' .swatch-custom');
-    if (!custom) return;
-    custom.classList.toggle('is-custom', !isPreset);
-    custom.setAttribute('aria-pressed', String(!isPreset));
-    custom.style.setProperty('--custom-color', v);
-    const inp = custom.querySelector('input');
-    if (inp && inp.value.toLowerCase() !== v) inp.value = v;
+    const preset = list.some((c) => c.v.toLowerCase() === v);
+    $(id).querySelectorAll('button[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v.toLowerCase() === v)));
+    const rb = $(id).querySelector('.rb');
+    rb.classList.toggle('is-custom', !preset);
+    rb.style.setProperty('--custom-color', v);
+    rb.setAttribute('aria-pressed', String(!preset));
+  }
+  const cp = { el: null, k: null, h: 0, s: 0, v: 0, raf: 0 };
+  function hexToHsv(hex) {
+    const n = parseInt(String(hex).slice(1), 16) || 0;
+    const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0;
+    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return { h: (h * 60 + 360) % 360, s: mx ? d / mx : 0, v: mx };
+  }
+  function hsvToHex(h, s, v) {
+    const f = (n) => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+    return '#' + [f(5), f(3), f(1)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+  }
+  function paintPicker() {
+    if (!cp.el) return;
+    const hex = hsvToHex(cp.h, cp.s, cp.v);
+    const sv = cp.el.querySelector('.cpick-sv'), hue = cp.el.querySelector('.cpick-hue');
+    sv.style.setProperty('--hue-color', hsvToHex(cp.h, 1, 1));
+    sv.querySelector('i').style.left = cp.s * 100 + '%';
+    sv.querySelector('i').style.top = (1 - cp.v) * 100 + '%';
+    hue.querySelector('i').style.top = cp.h / 360 * 100 + '%';
+    cp.el.querySelector('.cpick-pv').style.background = hex;
+    const inp = cp.el.querySelector('input');
+    if (document.activeElement !== inp) inp.value = hex.toUpperCase();
+  }
+  function applyPick() {
+    state[cp.k] = hsvToHex(cp.h, cp.s, cp.v);
+    paintPicker();
+    cancelAnimationFrame(cp.raf);
+    cp.raf = requestAnimationFrame(() => { syncControls(); render(); });
+  }
+  function closePicker() { if (cp.el) { cp.el.remove(); cp.el = null; cp.k = null; } }
+  function openPicker(anchor, k) {
+    if (cp.el && cp.k === k) { closePicker(); return; }
+    closePicker();
+    const box = el('div', 'cpick');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Outra cor');
+    box.innerHTML = '<div class="cpick-top"><div class="cpick-sv" tabindex="0" aria-label="Tom"><i></i></div><div class="cpick-hue" tabindex="0" aria-label="Cor"><i></i></div></div>'
+      + '<div class="cpick-row"><span class="cpick-pv"></span><input class="input" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Cor em HEX" placeholder="#RRGGBB"></div>';
+    document.body.appendChild(box);
+    Object.assign(cp, { el: box, k }, hexToHsv(state[k]));
+    const z = uiZoom(), r = anchor.parentElement.getBoundingClientRect();
+    const h = box.getBoundingClientRect().height;
+    box.style.left = Math.max(8, r.right - box.getBoundingClientRect().width) / z + 'px';
+    box.style.top = (r.bottom + 8 + h < innerHeight ? r.bottom + 8 : r.top - 8 - h) / z + 'px';
+    const drag = (node, fn) => node.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault(); node.setPointerCapture(ev.pointerId);
+      const go = (e) => { const b = node.getBoundingClientRect(); fn(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)), Math.max(0, Math.min(1, (e.clientY - b.top) / b.height))); applyPick(); };
+      go(ev);
+      node.addEventListener('pointermove', go);
+      node.addEventListener('pointerup', () => node.removeEventListener('pointermove', go), { once: true });
+    });
+    drag(box.querySelector('.cpick-sv'), (x, y) => { cp.s = x; cp.v = 1 - y; });
+    drag(box.querySelector('.cpick-hue'), (x, y) => { cp.h = y * 359.9; });
+    box.querySelector('.cpick-sv').addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, 0.02], ArrowDown: [0, -0.02] }[e.key];
+      if (!d) return; e.preventDefault(); cp.s = Math.max(0, Math.min(1, cp.s + d[0])); cp.v = Math.max(0, Math.min(1, cp.v + d[1])); applyPick();
+    });
+    box.querySelector('.cpick-hue').addEventListener('keydown', (e) => {
+      const d = { ArrowUp: -4, ArrowDown: 4 }[e.key];
+      if (!d) return; e.preventDefault(); cp.h = (cp.h + d + 360) % 360; applyPick();
+    });
+    box.querySelector('input').addEventListener('input', (e) => {
+      let v = e.target.value.trim();
+      if (!v.startsWith('#')) v = '#' + v;
+      if (/^#[0-9a-f]{6}$/i.test(v)) { Object.assign(cp, hexToHsv(v)); applyPick(); }
+    });
+    paintPicker();
+    box.querySelector('.cpick-sv').focus();
+  }
+  document.addEventListener('pointerdown', (e) => { if (cp.el && !e.target.closest('.cpick') && !e.target.closest('.rb')) closePicker(); });
+
+  /* Feriados personalizados */
+  function syncCustomHol() {
+    const ta = $('feText');
+    if (document.activeElement !== ta && ta.value !== state.customHol) ta.value = state.customHol;
+    const res = parseCustomHol(ta.value);
+    const lines = Math.max(1, ta.value.split('\n').length);
+    const bad = new Set(res.errs.map((e) => e.line));
+    const gut = $('feGut');
+    gut.textContent = '';
+    for (let n = 1; n <= lines; n++) gut.appendChild(el('div', bad.has(n) ? 'err' : '', n));
+    gut.scrollTop = ta.scrollTop;
+    const st = $('feStat');
+    st.textContent = '';
+    const row = (cls, txt) => { const d = el('div', cls); d.appendChild(el('i')); d.appendChild(el('span', '', txt)); st.appendChild(d); };
+    const n = res.list.length;
+    if (n || !res.errs.length) row('', n === 1 ? '1 feriado lido' : n + ' feriados lidos');
+    res.errs.slice(0, 3).forEach((e) => row('bad', 'Linha ' + e.line + ': ' + e.msg));
+    if (res.errs.length > 3) row('bad', 'E mais ' + (res.errs.length - 3) + ' linhas com erro');
   }
 
-  // the Imagem month picker only lists the months in this document, each with its year
-  function rebuildImgMonths() {
-    const sel = $('imgMonth');
-    const list = monthList();
-    const values = list.map((x) => String(x.m));
-    const same = sel.options.length === list.length && [...sel.options].every((o, i) => o.value === values[i]);
-    if (same) { sel.value = state.imgMonth; return; }
-    if (!values.includes(String(state.imgMonth))) state.imgMonth = state.month;
-    sel.textContent = '';
-    list.forEach((x) => sel.add(new Option(MONTHS[x.m] + ' ' + x.y, x.m)));
-    sel.value = state.imgMonth;
+  // status under Imprimir: how many months still have no photo of their own
+  function syncStatus() {
+    const box = $('sbStatus');
+    if (!box) return;
+    const missing = state.imgMode === 'all' ? (images.all.items.some(isReal) ? 0 : state.months.length)
+      : state.months.filter((k) => !panelForKey(k).items.some(isReal)).length;
+    box.classList.toggle('warn', missing > 0);
+    box.querySelector('span').textContent = missing ? missing + (missing === 1 ? ' mês ainda sem foto' : ' meses ainda sem foto') : 'Pronto';
   }
 
+  const NUM_KEYS = ['margin', 'weekStart', 'imgH', 'titleScale', 'fade'];
   function syncControls() {
     clampBlock();
+    if (!state.months.includes(state.imgMonth)) state.imgMonth = state.months[0];
     document.querySelectorAll('.layout-opt').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.per === state.per && b.dataset.ori === state.ori)));
-    document.querySelectorAll('.seg[data-key]').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(String(state[seg.dataset.key]) === b.dataset.v))));
-    document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => { c.checked = !!state[c.dataset.key]; });
-    $('twoOpts').hidden = state.per !== 2;
-    $('month').value = state.month; $('year').value = state.year; $('count').value = state.count; $('country').value = state.country;
-    $('imgMonthWrap').hidden = state.imgMode !== 'month';
-    rebuildImgMonths();
-    // nada neste painel muda de aspeto quando entra ou sai uma imagem:
-    // os controlos ficam sempre no mesmo sítio, ativos e com o mesmo valor por omissão
-    const nImgs = imgCount(curPanel());
-    $('imgLayoutWrap').hidden = false;
-    $('btnAddImage').title = nImgs >= 4 ? 'Substituir a imagem do bloco selecionado' : '';
+    document.querySelectorAll('.seg[data-key]').forEach((seg) => {
+      const k = seg.dataset.key, btns = [...seg.querySelectorAll('button')];
+      let on = btns.find((b) => String(state[k]) === b.dataset.v);
+      // a value from before the P/M/G choices shows as the nearest one
+      if (!on && NUM_KEYS.includes(k)) on = btns.reduce((a, b) => (Math.abs(+b.dataset.v - state[k]) < Math.abs(+a.dataset.v - state[k]) ? b : a));
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+    });
+    document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => { c.checked = c.dataset.key === 'imgAll' ? state.imgMode === 'all' : !!state[c.dataset.key]; });
+    // nothing hides: an option that does not apply stays in its place, faded (no visual jumps)
+    $('twoOpts').classList.toggle('is-off', state.per !== 2);
+    $('fadeWrap').classList.toggle('is-off', state.titlePos !== 'over');
+    buildTray();
+    buildMonths();
+    const all = state.imgMode === 'all', at = state.months.indexOf(state.imgMonth), cur = ymParse(state.imgMonth);
+    $('mName').textContent = all ? 'Todos os meses' : MONTHS[cur.m] + ' ' + cur.y;
+    $('mPrev').disabled = all || at <= 0;
+    $('mNext').disabled = all || at >= state.months.length - 1;
     buildBlockStrip();
-    $('tScale').value = state.titleScale; $('tScaleOut').textContent = state.titleScale + '%';
-    $('fade').value = state.fade; $('fadeOut').textContent = state.fade + '%';
-    syncSwatches('titleColors', TITLE_COLORS, state.titleColor);
-    syncSwatches('holColors', HOL_COLORS, state.holColor);
-
     const img = getImg();
-    $('imgZoomWrap').hidden = false;
-    $('imgFitWrap').hidden = false;
-    $('fadeWrap').hidden = !img || state.titlePos !== 'over';
-    $('imgH').value = state.imgH; $('imgHOut').textContent = state.imgH + '%';
-    $('imgZ').value = img ? img.z : 100;
-    $('imgZOut').textContent = (img ? img.z : 100) + '%';
-    $('imgFit').checked = img ? img.fit === 'contain' : false;
-    $('imgFit').disabled = !img;
+    $('imgZ').textContent = (img ? img.z : 100) + '%';
+    $('imgFit').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === (img ? img.fit : 'cover'))));
+    $('imgFit').classList.toggle('is-off', !img);
+    $('imgZWrap').classList.toggle('is-off', !img || img.fit === 'contain');
+    syncPal('titleColors', TITLE_COLORS, state.titleColor);
+    syncPal('holColors', HOL_COLORS, state.holColor);
+    const nh = parseCustomHol(state.customHol).list.length;
+    $('lnkCustomHol').firstChild.textContent = nh ? 'Personalizados (' + nh + ')' : 'Personalizados';
+    if (view === 'feriados') syncCustomHol();
+    syncStatus();
     fitSidebar();
   }
 
-  function selectImageMonth(m) {
-    if (state.imgMode !== 'month' || state.imgMonth === m) return;
-    state.imgMonth = m; syncControls(); save();
-  }
-
-  function loadImageFile(file, m, i) {
-    if (!file || !/^image\//.test(file.type)) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const probe = new Image();
-      probe.onload = () => {
-        let out = reader.result;
-        const max = 2400;
-        if (probe.naturalWidth > max || probe.naturalHeight > max) {
-          const k = max / Math.max(probe.naturalWidth, probe.naturalHeight);
-          const c = document.createElement('canvas');
-          c.width = Math.round(probe.naturalWidth * k); c.height = Math.round(probe.naturalHeight * k);
-          c.getContext('2d').drawImage(probe, 0, 0, c.width, c.height);
-          out = c.toDataURL('image/jpeg', 0.9);
-        }
-        if (m != null && i != null) replaceImage(m, i, out);
-        else addImage(out);
-      };
-      probe.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  /* ---------- selects drawn by the app, so the native popup never appears ---------- */
-  const CSEL = {
-    list: [],
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>'
-  };
-  const closeSelects = () => CSEL.list.forEach((c) => c.close());
-  document.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('.csel') && !e.target.closest('.csel-menu')) closeSelects();
-  });
-
-  function enhanceSelect(sel) {
-    const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
-    const wrap = el('div', 'csel');
-    sel.parentNode.insertBefore(wrap, sel);
-    wrap.appendChild(sel);
-    sel.classList.add('csel-src');
-    sel.tabIndex = -1;
-    sel.setAttribute('aria-hidden', 'true');
-
-    const btn = el('button', 'input csel-btn');
-    btn.type = 'button';
-    btn.setAttribute('aria-haspopup', 'listbox');
-    btn.setAttribute('aria-expanded', 'false');
-    const val = el('span');
-    btn.appendChild(val);
-    btn.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-    wrap.appendChild(btn);
-
-    const menu = el('div', 'csel-menu');
-    menu.id = 'csel-' + (sel.id || Math.random().toString(36).slice(2));
-    menu.setAttribute('role', 'listbox');
-    menu.hidden = true;
-    btn.setAttribute('aria-controls', menu.id);
-    document.body.appendChild(menu);
-
-    let active = -1;
-    const items = () => [...menu.children];
-    const label = () => { const o = sel.options[sel.selectedIndex]; val.textContent = o ? o.textContent : ''; };
-
-    Object.defineProperty(sel, 'value', {
-      configurable: true,
-      get() { return proto.get.call(sel); },
-      set(v) { proto.set.call(sel, v); label(); }
-    });
-
-    function place() {
-      const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-      const r = btn.getBoundingClientRect();
-      const mh = Math.min(menu.scrollHeight, 240);
-      const below = r.bottom / z + 4;
-      const above = r.top / z - mh - 4;
-      menu.style.minWidth = r.width / z + 'px';
-      menu.style.left = r.left / z + 'px';
-      menu.style.top = (below + mh > innerHeight / z && above > 4 ? above : below) + 'px';
-    }
-
-    function mark() {
-      items().forEach((it, i) => { it.dataset.active = String(i === active); it.id = menu.id + '-' + i; });
-      const cur = items()[active];
-      if (cur) { btn.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); }
-      else btn.removeAttribute('aria-activedescendant');
-    }
-
-    function build() {
-      menu.textContent = '';
-      [...sel.options].forEach((o) => {
-        const it = el('div', 'csel-opt');
-        it.setAttribute('role', 'option');
-        it.dataset.v = o.value;
-        it.setAttribute('aria-selected', String(o.selected));
-        it.dataset.active = 'false';
-        it.appendChild(el('span', null, o.textContent));
-        if (o.selected) it.insertAdjacentHTML('beforeend', CSEL.check);
-        it.addEventListener('click', () => pick(o.value));
-        menu.appendChild(it);
-      });
-    }
-
-    function open(dir) {
-      closeSelects();
-      build();
-      menu.hidden = false;
-      place();
-      btn.setAttribute('aria-expanded', 'true');
-      active = sel.selectedIndex >= 0 ? sel.selectedIndex : (dir < 0 ? items().length - 1 : 0);
-      mark();
-      window.addEventListener('scroll', place, true);
-      window.addEventListener('resize', place);
-    }
-
-    function close() {
-      if (menu.hidden) return;
-      menu.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-      btn.removeAttribute('aria-activedescendant');
-      window.removeEventListener('scroll', place, true);
-      window.removeEventListener('resize', place);
-    }
-
-    function pick(v) {
-      close();
-      sel.value = v;
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
-      btn.focus();
-    }
-
-    function move(d) {
-      if (!items().length) return;
-      active = (active + d + items().length) % items().length;
-      mark();
-    }
-
-    btn.addEventListener('click', () => { if (menu.hidden) open(1); else close(); });
-    btn.addEventListener('keydown', (e) => {
-      if (menu.hidden) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp' ? -1 : 1); }
-        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(1); }
-        return;
-      }
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'Tab') close();
-      else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
-      else if (e.key === 'Home') { e.preventDefault(); active = 0; mark(); }
-      else if (e.key === 'End') { e.preventDefault(); active = items().length - 1; mark(); }
-      else if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const it = items()[active];
-        if (it) pick(it.dataset.v);
-      }
-    });
-
-    sel.addEventListener('change', label);
-    label();
-    CSEL.list.push({ close: close });
-  }
-
-  // Writes a copy of this file whose defaults are the settings on screen: options, day notes and images.
-  // Always works on a copy of PRISTINE_HTML. The token names are split so the regex never matches this code.
   async function exportVersion() {
     await pristinePromise;
-    const pack = (p) => ({ items: p.items.map((it) => (it && it.src === GENERIC_SRC ? { g: 1, x: it.x, y: it.y, z: it.z, fit: it.fit } : it)) });
-    const cfg = { state: Object.assign({}, state), images: { all: pack(images.all), months: images.months.map(pack) } };
+    const cfg = { state: Object.assign({}, state), images: packImages() };
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
     const store = 'cal-' + Date.now().toString(36);
     let html = PRISTINE_HTML;
@@ -1901,32 +3003,16 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
   }
 
   function bind() {
-    const tabs = [...document.querySelectorAll('.sb-tab')];
-    const activateTab = (name) => {
-      tabs.forEach((b) => {
-        const on = b.dataset.tab === name;
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-        $('panel-' + b.dataset.tab).hidden = !on;
-      });
-      fitSidebar();
-    };
-    tabs.forEach((b, i) => {
-      b.addEventListener('click', () => activateTab(b.dataset.tab));
-      b.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        e.preventDefault();
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-        activateTab(next.dataset.tab);
-        next.focus();
-      });
+    document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.open)));
+    document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.back, b.closest('.sb-view').id.slice(5))));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !$('modal').hidden) return;
+      if (cp.el) { closePicker(); return; }
+      if (picked) { picked = null; buildTray(); return; }
+      if (view !== 'main') showView(view === 'feriados' ? 'folha' : 'main', view);
     });
-
-    MONTHS.forEach((n, i) => { $('month').add(new Option(n, i)); $('imgMonth').add(new Option(n, i)); });
-    for (let i = 1; i <= 12; i++) $('count').add(new Option(i === 1 ? '1 mês' : i === 12 ? '12 meses' : i + ' meses', i));
-    ['month', 'count', 'country', 'imgMonth'].forEach((id) => enhanceSelect($(id)));
-    swatchRow('titleColors', TITLE_COLORS, 'titleColor');
-    swatchRow('holColors', HOL_COLORS, 'holColor');
+    buildPal('titleColors', TITLE_COLORS, 'titleColor');
+    buildPal('holColors', HOL_COLORS, 'holColor');
 
     document.querySelectorAll('.layout-opt').forEach((b) => b.addEventListener('click', () => { state.per = +b.dataset.per; state.ori = b.dataset.ori; zoom = null; syncControls(); render(); }));
     document.querySelectorAll('.seg[data-key]').forEach((seg) => seg.addEventListener('click', (e) => {
@@ -1936,69 +3022,58 @@ input[type="range"] { width: 100%; accent-color: var(--color-primary); margin: 0
       syncControls(); render();
     }));
     document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => c.addEventListener('change', () => {
-      state[c.dataset.key] = c.checked;
+      if (c.dataset.key === 'imgAll') { state.imgMode = c.checked ? 'all' : 'month'; state.imgBlock = 0; syncControls(); }
+      else state[c.dataset.key] = c.checked;
       render();
     }));
 
     $('btnReset').addEventListener('click', () => {
-      const d = new Date();
-      state = BAKED
-        ? Object.assign({}, DEFAULTS, { days: Object.assign({}, DEFAULTS.days) })
-        : Object.assign({}, DEFAULTS, { days: {}, month: d.getMonth(), year: d.getFullYear() });
+      state = Object.assign({}, DEFAULTS, { days: Object.assign({}, DEFAULTS.days) });
+      state.months = BAKED ? DEFAULTS.months.slice() : monthsFrom(new Date().getFullYear(), new Date().getMonth(), 12);
+      state.imgMonth = state.months.includes(DEFAULTS.imgMonth) ? DEFAULTS.imgMonth : state.months[0];
       images = defaultImages();
-      zoom = null;
+      zoom = null; picked = null; trayOpen = false;
+      viewYear = ymParse(state.imgMonth).y;
       try {
-        localStorage.removeItem(SK('cal_state_v13'));
-        localStorage.removeItem(SK('cal_state_v12'));
-        localStorage.removeItem(SK('cal_state_v11'));
-        localStorage.removeItem(SK('cal_state_v10'));
-        localStorage.removeItem(SK('cal_images_v3'));
+        ['cal_state_v14', 'cal_state_v13', 'cal_state_v12', 'cal_state_v11', 'cal_state_v10', 'cal_images_v4', 'cal_images_v3'].forEach((k) => localStorage.removeItem(SK(k)));
       } catch (e) {}
       syncControls();
       render();
     });
-    $('month').addEventListener('change', (e) => {
-      state.month = +e.target.value;
-      state.imgMonth = state.month; // a aba Imagem segue o mês que está à vista
-      syncControls(); render();
-    });
-    $('btnNow').addEventListener('click', () => {
-      const d = new Date();
-      state.month = d.getMonth(); state.year = d.getFullYear();
-      state.imgMonth = state.month;
-      syncControls(); render();
-    });
-    $('year').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) state.year = v; else e.target.value = state.year; syncControls(); render(); });
-    $('count').addEventListener('change', (e) => { state.count = +e.target.value; syncControls(); render(); });
-    $('country').addEventListener('change', (e) => { state.country = e.target.value; render(); });
-    $('tScale').addEventListener('input', (e) => { state.titleScale = +e.target.value; $('tScaleOut').textContent = state.titleScale + '%'; render(); });
-    $('fade').addEventListener('input', (e) => { state.fade = +e.target.value; $('fadeOut').textContent = state.fade + '%'; render(); });
 
-    $('file').addEventListener('change', (e) => { loadImageFile(e.target.files[0]); e.target.value = ''; });
-    $('btnAddImage').addEventListener('click', () => $('file').click());
-    $('imgMonth').addEventListener('change', (e) => { state.imgMonth = +e.target.value; syncControls(); save(); });
-    $('imgH').addEventListener('input', (e) => { state.imgH = +e.target.value; $('imgHOut').textContent = state.imgH + '%'; render(); });
-    $('imgZ').addEventListener('input', (e) => { const img = getImg(); if (!img) { e.target.value = 100; $('imgZOut').textContent = '100%'; return; } img.z = +e.target.value; $('imgZOut').textContent = img.z + '%'; saveImages(); render(); });
-    $('imgFit').addEventListener('change', (e) => { const img = getImg(); if (!img) return; img.fit = e.target.checked ? 'contain' : 'cover'; saveImages(); render(); });
+    $('yPrev').addEventListener('click', () => { viewYear--; buildMonths(); });
+    $('yNext').addEventListener('click', () => { viewYear++; buildMonths(); });
+    const stepMonth = (d) => { const at = state.months.indexOf(state.imgMonth) + d; if (at < 0 || at >= state.months.length) return; selectMonth(state.months[at]); state.imgBlock = 0; syncControls(); };
+    $('mPrev').addEventListener('click', () => stepMonth(-1));
+    $('mNext').addEventListener('click', () => stepMonth(1));
+    $('imgZOut').addEventListener('click', () => { const img = getImg(); if (!img) return; img.z = Math.max(100, img.z - 10); saveImages(); syncControls(); render(); });
+    $('imgZIn').addEventListener('click', () => { const img = getImg(); if (!img) return; img.z = Math.min(300, img.z + 10); saveImages(); syncControls(); render(); });
+    $('imgFit').addEventListener('click', (e) => { const b = e.target.closest('button'); const img = getImg(); if (!b || !img) return; img.fit = b.dataset.v; saveImages(); syncControls(); render(); });
 
+    $('btnAddPhotos').addEventListener('click', () => { fileTarget = null; $('file').click(); });
+    $('file').addEventListener('change', (e) => { loadImageFiles(e.target.files, fileTarget); fileTarget = null; e.target.value = ''; });
+    const tray = $('view-main');
+    tray.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+    tray.addEventListener('drop', (e) => {
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      e.preventDefault();
+      loadImageFiles(e.dataTransfer.files, dropTarget(e.clientX, e.clientY));
+    });
     document.addEventListener('paste', (e) => {
-      if (e.target.closest && e.target.closest('input')) return;
-      const item = [...((e.clipboardData && e.clipboardData.items) || [])].find((i) => i.type.startsWith('image/'));
-      if (item) { e.preventDefault(); loadImageFile(item.getAsFile()); }
+      if (e.target.closest && e.target.closest('input, textarea')) return;
+      const files = [...((e.clipboardData && e.clipboardData.items) || [])].filter((i) => i.type.startsWith('image/')).map((i) => i.getAsFile());
+      if (files.length) { e.preventDefault(); loadImageFiles(files, state.imgMode === 'all' ? { k: 'all' } : null); }
     });
     stage.addEventListener('dragover', (e) => e.preventDefault());
     stage.addEventListener('drop', (e) => {
       e.preventDefault();
-      const f = e.dataTransfer && e.dataTransfer.files[0];
-      if (!f) return;
-      const slot = e.target.closest('.slot');
-      const m = slot && slot.dataset.m != null ? +slot.dataset.m : null;
-      if (m != null) selectImageMonth(m);
-      const block = e.target.closest('.banner');
-      const i = block && block.dataset.block != null ? +block.dataset.block : null;
-      if (i != null) selectBlock(i);
-      loadImageFile(f, m, i);
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      loadImageFiles(e.dataTransfer.files, dropTarget(e.clientX, e.clientY));
     });
+
+    const ta = $('feText');
+    ta.addEventListener('input', () => { state.customHol = ta.value; syncCustomHol(); syncControls(); render(); });
+    ta.addEventListener('scroll', () => { $('feGut').scrollTop = ta.scrollTop; });
 
     const steps = [0.35, 0.5, 0.65, 0.8, 1, 1.25, 1.5];
     const cur = () => parseFloat($('zoomVal').textContent) / 100;
