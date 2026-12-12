@@ -70,7 +70,7 @@ Toda mudança no `calendar-engine.html` mantém o Quine e a moldura dos Engines 
 ### Kit do aplicativo e CSP
 
 - Mantenha no `<head>` o kit do aplicativo da família. São o favicon SVG que segue o tema, o `apple-touch-icon` de 180 px e o manifest com os ícones de 192, 512 e 512 maskable. Entram também o `theme-color` `#000000` e a CSP em uma `<meta>`. (D-0001)
-- O logo é o calendário com argolas e o último dia no gradiente, na caixa `64 64 384 384`, igual na barra do topo, nos ícones e no `docs/images/logo.svg`. (D-0005)
+- O logo é o calendário de contorno com argolas e o ponto no gradiente, na caixa `64 64 384 384`, igual na barra do topo, nos ícones e no `docs/images/logo.svg`. (D-0005)
 
 ### Catálogo do repositório de referência
 
@@ -133,7 +133,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0002:** os tokens visuais seguem o `regras/visual.md` do repositório de referência, e a folha do calendário é medida em `mm`, com as letras em unidades do contêiner. A folha fica branca nos dois temas. Origem: a reconstrução do projeto, em 6 de dezembro de 2026, e o dono, em 12 de dezembro de 2026.
 - **D-0003:** o arquivo é a aplicação inteira, abre no navegador sem instalação, e um dado do usuário só chega ao DOM pelo `textContent`. As letras do calendário vêm do Google Fonts por escolha do dono, que quis o visual floral do primeiro gerador (P-0001). Custo: sem internet, a folha usa as letras do sistema. Origem: o dono, em 6 de dezembro de 2026.
 - **D-0004:** o "Exportar versão" grava o Quine: uma cópia com as escolhas no `TOKEN_CONFIG` e um `TOKEN_STORE` próprio, que separa o armazenamento de cada cópia. O arquivo fica na forma em que o navegador o serializa, e a cópia sai igual ao Motor também por `file://`. Medido no Chromium, no Firefox e no WebKit, também em uma cópia da cópia. Custo: as tags do SVG ficam fechadas por extenso. Origem: o dono, em 12 de dezembro de 2026.
-- **D-0005:** o logo é o V3c, escolhido pelo dono entre 18 propostas em três rodadas. É um calendário com argolas, o cabeçalho e 4 × 3 dias, com o último dia no gradiente. Origem: o dono, em 12 de dezembro de 2026.
+- **D-0005:** o logo é o primeiro do projeto, de 6 de dezembro de 2026: um calendário de contorno, com duas argolas e o cabeçalho. O ponto laranja passa ao gradiente verde e amarelo dos Engines. Ele substitui o V3c, escolhido antes entre 18 propostas. Origem: o dono, em 12 de dezembro de 2026 ("Deixe o 1º 6/12 mas com o ponto verde e amarelo").
 - **D-0006:** as versões seguem o SemVer, e o changelog, o Keep a Changelog 1.1.0, como nos outros Engines. A primeira versão ainda não foi fechada. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0007:** a licença é a MIT, como nos outros Engines. O repositório fica local até o dono decidir publicar. Origem: o dono, em 12 de dezembro de 2026 ("Tudo local por enquanto").
 - **D-0008:** o "Exportar versão" fica no modo administrador, como no Workpad Engine. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, e 3 cliques em 1 segundo para escondê-lo. A cópia exportada abre com o botão escondido. Origem: o dono, em 12 de dezembro de 2026 ("Fica ao clicar 6x no logo").
