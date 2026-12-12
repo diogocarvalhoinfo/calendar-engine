@@ -12,7 +12,7 @@ O histórico de 6 a 11 de dezembro de 2026 foi reconstruído a partir das conver
 
 Teste no navegador (`AGENTS.md`, seção 5): o "Exportar versão" foi testado com o Playwright, por `file://`, no Chromium, no Firefox e no WebKit, e por `http` no Chromium. A cópia sai igual ao Motor, fora os dois `TOKEN_*`, abre com as opções, as anotações e as imagens, e uma cópia da cópia mantém a configuração. A moldura passa nas 10 telas da verificação do repositório de referência.
 
-Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine. Cobriu o stylelint do modelo, o `validate.sh`, os ícones e os tokens. Cobriu também a exportação, o histórico do git e a estrutura do repositório. Os 14 achados estão no `AGENTS.md`, em "Pendentes", menos o F-0014, já corrigido. Não medidos: o contraste, o teclado e os leitores de tela.
+Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine. Cobriu o stylelint do modelo, o `validate.sh`, os ícones e os tokens. Cobriu também a exportação, o histórico do git e a estrutura do repositório. Os 14 achados estão no `AGENTS.md`, em "Pendentes", menos o F-0008 e o F-0014, já corrigidos. O F-0008 reescreveu o histórico local com a identidade do projeto, sem mudar as datas nem o conteúdo de nenhum commit. Não medidos: o contraste, o teclado e os leitores de tela.
 
 ### Adicionado
 

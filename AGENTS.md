@@ -149,7 +149,6 @@ Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o 
 - **F-0005** (`Médio`): os botões só com ícone mostram o tooltip nativo do navegador, e os outros Engines mostram o tooltip do app (Workpad Engine D-0035).
 - **F-0006** (`Médio`): o ícone de imprimir não está no `icones.md` da referência, que não tem o conceito "Imprimir".
 - **F-0007** (`Médio`): o "Exportar versão" fica à vista e grava só as escolhas do calendário. Os outros Engines exportam pelo modo administrador, com as cópias "Administrador" e "Lite", e o título, a cor principal e o rodapé são `TOKEN_*` editáveis.
-- **F-0008** (`Médio`): 63 dos 68 commits levam o e-mail pessoal e a linha `Co-Authored-By`, e o `regras/git.md` pede a identidade `diogocarvalhoinfo`, sem linha de IA. A correção é reescrever o histórico local antes do primeiro push.
 - **F-0009** (`Baixo`): o arquivo exportado chama-se `calendar-engine-AAAA-MM-DD.html`, e o Workpad Engine usa o título em maiúsculas, a hora e a data (D-0043 de lá).
 - **F-0010** (`Baixo`): parte dos comentários do código está em português, e a zona do código é em inglês.
 - **F-0011** (`Baixo`): o console não usa o `SysLogger` dos outros Engines.
