@@ -526,7 +526,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 32px;
+  width: calc((100% - 32px) / 9); /* exactly the half photo in sight: the shade never falls on the gap between photos */
   display: flex;
   align-items: center;
   padding: 0 4px;
@@ -544,6 +544,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 .car-arrow.l {
   left: 0;
   justify-content: flex-start;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm); /* on the left the photo is whole, with its round corners */
   background: linear-gradient(to left, transparent, rgb(0 0 0 / 60%));
 }
 
