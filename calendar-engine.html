@@ -84,6 +84,7 @@
   --focus-width: 2px;
   --focus-offset: 2px;
   --top-bar-h: 64px;
+  --thumb-h: 36px; /* every photo thumbnail of the panel: the tray and the blocks of the month */
   --sidebar-w: 19rem;
   --app-zoom: 1;
   --z-modal: 1055;
@@ -425,12 +426,11 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 
 .tph {
   position: relative;
-  height: 28px;
+  height: var(--thumb-h);
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background: var(--color-chip) center / cover no-repeat;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
   cursor: grab;
   touch-action: none;
 }
@@ -446,7 +446,10 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / 8px no-repeat;
 }
 
-.tph.picked { box-shadow: 0 0 0 2px var(--color-primary); }
+.tph.picked {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-input-focus);
+}
 
 .tph-x {
   position: absolute;
@@ -544,7 +547,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 .car-arrow.l {
   left: 0;
   justify-content: flex-start;
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm); /* on the left the photo is whole, with its round corners */
+  border-radius: var(--radius-md) 0 0 var(--radius-md); /* on the left the photo is whole, with its round corners */
   background: linear-gradient(to left, transparent, rgb(0 0 0 / 60%));
 }
 
@@ -1134,7 +1137,7 @@ html.dark .seg button[aria-pressed="true"] {
 .bthumb {
   display: block;
   width: 100%;
-  height: 36px;
+  height: var(--thumb-h);
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -1232,7 +1235,7 @@ html.dark .seg button[aria-pressed="true"] {
 
 .reorder-placeholder {
   box-sizing: border-box;
-  height: 36px;
+  height: var(--thumb-h);
   border-radius: var(--radius-md);
   background: var(--color-drop-placeholder);
   border: 1px solid var(--color-drop-placeholder-border);
@@ -1624,7 +1627,7 @@ html.dark .seg button[aria-pressed="true"] {
           <div class="sub">
             <div class="fld"><span class="fld-label">Semana começa</span><div class="seg" data-key="weekStart"><button type="button" data-v="1">Segunda</button><button type="button" data-v="0">Domingo</button></div></div>
             <div class="fld"><div class="fld-row"><span class="fld-label">Feriados</span><button type="button" class="hdr-link" data-open="feriados" id="lnkCustomHol">Personalizados<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div><div class="seg" data-key="country"><button type="button" data-v="BR">Brasil</button><button type="button" data-v="PT">Portugal</button><button type="button" data-v="NONE">Nenhum</button></div></div>
-            <div><label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label><label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label></div>
+            <div class="grp"><label class="check">Fases da lua<input type="checkbox" data-key="moon"><span class="switch"></span></label><label class="check">Estações do ano<input type="checkbox" data-key="seasons"><span class="switch"></span></label></div>
           </div>
         </section>
       </div>
@@ -1647,7 +1650,7 @@ html.dark .seg button[aria-pressed="true"] {
           <div class="sub">
             <div class="fld"><span class="fld-label">Fundo dos feriados</span><div class="pal" id="holColors" role="group" aria-label="Fundo dos feriados"></div></div>
             <div class="fld"><span class="fld-label">Dias da semana</span><div class="seg" data-key="wdStyle"><button type="button" data-v="none">Nenhum</button><button type="button" data-v="border">Borda</button><button type="button" data-v="fill">Fundo</button></div></div>
-            <div><label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label><label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label><label class="check">Domingos e feriados em vermelho<input type="checkbox" data-key="redSunHol"><span class="switch"></span></label></div>
+            <div class="grp"><label class="check">Linhas da grade<input type="checkbox" data-key="gridLines"><span class="switch"></span></label><label class="check">Centralizar números<input type="checkbox" data-key="centerDays"><span class="switch"></span></label><label class="check">Domingos e feriados em vermelho<input type="checkbox" data-key="redSunHol"><span class="switch"></span></label></div>
           </div>
         </section>
       </div>
