@@ -177,7 +177,7 @@ html.dark #icon-sun { display: block; }
 .workspace { display: grid; grid-template-columns: var(--sidebar-w) 1fr; gap: calc(var(--spacing) * 4); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 14.5) calc(var(--spacing) * 14.5); flex: 1; min-height: 0; }
 .panel { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
 
-/* choices of the panel, as the "Layout PDF" of the capture-engine: no box around them, the chosen one in the main colour */
+/* choices of the panel: no box around them, the chosen one with the fill of the Folha and Estilo buttons */
 .sidebar .seg {
   gap: calc(var(--spacing) * 1);
   padding: 0;
@@ -189,16 +189,16 @@ html.dark #icon-sun { display: block; }
   font-weight: var(--font-weight-medium);
 }
 
-.sidebar .seg button[aria-pressed="true"],
-html.dark .sidebar .seg button[aria-pressed="true"] {
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
+.sidebar .seg button[aria-pressed="true"] {
+  background: var(--color-card);
+  color: var(--color-foreground);
   font-weight: var(--font-weight-semibold);
-  box-shadow: none;
+  box-shadow: var(--shadow-button);
 }
 
-.sidebar .seg button[aria-pressed="true"]:hover {
-  opacity: 0.9;
+html.dark .sidebar .seg button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 6%);
+  box-shadow: none;
 }
 
 .sidebar .stepper {
