@@ -31,9 +31,10 @@
   --color-border-strong: #b5b3ae;
   --color-foreground: #1a1917;
   --color-muted-foreground: #6b6a66;
-  --color-primary: #e86b2e;
+  --color-primary: #0f766e; /* teal: the Calendar's own colour (D-0017) */
   --color-primary-foreground: #fff;
-  --color-primary-hover: #d4450f;
+  --color-primary-hover: #115e59;
+  --color-primary-text: var(--color-primary); /* small text in the main colour */
   --color-white: #fff;
   --color-green-500: #22c55e;
   --color-success: #16a34a;
@@ -49,7 +50,7 @@
   --paper-ink: #1e1e1e;
   --paper-line: #9a9893;
   --paper-backdrop: #f8fafc;
-  --paper-hover: rgb(232 107 46 / 7%);
+  --paper-hover: rgb(15 118 110 / 7%);
   --paper-red: #c62828;
 
   --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
@@ -101,6 +102,7 @@
 }
 
 html.dark {
+  --color-primary-text: #2dd4bf; /* on the dark panel the teal is too dark for small text */
   --color-background: #121212;
   --color-card: #1e1e1e;
   --color-border: rgb(51 51 51 / 50.2%);
@@ -293,7 +295,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   font-weight: var(--font-weight-medium);
   text-transform: none;
   letter-spacing: 0;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
 }
 
@@ -308,7 +310,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   stroke-linejoin: round;
 }
 
-.hdr-link:hover { color: var(--color-primary-hover); }
+.hdr-link:hover { filter: brightness(1.15); }
 
 .sub {
   display: flex;
@@ -572,6 +574,10 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 
 .car-arrow:hover {
   filter: brightness(1.15);
+}
+
+.banner.lifted {
+  opacity: 0.35;
 }
 
 .drop-on { box-shadow: 0 0 0 2px var(--color-primary) !important; }
@@ -2413,23 +2419,59 @@ html.dark .seg button[aria-pressed="true"] {
     im.style.transform = 'scale(' + img.z / 100 + ')';
   }
 
+  // On the sheet, a short pull frames the image in its block; pulled past the edge of the block, the image lifts and
+  // goes to the block it is dropped on, in the same month (the same order change as the blocks of the panel)
+  const LIFT_MARGIN = 12;
   function bindBanner(box, im, img, mk, block) {
     box.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0) return;
       ev.preventDefault();
-      if (picked) return; // a photo picked in the tray goes into this block on the click
+      if (picked) return; // an image picked in the tray goes into this block on the click
       selectMonth(mk, block);
       box.setPointerCapture(ev.pointerId);
       const sx = ev.clientX, sy = ev.clientY, ox = img.x, oy = img.y;
       const r = box.getBoundingClientRect();
+      const slot = box.closest('.slot');
+      const others = () => [...slot.querySelectorAll('.banner')].filter((b) => b !== box);
+      let ghost = null, over = null;
+      const mark = (t) => { if (over && over !== t) over.classList.remove('drop-on'); over = t; if (over) over.classList.add('drop-on'); };
+      const outside = (e) => e.clientX < r.left - LIFT_MARGIN || e.clientX > r.right + LIFT_MARGIN || e.clientY < r.top - LIFT_MARGIN || e.clientY > r.bottom + LIFT_MARGIN;
+      const paint = () => document.querySelectorAll('.banner[data-block="' + block + '"] img').forEach((n) => { if (n.src === im.src) applyPos(n, img); });
       const move = (e) => {
+        if (!ghost && others().length && outside(e)) {
+          // it becomes a move: the framing goes back to where it was, and the image follows the pointer
+          img.x = ox; img.y = oy; paint();
+          ghost = el('div', 'drag-ghost');
+          ghost.style.backgroundImage = 'url("' + im.src + '")';
+          document.body.appendChild(ghost);
+          box.classList.add('lifted');
+        }
+        if (ghost) {
+          const z = uiZoom();
+          ghost.style.left = e.clientX / z + 'px';
+          ghost.style.top = e.clientY / z + 'px';
+          const n = document.elementFromPoint(e.clientX, e.clientY);
+          const t = n && n.closest('.banner');
+          mark(t && t !== box && t.closest('.slot') === slot ? t : null);
+          return;
+        }
         img.x = Math.round(Math.max(0, Math.min(100, ox - (e.clientX - sx) / r.width * 100)));
         img.y = Math.round(Math.max(0, Math.min(100, oy - (e.clientY - sy) / r.height * 100)));
-        document.querySelectorAll('.banner[data-block="' + block + '"] img').forEach((n) => { if (n.src === im.src) applyPos(n, img); });
+        paint();
       };
-      const up = () => { box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); saveImages(); };
+      const up = () => {
+        box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up);
+        if (ghost) {
+          ghost.remove(); box.classList.remove('lifted');
+          const to = over ? +over.dataset.block : null;
+          mark(null);
+          if (to != null && to !== block) { moveBlock(block, to); return; }
+        }
+        saveImages();
+      };
       box.addEventListener('pointermove', move);
       box.addEventListener('pointerup', up);
+      box.addEventListener('pointercancel', up);
     });
     box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('drop'); });
     box.addEventListener('dragleave', () => box.classList.remove('drop'));

@@ -14,9 +14,10 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--color-border-strong` | `#b5b3ae` | `#555` | A borda ao passar o mouse e a dos controles ativos |
 | `--color-foreground` | `#1a1917` | `#e4e4e4` | O texto principal |
 | `--color-muted-foreground` | `#6b6a66` | `#9a9a9a` | O texto secundário, os rótulos e as dicas |
-| `--color-primary` | `#e86b2e` | — | A cor principal: o botão de imprimir, os interruptores e as escolhas |
+| `--color-primary` | `#0f766e` | — | A cor principal: o botão de imprimir, os interruptores e as escolhas |
 | `--color-primary-foreground` | `#fff` | — | O texto sobre a cor principal |
-| `--color-primary-hover` | `#d4450f` | — | A cor principal ao passar o mouse |
+| `--color-primary-hover` | `#115e59` | — | A cor principal ao passar o mouse |
+| `--color-primary-text` | `var(--color-primary)` | `#2dd4bf` | Os textos pequenos na cor principal; no tema escuro, um teal mais claro |
 | `--color-white` | `#fff` | — | O ícone do botão de exportar no modo administrador |
 | `--color-green-500` | `#22c55e` | — | O fundo do botão de exportar no modo administrador |
 | `--color-success` | `#16a34a` | — | O fundo desse botão ao passar o mouse |
@@ -37,7 +38,7 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--paper-ink` | `#1e1e1e` | — | O texto impresso na folha |
 | `--paper-line` | `#9a9893` | — | As linhas da grade da folha |
 | `--paper-backdrop` | `#f8fafc` | — | O fundo de um bloco de imagem vazio |
-| `--paper-hover` | `rgb(232 107 46 / 7%)` | — | O fundo de um dia ao passar o mouse |
+| `--paper-hover` | `rgb(15 118 110 / 7%)` | — | O fundo de um dia ao passar o mouse |
 | `--paper-red` | `#c62828` | — | Os domingos e os feriados, quando o vermelho está ligado |
 
 ## 3. Tipografia

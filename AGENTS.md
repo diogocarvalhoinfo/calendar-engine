@@ -127,6 +127,7 @@ As chaves `cal_state_v13` e `cal_images_v3` são convertidas uma vez (mês, ano 
 - Mudar uma opção não muda a rolagem da prévia, e nenhuma opção some do painel.
 - Uma configuração e uma cópia anteriores à D-0009 abrem convertidas.
 - Com mais de 4 imagens, a bandeja vira carrossel, e o painel abaixo dela não desce.
+- Na folha, um arrasto curto enquadra a imagem, e um arrasto além da borda a leva a outro bloco do mês.
 - As miniaturas mudam de ordem pelo arrasto e pelo Alt + setas, e a ordem fica ao recarregar. No arrasto, a miniatura segue o ponteiro e as outras deslizam, como no capture-engine. Pelo dedo, ela sobe depois de um toque longo.
 
 ## 6. Decisões
@@ -149,6 +150,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0014:** os textos do app seguem o capture-engine: "imagem" (e não "foto", porque a pessoa também usa desenhos), "Aplicar", "Restaurar" e "Remover". Nos termos que mudam entre Portugal e Brasil, vale o neutro, como "Números ao centro" e "Ajustar à janela". Origem: o dono, em 13 de dezembro de 2026.
 - **D-0015:** com mais de 4 imagens, a bandeja vira um carrossel de uma fileira, com a metade da quinta imagem à vista e setas sobre um degradê. As imagens da bandeja e os blocos do mês usam a mesma medida (`--thumb-h`). A opção escolhida tem o fundo dos botões Folha e Estilo, e não a cor principal. Origem: o dono, em 13 de dezembro de 2026.
 - **D-0016:** as dicas seguem o capture-engine: curtas, no infinitivo, sem ponto final, com o detalhe entre parênteses ("Aumentar zoom", "Próximo mês"). Uma opção que não se aplica mantém o rótulo no padrão e só apaga os controles, e o rótulo já diz quando ela vale ("Clarear sob o título", "Com 2 por folha"). Origem: o dono, em 13 de dezembro de 2026.
+- **D-0017:** a cor principal do Calendar é o teal `#0f766e`, que o distingue do capture-engine e passa no contraste com o texto branco (5,5). No tema escuro, os textos pequenos usam `#2dd4bf`. Na folha, um arrasto curto enquadra a imagem, e um arrasto além da borda leva a imagem a outro bloco do mesmo mês. Origem: o dono, em 13 de dezembro de 2026.
 
 ## 7. Pendentes
 
