@@ -91,7 +91,7 @@ O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes e 
 - **A grade:** os 12 meses do ano, com as setas para trocar de ano. Um clique em um mês fora do calendário põe o mês e o abre. Um clique em um mês do calendário o abre, e um segundo clique o remove.
 - **O mês aberto:** as setas ao lado do nome passam para o mês anterior ou o seguinte do calendário.
 - **Os blocos:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ remove a imagem, e o arrasto muda a ordem, com as outras miniaturas deslizando para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
-- **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado; a altura da faixa das imagens (P, M ou G); o zoom da imagem escolhida; e "Preencher" ou "Imagem inteira". Na folha, um arrasto curto dentro de uma imagem muda o enquadramento. Puxada além da borda, a imagem vai para o bloco onde for solta, no mesmo mês.
+- **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado; a altura da faixa das imagens (P, M ou G); o zoom da imagem escolhida; e "Preencher" ou "Imagem inteira". Na folha, um arrasto curto dentro de uma imagem muda o enquadramento. Puxada além da borda, a imagem flutua sob o cursor, e as outras deslizam para abrir o lugar onde ela vai cair, no mesmo mês. A imagem arrastada da bandeja também flutua e aparece no bloco antes de ser solta.
 - **Mesma imagem em todos os meses:** os blocos passam a valer para o calendário inteiro.
 
 <details>

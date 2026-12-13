@@ -576,8 +576,51 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   filter: brightness(1.15);
 }
 
-.banner.lifted {
-  opacity: 0.35;
+/* The image being dragged (from the tray or from a block of the sheet): it floats under the pointer, in the same way as
+   the blocks of the panel, and the place where it lands shows it before the drop */
+.drag-ghost {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: var(--color-chip) center / cover no-repeat;
+  box-shadow: var(--shadow-dragging);
+  opacity: 0.95;
+  pointer-events: none;
+  transition: transform var(--duration-moderate-02) var(--ease-emphasized), opacity var(--duration-moderate-02) var(--ease-emphasized);
+}
+
+.drag-ghost.settle {
+  transition: left var(--duration-moderate-02) var(--ease-emphasized), top var(--duration-moderate-02) var(--ease-emphasized), transform var(--duration-moderate-02) var(--ease-emphasized);
+}
+
+.tph.src-lifted { opacity: 0.35; }
+
+.drop-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: center / cover no-repeat;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-moderate-02) var(--ease-emphasized);
+}
+
+.drop-preview.show { opacity: 0.9; }
+
+.banner.ph img { visibility: hidden; }
+
+.banner.ph {
+  background: var(--paper-hover);
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -2px;
+}
+
+.banner-group.reordering .banner-x { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-ghost, .drag-ghost.settle, .drop-preview { transition: none; }
 }
 
 .drop-on { box-shadow: 0 0 0 2px var(--color-primary) !important; }
@@ -1154,6 +1197,7 @@ html.dark .seg button[aria-pressed="true"] {
 }
 
 .bthumb {
+  position: relative;
   display: block;
   width: 100%;
   height: var(--thumb-h);
@@ -2419,9 +2463,11 @@ html.dark .seg button[aria-pressed="true"] {
     im.style.transform = 'scale(' + img.z / 100 + ')';
   }
 
-  // On the sheet, a short pull frames the image in its block; pulled past the edge of the block, the image lifts and
-  // goes to the block it is dropped on, in the same month (the same order change as the blocks of the panel)
+  // On the sheet, a short pull frames the image in its block. Pulled past the edge of the block, the image lifts as the
+  // blocks of the panel do: it floats under the pointer, the place where it lands is marked and the other images slide
+  // to their new blocks. On the drop it settles in that place (the same order change as the blocks of the panel).
   const LIFT_MARGIN = 12;
+  const GHOST_MAX = 240; // the widest the floating image gets, in px
   function bindBanner(box, im, img, mk, block) {
     box.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0) return;
@@ -2431,28 +2477,82 @@ html.dark .seg button[aria-pressed="true"] {
       box.setPointerCapture(ev.pointerId);
       const sx = ev.clientX, sy = ev.clientY, ox = img.x, oy = img.y;
       const r = box.getBoundingClientRect();
-      const slot = box.closest('.slot');
-      const others = () => [...slot.querySelectorAll('.banner')].filter((b) => b !== box);
-      let ghost = null, over = null;
-      const mark = (t) => { if (over && over !== t) over.classList.remove('drop-on'); over = t; if (over) over.classList.add('drop-on'); };
+      const group = box.closest('.banner-group');
+      const cells = [...group.querySelectorAll('.banner')];
+      const blocks = cells.map((c) => +c.dataset.block);
+      const imgOf = new Map(cells.map((c) => [+c.dataset.block, c.querySelector('img')]));
+      const fitOf = new Map(cells.map((c) => [+c.dataset.block, c.classList.contains('contain')]));
+      const cellOf = new Map(cells.map((c) => [+c.dataset.block, c]));
+      let ghost = null, scale = 1, gdx = 0, gdy = 0, to = block;
       const outside = (e) => e.clientX < r.left - LIFT_MARGIN || e.clientX > r.right + LIFT_MARGIN || e.clientY < r.top - LIFT_MARGIN || e.clientY > r.bottom + LIFT_MARGIN;
       const paint = () => document.querySelectorAll('.banner[data-block="' + block + '"] img').forEach((n) => { if (n.src === im.src) applyPos(n, img); });
-      const move = (e) => {
-        if (!ghost && others().length && outside(e)) {
-          // it becomes a move: the framing goes back to where it was, and the image follows the pointer
-          img.x = ox; img.y = oy; paint();
-          ghost = el('div', 'drag-ghost');
-          ghost.style.backgroundImage = 'url("' + im.src + '")';
-          document.body.appendChild(ghost);
-          box.classList.add('lifted');
+      const placeGhost = (cx, cy) => { const z = uiZoom(); ghost.style.left = (cx - gdx) / z + 'px'; ghost.style.top = (cy - gdy) / z + 'px'; };
+      // the order the blocks take if the image lands on block t (the same splice as moveBlock)
+      const orderFor = (t) => {
+        const arr = [0, 1, 2, 3].map((k) => (blocks.includes(k) ? k : null));
+        const [it] = arr.splice(block, 1);
+        arr.splice(t, 0, it);
+        return arr.filter((v) => v != null);
+      };
+      // shows that order: each image moves to its new block and slides there from where it was
+      const preview = (t) => {
+        const seq = orderFor(t);
+        const before = new Map(blocks.map((b) => [b, cellOf.get(b).getBoundingClientRect()]));
+        seq.forEach((b, k) => {
+          const c = cells[k], n = imgOf.get(b);
+          if (n.parentNode !== c) c.insertBefore(n, c.firstChild);
+          c.classList.toggle('contain', fitOf.get(b));
+          c.classList.toggle('ph', b === block);
+          cellOf.set(b, c);
+        });
+        if (reducedMotion()) return;
+        seq.forEach((b) => {
+          if (b === block) return;
+          const n = imgOf.get(b), f = before.get(b), l = cellOf.get(b).getBoundingClientRect();
+          if (f.left === l.left && f.top === l.top && f.width === l.width) return;
+          const zz = l.width / (n.offsetWidth || 1);
+          const p = imgPos(b), kx = f.width / l.width, ky = f.height / l.height;
+          const oxp = p.x / 100 * n.offsetWidth, oyp = p.y / 100 * n.offsetHeight;
+          const tx = (f.left - l.left) / zz + oxp * (kx - 1), ty = (f.top - l.top) / zz + oyp * (ky - 1);
+          const base = 'scale(' + p.z / 100 + ')';
+          n.getAnimations().forEach((a) => a.cancel());
+          n.animate([{ transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + p.z / 100 * kx + ',' + p.z / 100 * ky + ')' }, { transform: base }],
+            { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+        });
+      };
+      const imgPos = (b) => { const it = curPanel().items[b]; return it || { x: 50, y: 50, z: 100 }; };
+      const lift = (e) => {
+        // the framing goes back to where it was, and the image floats under the pointer
+        img.x = ox; img.y = oy; paint();
+        const z = uiZoom();
+        scale = Math.min(0.5, GHOST_MAX * z / r.width);
+        gdx = (sx - r.left) * scale; gdy = (sy - r.top) * scale;
+        ghost = el('div', 'drag-ghost');
+        ghost.style.width = r.width / z + 'px';
+        ghost.style.height = r.height / z + 'px';
+        ghost.style.backgroundImage = 'url("' + im.src + '")';
+        ghost.style.backgroundPosition = img.x + '% ' + img.y + '%';
+        ghost.style.transformOrigin = '0 0';
+        ghost.style.transform = 'scale(' + scale + ')';
+        document.body.appendChild(ghost);
+        placeGhost(e.clientX, e.clientY);
+        group.classList.add('reordering');
+        box.classList.add('ph');
+      };
+      const hit = (x, y) => {
+        // the block under the pointer, by the blocks' own places (they do not move, only their images do)
+        for (const c of cells) {
+          const q = c.getBoundingClientRect();
+          if (x >= q.left && x <= q.right && y >= q.top && y <= q.bottom) return blocks[cells.indexOf(c)];
         }
+        return null;
+      };
+      const move = (e) => {
+        if (!ghost && cells.length > 1 && outside(e)) lift(e);
         if (ghost) {
-          const z = uiZoom();
-          ghost.style.left = e.clientX / z + 'px';
-          ghost.style.top = e.clientY / z + 'px';
-          const n = document.elementFromPoint(e.clientX, e.clientY);
-          const t = n && n.closest('.banner');
-          mark(t && t !== box && t.closest('.slot') === slot ? t : null);
+          placeGhost(e.clientX, e.clientY);
+          const h = hit(e.clientX, e.clientY);
+          if (h != null && h !== to) { to = h; preview(to); }
           return;
         }
         img.x = Math.round(Math.max(0, Math.min(100, ox - (e.clientX - sx) / r.width * 100)));
@@ -2461,13 +2561,17 @@ html.dark .seg button[aria-pressed="true"] {
       };
       const up = () => {
         box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up);
-        if (ghost) {
-          ghost.remove(); box.classList.remove('lifted');
-          const to = over ? +over.dataset.block : null;
-          mark(null);
-          if (to != null && to !== block) { moveBlock(block, to); return; }
-        }
-        saveImages();
+        if (!ghost) { saveImages(); return; }
+        // the floating image settles into the marked place, then the order is kept
+        const dest = cells.find((c) => c.classList.contains('ph')).getBoundingClientRect();
+        const z = uiZoom();
+        const done = () => { ghost.remove(); if (to !== block) moveBlock(block, to); else { group.classList.remove('reordering'); cells.forEach((c) => c.classList.remove('ph')); } };
+        if (reducedMotion()) { done(); return; }
+        ghost.classList.add('settle');
+        ghost.style.left = dest.left / z + 'px';
+        ghost.style.top = dest.top / z + 'px';
+        ghost.style.transform = 'scale(' + dest.width / r.width + ',' + dest.height / r.height + ')';
+        setTimeout(done, 240);
       };
       box.addEventListener('pointermove', move);
       box.addEventListener('pointerup', up);
@@ -2476,6 +2580,7 @@ html.dark .seg button[aria-pressed="true"] {
     box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('drop'); });
     box.addEventListener('dragleave', () => box.classList.remove('drop'));
   }
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- sheets & preview ---------- */
   const stage = $('stage');
@@ -2848,29 +2953,54 @@ html.dark .seg button[aria-pressed="true"] {
     picked = null;
     if (t) placeInto({ k, i }, t.src); else buildTray();
   }
+  // The image dragged from the tray floats under the pointer at the size of its thumbnail, as the blocks of the panel do,
+  // and the block or month it would land on shows it before the drop
   function bindTrayPhoto(b, t) {
     b.addEventListener('pointerdown', (ev) => {
       if (ev.button != null && ev.button !== 0) return;
       const sx = ev.clientX, sy = ev.clientY;
-      let ghost = null, over = null;
-      const mark = (tg) => { if (over && (!tg || over !== tg.el)) over.classList.remove('drop-on'); over = tg ? tg.el : null; if (over) over.classList.add('drop-on'); };
+      let ghost = null, over = null, prev = null, gdx = 0, gdy = 0;
+      const mark = (tg) => {
+        const nel = tg ? tg.el : null;
+        if (over === nel) return;
+        if (over) over.classList.remove('drop-on');
+        if (prev) { const old = prev; old.classList.remove('show'); setTimeout(() => old.remove(), 200); prev = null; }
+        over = nel;
+        if (!over) return;
+        over.classList.add('drop-on');
+        if (over.matches('.banner, .bthumb')) {
+          prev = el('div', 'drop-preview');
+          prev.style.backgroundImage = 'url("' + t.src + '")';
+          over.appendChild(prev);
+          requestAnimationFrame(() => prev && prev.classList.add('show'));
+        }
+      };
+      const place = (cx, cy) => { const z = uiZoom(); ghost.style.left = (cx - gdx) / z + 'px'; ghost.style.top = (cy - gdy) / z + 'px'; };
       const move = (e) => {
         if (!ghost) {
           if (Math.hypot(e.clientX - sx, e.clientY - sy) < DRAG_THRESHOLD) return;
+          const z = uiZoom(), r = b.getBoundingClientRect();
+          gdx = (sx - r.left) * 0.75; gdy = (sy - r.top) * 0.75;
           ghost = el('div', 'drag-ghost');
+          ghost.style.width = r.width / z + 'px';
+          ghost.style.height = r.height / z + 'px';
           ghost.style.backgroundImage = 'url("' + t.src + '")';
+          ghost.style.transformOrigin = '0 0';
+          ghost.style.transform = 'scale(0.75)';
           document.body.appendChild(ghost);
+          b.classList.add('src-lifted');
         }
         e.preventDefault();
-        const z = uiZoom();
-        ghost.style.left = e.clientX / z + 'px';
-        ghost.style.top = e.clientY / z + 'px';
+        place(e.clientX, e.clientY);
         mark(dropTarget(e.clientX, e.clientY));
       };
       const up = (e) => {
         window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
-        if (!ghost) { picked = picked === t.id ? null : t.id; buildTray(); return; } // a click: picks the photo
-        ghost.remove(); mark(null);
+        if (!ghost) { picked = picked === t.id ? null : t.id; buildTray(); return; } // a click: picks the image
+        ghost.remove(); b.classList.remove('src-lifted');
+        if (prev) { prev.remove(); prev = null; }
+        if (over) over.classList.remove('drop-on');
+        over = null;
         const swallow = (e2) => { e2.stopPropagation(); e2.preventDefault(); };
         window.addEventListener('click', swallow, { capture: true, once: true });
         setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);

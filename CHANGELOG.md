@@ -16,7 +16,7 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 
 ### Adicionado
 
-- **Cor própria e ordem pela folha:** o teal passa a ser a cor principal do Calendar. Na folha, uma imagem puxada além da borda do bloco vai para outro bloco do mesmo mês.
+- **Cor própria e ordem pela folha:** o teal passa a ser a cor principal do Calendar. Na folha, uma imagem puxada além da borda do bloco vai para outro bloco do mesmo mês. O arrasto na folha e o da bandeja seguem o padrão dos blocos do painel: a imagem flutua sob o cursor, e o destino aparece antes de soltar.
 - **Bandeja em carrossel:** com mais de 4 imagens, uma fileira que desliza, com a metade da quinta imagem à vista e as setas sobre um degradê. As imagens da bandeja têm o tamanho dos blocos do mês.
 - **Textos e espaços:** os textos e as dicas seguem o Capture Engine ("imagem", "Aplicar", "Restaurar", "Remover"), e o painel segue uma escala de espaços. Uma opção que não se aplica fica apagada no lugar, sem mudar a posição do resto.
 - **Painel novo:** uma coluna na ordem da tarefa (Imagens, Meses, Ajustes, Imprimir). Traz a bandeja de imagens e os meses livres em qualquer ano. As vistas Folha e Estilo têm as cores dos Engines e a lista de feriados personalizados. A prévia não salta ao mudar uma opção. Configurações e cópias antigas abrem convertidas.
