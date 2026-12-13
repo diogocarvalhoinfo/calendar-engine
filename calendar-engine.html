@@ -177,6 +177,34 @@ html.dark #icon-sun { display: block; }
 .workspace { display: grid; grid-template-columns: var(--sidebar-w) 1fr; gap: calc(var(--spacing) * 4); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 14.5) calc(var(--spacing) * 14.5); flex: 1; min-height: 0; }
 .panel { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
 
+/* choices of the panel, as the "Layout PDF" of the capture-engine: no box around them, the chosen one in the main colour */
+.sidebar .seg {
+  gap: calc(var(--spacing) * 1);
+  padding: 0;
+  background: transparent;
+}
+
+.sidebar .seg button {
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.sidebar .seg button[aria-pressed="true"],
+html.dark .sidebar .seg button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: none;
+}
+
+.sidebar .seg button[aria-pressed="true"]:hover {
+  opacity: 0.9;
+}
+
+.sidebar .stepper {
+  background: transparent;
+}
+
 /* ---- sidebar: one column in the order of the task (Fotos, Meses, Ajustes, Imprimir), as the capture-engine ---- */
 /* Spacing scale of this panel (D-0009): 24 between sections, 16 between groups, 12 from a title to its content, 8 between pieces */
 .sidebar {
@@ -373,23 +401,6 @@ html.dark #icon-sun { display: block; }
   stroke-linejoin: round;
 }
 
-.nav-btn em {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  min-width: 14px;
-  height: 14px;
-  padding: 0 3px;
-  border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
-  font-size: 9px;
-  font-style: normal;
-  font-weight: var(--font-weight-semibold);
-  line-height: 14px;
-  text-align: center;
-}
-
 .nav-row {
   display: flex;
   align-items: center;
@@ -411,8 +422,6 @@ html.dark #icon-sun { display: block; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: calc(var(--spacing) * 2);
 }
-
-.tray:empty { display: none; }
 
 .tph {
   position: relative;
@@ -462,6 +471,28 @@ html.dark #icon-sun { display: block; }
 
 .tph:hover .tph-x, .tph:focus-within .tph-x { display: grid; }
 
+.tph-empty {
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+}
+
+.tph-empty:hover {
+  color: var(--color-foreground);
+}
+
+.tph-empty svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
 .tph-more {
   height: 28px;
   border: 0;
@@ -474,11 +505,6 @@ html.dark #icon-sun { display: block; }
 }
 
 .tph-more:hover { color: var(--color-foreground); }
-
-.tray-hint {
-  font-size: var(--text-xs);
-  color: var(--color-muted-foreground);
-}
 
 .drag-ghost {
   position: fixed;
@@ -1500,7 +1526,6 @@ html.dark .seg button[aria-pressed="true"] {
         <section class="sec">
           <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Fotos</span><button type="button" class="hdr-link" id="btnAddPhotos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</button></div>
           <div class="tray" id="tray"></div>
-          <div class="tray-hint" id="trayHint">Ctrl+V ou arraste fotos para cá. Depois, leve cada foto para um mês.</div>
           <input type="file" id="file" accept="image/*" multiple="" hidden="">
         </section>
         <section class="sec">
@@ -2560,13 +2585,15 @@ html.dark .seg button[aria-pressed="true"] {
   function startBlockDrag(ev, b, slot, from) {
     if (ev.button != null && ev.button !== 0) return;
     const strip = $('imgBlockStrip');
+    // the open view may be zoomed to fit: a fixed element inside it is scaled by that zoom and by the page zoom
+    const uz = () => strip.currentCSSZoom || uiZoom() * (parseFloat(strip.closest('.sb-view').style.zoom) || 1);
     const sx = ev.clientX, sy = ev.clientY;
     let active = false, ph = null, grabDX = 0, grabDY = 0, lastX = sx, lastY = sy, longTimer = null;
     const others = () => [...strip.children].filter((c) => c !== slot && c !== ph);
-    const place = (cx, cy) => { const z = uiZoom(); slot.style.left = (cx - grabDX) / z + 'px'; slot.style.top = (cy - grabDY) / z + 'px'; };
+    const place = (cx, cy) => { const z = uz(); slot.style.left = (cx - grabDX) / z + 'px'; slot.style.top = (cy - grabDY) / z + 'px'; };
     const lift = () => {
       active = true;
-      const z = uiZoom(), r = slot.getBoundingClientRect();
+      const z = uz(), r = slot.getBoundingClientRect();
       grabDX = (sx - r.left) * 0.75; grabDY = (sy - r.top) * 0.75;
       ph = el('div', 'reorder-placeholder');
       strip.insertBefore(ph, slot);
@@ -2578,7 +2605,7 @@ html.dark .seg button[aria-pressed="true"] {
     };
     // the index where the placeholder goes, by the resting geometry of the other blocks (the slide does not move it)
     const targetIndex = (cx) => {
-      const z = uiZoom(), sr = strip.getBoundingClientRect(), px = (cx - sr.left) / z;
+      const z = uz(), sr = strip.getBoundingClientRect(), px = (cx - sr.left) / z;
       const list = others();
       for (let k = 0; k < list.length; k++) {
         const o = list[k];
@@ -2593,7 +2620,7 @@ html.dark .seg button[aria-pressed="true"] {
       if (to === cur) return;
       const firsts = new Map(list.map((o) => [o, o.getBoundingClientRect()]));
       if (to >= list.length) strip.appendChild(ph); else strip.insertBefore(ph, list[to]);
-      const z = uiZoom();
+      const z = uz();
       list.forEach((o) => {
         const f = firsts.get(o), l = o.getBoundingClientRect();
         const dx = (f.left - l.left) / z, dy = (f.top - l.top) / z;
@@ -2682,7 +2709,16 @@ html.dark .seg button[aria-pressed="true"] {
       more.addEventListener('click', () => { trayOpen = true; buildTray(); fitSidebar(); });
       box.appendChild(more);
     }
-    $('trayHint').hidden = list.length > 0;
+    // up to 4, the empty places show where the photos go; a click on one adds photos
+    for (let n = list.length; n < 4; n++) {
+      const e = el('button', 'tph tph-empty');
+      e.type = 'button';
+      e.title = 'Adicionar fotos (ou Ctrl+V, ou arraste do computador)';
+      e.setAttribute('aria-label', 'Adicionar fotos');
+      e.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+      e.addEventListener('click', () => { fileTarget = null; $('file').click(); });
+      box.appendChild(e);
+    }
   }
   // where a photo can land: a month in the grid, a block of the open month, or a month on the sheet
   function dropTarget(x, y) {
@@ -2815,9 +2851,6 @@ html.dark .seg button[aria-pressed="true"] {
       g.appendChild(b);
     }
     $('yName').textContent = viewYear;
-    const badge = (btn, n) => { let e = btn.querySelector('em'); if (!n) { if (e) e.remove(); return; } if (!e) { e = el('em'); btn.appendChild(e); } e.textContent = n; };
-    badge($('yPrev'), state.months.filter((k) => +k.slice(0, 4) < viewYear).length);
-    badge($('yNext'), state.months.filter((k) => +k.slice(0, 4) > viewYear).length);
     $('mCount').textContent = state.months.length + (state.months.length === 1 ? ' mês' : ' meses');
   }
 
