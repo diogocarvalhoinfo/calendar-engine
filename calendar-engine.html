@@ -206,7 +206,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 }
 
 /* ---- sidebar: one column in the order of the task (Fotos, Meses, Ajustes, Imprimir), as the capture-engine ---- */
-/* Spacing scale of this panel (D-0009): 24 between sections, 16 between groups, 12 from a title to its content, 8 between pieces */
+/* Spacing scale of this panel (D-0009): 24 between sections, 20 between groups, 12 from a title to its content and between rows of options, 8 between pieces of a row */
 .sidebar {
   overflow: hidden;
   padding: calc(var(--spacing) * 4);
@@ -312,13 +312,13 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 .sub {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 4);
+  gap: calc(var(--spacing) * 5);
 }
 
 .grp {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--spacing) * 3);
 }
 
 .fld {
@@ -2528,7 +2528,7 @@ html.dark .seg button[aria-pressed="true"] {
     if (v === 'feriados') syncCustomHol();
     fitSidebar();
     const focus = from ? document.querySelector('[data-open="' + from + '"]') : $('view-' + v).querySelector('.nav-btn');
-    if (focus) focus.focus();
+    if (focus) focus.focus({ focusVisible: false }); // the ring only shows when the keyboard is used
   }
 
   const curKey = () => (state.imgMode === 'all' ? 'all' : state.imgMonth);
