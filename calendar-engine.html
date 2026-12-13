@@ -348,8 +348,25 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 }
 
 .is-off {
-  opacity: 0.45;
   pointer-events: none;
+}
+
+/* an option that does not apply: the labels keep the pattern, only the controls fade, and a short note says when it applies */
+.is-off .seg,
+.is-off .switch,
+.is-off.seg,
+.is-off.stepper {
+  opacity: 0.45;
+}
+
+.fld-note {
+  display: none;
+  color: var(--color-muted-foreground);
+  opacity: 0.8;
+}
+
+.is-off .fld-note {
+  display: inline;
 }
 
 .view-top {
@@ -1616,7 +1633,7 @@ html.dark .seg button[aria-pressed="true"] {
               <button type="button" class="layout-opt" data-per="2" data-ori="landscape"><span class="pg l two"><i></i><i></i></span>2 lado a lado</button>
             </div>
             <div class="grp" id="twoOpts">
-              <div class="fld"><span class="fld-label">Na mesma folha</span><div class="seg" data-key="pair"><button type="button" data-v="next">Meses seguidos</button><button type="button" data-v="same">Mês repetido</button></div></div>
+              <div class="fld"><span class="fld-label">Na mesma folha<span class="fld-note"> · só com 2 por folha</span></span><div class="seg" data-key="pair"><button type="button" data-v="next">Meses seguidos</button><button type="button" data-v="same">Mês repetido</button></div></div>
               <label class="check">Linha de corte<input type="checkbox" data-key="cut"><span class="switch"></span></label>
             </div>
             <div class="fld"><span class="fld-label">Margem</span><div class="seg" data-key="margin"><button type="button" data-v="6">6 mm</button><button type="button" data-v="10">10 mm</button><button type="button" data-v="15">15 mm</button></div></div>
@@ -1640,7 +1657,7 @@ html.dark .seg button[aria-pressed="true"] {
             <div class="fld"><span class="fld-label">Letras</span><div class="seg" data-key="theme"><button type="button" data-v="script" style="font-family:'Caveat',cursive;font-size:1.05em">Manuscrito</button><button type="button" data-v="modern" style="font-family:'Playfair Display',Georgia,serif">Clássico</button><button type="button" data-v="minimal">Simples</button></div></div>
             <div class="grp">
               <div class="pair"><div class="fld"><span class="fld-label">Posição</span><div class="seg" data-key="titlePos"><button type="button" data-v="below">Abaixo</button><button type="button" data-v="over">Sobre</button></div></div><div class="fld"><span class="fld-label">Tamanho</span><div class="seg" data-key="titleScale"><button type="button" data-v="85">P</button><button type="button" data-v="100">M</button><button type="button" data-v="120">G</button></div></div></div>
-              <div class="fld" id="fadeWrap"><span class="fld-label">Clarear a base da imagem</span><div class="seg" data-key="fade"><button type="button" data-v="0">Nenhum</button><button type="button" data-v="25">Leve</button><button type="button" data-v="50">Forte</button></div></div>
+              <div class="fld" id="fadeWrap"><span class="fld-label">Clarear a base da imagem<span class="fld-note"> · só com Sobre</span></span><div class="seg" data-key="fade"><button type="button" data-v="0">Nenhum</button><button type="button" data-v="25">Leve</button><button type="button" data-v="50">Forte</button></div></div>
             </div>
             <div class="fld"><span class="fld-label">Cor</span><div class="pal" id="titleColors" role="group" aria-label="Cor do título"></div></div>
           </div>
@@ -3046,8 +3063,9 @@ html.dark .seg button[aria-pressed="true"] {
     });
     document.querySelectorAll('input[type=checkbox][data-key]').forEach((c) => { c.checked = c.dataset.key === 'imgAll' ? state.imgMode === 'all' : !!state[c.dataset.key]; });
     // nothing hides: an option that does not apply stays in its place, faded (no visual jumps)
-    $('twoOpts').classList.toggle('is-off', state.per !== 2);
-    $('fadeWrap').classList.toggle('is-off', state.titlePos !== 'over');
+    const setOff = (node, off) => { node.classList.toggle('is-off', off); node.querySelectorAll('button, input').forEach((c) => { c.disabled = off; }); };
+    setOff($('twoOpts'), state.per !== 2);
+    setOff($('fadeWrap'), state.titlePos !== 'over');
     buildTray();
     buildMonths();
     const all = state.imgMode === 'all', at = state.months.indexOf(state.imgMonth), cur = ymParse(state.imgMonth);
