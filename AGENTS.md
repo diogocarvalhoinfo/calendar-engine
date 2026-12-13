@@ -100,7 +100,7 @@ Tudo fica no `localStorage` do navegador. Em uma cópia exportada, as chaves lev
 | Chave | Valor | Quem grava |
 |---|---|---|
 | `cal_state_v14` | as opções do painel, os meses (`AAAA-MM`), os feriados personalizados e as anotações dos dias, em JSON | cada mudança no painel ou em um dia |
-| `cal_images_v4` | a bandeja de fotos e os blocos de cada mês, em JSON; uma foto da bandeja fica como `{ t: id }`, e a imagem de exemplo como `{ g: 1 }` | cada mudança em uma foto |
+| `cal_images_v4` | a bandeja de imagens e os blocos de cada mês, em JSON; uma imagem da bandeja fica como `{ t: id }`, e a imagem de exemplo como `{ g: 1 }` | cada mudança em uma imagem |
 | `cal_start_v15`, `cal_cut_v14`, `cal_layout_v17` | `1`, quando a migração dessa versão já correu | a primeira abertura |
 | `cal_ui_theme` | `dark` ou `light`, sem prefixo | o botão do tema. Sem a chave, vale o tema do sistema |
 
@@ -123,7 +123,7 @@ As chaves `cal_state_v13` e `cal_images_v3` são convertidas uma vez (mês, ano 
 - O "Exportar versão" grava uma cópia que abre com as opções, as anotações e as imagens, por `file://` e por `http`, e uma cópia da cópia mantém a configuração.
 - Duas cópias abertas no mesmo navegador não mudam uma a outra.
 - O "Restaurar padrão" de uma cópia volta à configuração dela.
-- Uma foto da bandeja vai para um mês pelo arrasto e por dois cliques, e meses de anos diferentes entram no mesmo calendário.
+- Uma imagem da bandeja vai para um mês pelo arrasto e por dois cliques, e meses de anos diferentes entram no mesmo calendário.
 - Mudar uma opção não muda a rolagem da prévia, e nenhuma opção some do painel.
 - Uma configuração e uma cópia anteriores à D-0009 abrem convertidas.
 - As miniaturas mudam de ordem pelo arrasto e pelo Alt + setas, e a ordem fica ao recarregar. No arrasto, a miniatura segue o ponteiro e as outras deslizam, como no capture-engine. Pelo dedo, ela sobe depois de um toque longo.
@@ -140,11 +140,12 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0006:** as versões seguem o SemVer, e o changelog, o Keep a Changelog 1.1.0, como nos outros Engines. A primeira versão ainda não foi fechada. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0007:** a licença é a MIT, como nos outros Engines. O repositório fica local até o dono decidir publicar. Origem: o dono, em 12 de dezembro de 2026 ("Tudo local por enquanto").
 - **D-0008:** o "Exportar versão" fica no modo administrador, como no Workpad Engine. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, e 3 cliques em 1 segundo para escondê-lo. A cópia exportada abre com o botão escondido. Origem: o dono, em 12 de dezembro de 2026 ("Fica ao clicar 6x no logo").
-- **D-0009:** o painel é uma coluna única, na ordem da tarefa, como no capture-engine: Fotos, Meses, Ajustes (Folha e Estilo) e Imprimir. O botão Imprimir e o status só aparecem no painel inicial. Dentro do painel vale a escala de espaços 24, 16, 12 e 8, com margem de 16 e grades de 4 colunas. A escala é só do Calendar: o dono recusou levá-la ao Workpad Engine. Origem: o dono, em 12 de dezembro de 2026.
-- **D-0010:** as cores do título e do fundo dos feriados são as dos Engines, numa grade de 9 colunas, com "Outra cor" no fim. As letras são três: Manuscrito, Clássico e Simples. Origem: o dono, em 12 de dezembro de 2026.
+- **D-0009:** o painel é uma coluna única, na ordem da tarefa, como no capture-engine: Imagens, Meses, Ajustes (Folha e Estilo) e Imprimir. O botão Imprimir e o status só aparecem no painel inicial. Dentro do painel vale a escala de espaços 24, 16, 12 e 8, com margem de 16 e grades de 4 colunas. A escala é só do Calendar: o dono recusou levá-la ao Workpad Engine. Origem: o dono, em 12 de dezembro de 2026.
+- **D-0010:** as cores do título e do fundo dos feriados são as dos Engines, em uma grade de 9 colunas, com "Outra cor" no fim. As letras são três: Manuscrito, Clássico e Simples. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0011:** os feriados regionais entram por uma lista personalizada, um por linha (`dia/mês/ano - nome`, ou sem o ano para repetir todo ano), e não por uma lista de municípios. Origem: o dono, em 12 de dezembro de 2026.
-- **D-0012:** os meses do calendário se escolhem livremente, em qualquer ano, e as fotos ficam soltas numa bandeja, de onde vão para um mês. Origem: o dono, em 12 de dezembro de 2026.
+- **D-0012:** os meses do calendário se escolhem livremente, em qualquer ano, e as imagens ficam soltas em uma bandeja, de onde vão para um mês. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0013:** nenhuma opção some do painel (a que não se aplica fica apagada), e a prévia não muda de rolagem ao mudar uma opção. O botão diz "Imprimir". Origem: o dono, em 12 de dezembro de 2026.
+- **D-0014:** os textos do app seguem o capture-engine: "imagem" (e não "foto", porque a pessoa também usa desenhos), "Aplicar", "Restaurar" e "Remover". Nos termos que mudam entre Portugal e Brasil, vale o neutro, como "Números ao centro" e "Ajustar à janela". Origem: o dono, em 13 de dezembro de 2026.
 
 ## 7. Pendentes
 

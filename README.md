@@ -27,7 +27,7 @@ Gerador de calendários para imprimir em A4, com imagens por mês, feriados e fa
 <!-- imagem-anotada: url=http://127.0.0.1:8841/calendar-engine.html; saida=docs/images/overview.svg; navegador=chromium -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview.svg" alt="Primeira tela do Calendar Engine, com o painel de opções, a prévia das folhas A4 e o botão de imprimir anotados"></picture>
 
-1. **Meses**: os meses do calendário, de qualquer ano, e as fotos do mês aberto. <!-- anotação: alvo=#mgrid; lado=esquerda; ponto=0,0.5 -->
+1. **Meses**: os meses do calendário, de qualquer ano, e as imagens do mês aberto. <!-- anotação: alvo=#mgrid; lado=esquerda; ponto=0,0.5 -->
 2. **Imprimir**: abre a janela de impressão do navegador, onde também se salva em PDF. <!-- anotação: alvo=#btnPrint; lado=esquerda; ponto=0,0.5 -->
 3. **Prévia**: as folhas A4 como saem no papel; um clique em um dia escreve nele. <!-- anotação: alvo=#stage .sheet; lado=direita; ponto=1,0.4 -->
 
@@ -49,7 +49,7 @@ Funciona como uma gráfica que viaja em um arquivo: as escolhas ficam guardadas,
 
 ## 2. Para quem é
 
-- **Quem monta o calendário:** escolhe os meses, as fotos, a folha e o estilo, e imprime ou salva em PDF.
+- **Quem monta o calendário:** escolhe os meses, as imagens, a folha e o estilo, e imprime ou salva em PDF.
 - **Quem recebe uma cópia:** abre o arquivo exportado, que já vem com as escolhas de quem o montou.
 - **Quem edita o código:** muda o `calendar-engine.html` seguindo as regras do `AGENTS.md`.
 
@@ -69,36 +69,39 @@ HTML, CSS e JavaScript em um único arquivo, o `calendar-engine.html`, sem bibli
 ## 5. Início rápido
 
 1. Abra o `calendar-engine.html` com um clique duplo: ele abre no navegador.
-2. Em **Fotos**, clique em "Adicionar" e escolha as fotos, quantas quiser. Elas ficam soltas na bandeja.
+2. Em **Imagens**, clique em "Adicionar" e escolha as imagens, quantas quiser. Elas ficam soltas na bandeja.
 3. Em **Meses**, clique nos meses do calendário, de qualquer ano. Um clique abre o mês.
-4. Arraste uma foto da bandeja para o mês aberto, ou clique na foto e depois no bloco. Um mês leva até 4 fotos.
+4. Arraste uma imagem da bandeja para o mês aberto, ou clique na imagem e depois no bloco. Um mês leva até 4 imagens.
 5. Clique em **Imprimir**. Na janela de impressão, escolha o papel A4, as margens "Nenhuma", a escala de 100% e ligue os gráficos de segundo plano. Para ter o arquivo, escolha "Salvar como PDF".
 
 As escolhas ficam guardadas no navegador, e o calendário abre como ficou.
 
 ## 6. Usar o gerador
 
-O painel segue a ordem da tarefa, de cima para baixo: Fotos, Meses, Ajustes e Imprimir.
+O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes e Imprimir.
 
-### Fotos
+### Imagens
 
-- **A bandeja:** as fotos entram pelo "Adicionar", pelo Ctrl+V ou arrastadas do computador para o painel ou para a folha. Com mais de 8, a bandeja mostra 7 e um "+N", que mostra o resto.
-- **Levar uma foto a um mês:** arraste a foto para um mês da grade, para um bloco do mês aberto ou para um mês da folha. Sem arrastar, clique na foto e depois no mês ou no bloco; o Esc desfaz a escolha.
-- **O ✓:** marca as fotos que já estão em algum mês. A mesma foto pode ir para mais de um mês. O ✕ tira a foto da bandeja; os meses que a usam continuam com ela.
+- **A bandeja:** as imagens entram pelo "Adicionar", pelo Ctrl+V ou arrastadas do computador para o painel ou para a folha. Com mais de 4, a bandeja vira uma fileira que desliza. A metade da quinta imagem mostra que há mais; as setas, o mouse ou o dedo mostram o resto.
+- **Levar uma imagem a um mês:** arraste a imagem para um mês da grade, para um bloco do mês aberto ou para um mês da folha. Sem arrastar, clique na imagem e depois no mês ou no bloco; o Esc desfaz a escolha.
+- **O ✓:** marca as imagens que já estão em algum mês. A mesma imagem pode ir para mais de um mês. O ✕ remove a imagem da bandeja; os meses que a usam continuam com ela.
 
 ### Meses
 
-- **A grade:** os 12 meses do ano, com as setas para trocar de ano. Um clique num mês fora do calendário põe o mês e o abre. Um clique num mês do calendário o abre, e um segundo clique o tira. A seta mostra quantos meses há marcados nos outros anos.
+- **A grade:** os 12 meses do ano, com as setas para trocar de ano. Um clique em um mês fora do calendário põe o mês e o abre. Um clique em um mês do calendário o abre, e um segundo clique o remove.
 - **O mês aberto:** as setas ao lado do nome passam para o mês anterior ou o seguinte do calendário.
-- **Os blocos:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ tira a foto, e o arrasto muda a ordem, com as outras miniaturas deslizando para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
-- **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado; a altura da faixa das fotos (P, M ou G); o zoom da foto escolhida; e "Preencher" ou "Imagem inteira". Na folha, o arrasto dentro de uma foto muda o enquadramento.
+- **Os blocos:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ remove a imagem, e o arrasto muda a ordem, com as outras miniaturas deslizando para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
+- **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado; a altura da faixa das imagens (P, M ou G); o zoom da imagem escolhida; e "Preencher" ou "Imagem inteira". Na folha, o arrasto dentro de uma imagem muda o enquadramento.
 - **Mesma imagem em todos os meses:** os blocos passam a valer para o calendário inteiro.
+
+<details>
+<summary>Folha, Estilo, dias, prévia e barra do topo</summary>
 
 ### Folha
 
 O botão **Folha**, em Ajustes, abre a vista da folha:
 
-- **Folha A4:** retrato, paisagem, 2 por folha (um em cima do outro) ou 2 lado a lado. Com dois por folha, os meses seguidos ou o mesmo mês repetido, e a linha de corte entre os dois. A margem é de 6, 10 ou 15 mm; uma impressora a jato de tinta corta perto da borda, e com 15 mm nada se perde.
+- **Folha A4:** retrato, paisagem, 2 empilhados (um em cima do outro) ou 2 lado a lado. Com dois por folha, os meses seguidos ou o mesmo mês repetido, e a linha de corte entre os dois. A margem é de 6, 10 ou 15 mm; uma impressora a jato de tinta corta perto da borda, e com 15 mm nada se perde.
 - **Calendário:** o dia em que a semana começa, os feriados do Brasil ou de Portugal, as fases da lua e as estações do ano.
 - **Feriados personalizados:** o link "Personalizados", ao lado de Feriados, abre uma lista com um feriado por linha, no formato `dia/mês/ano - nome`. Sem o ano, o feriado se repete todo ano: `13/06 - Santo António`. Uma linha com erro aparece embaixo, com o número dela. Um feriado da lista aparece como os nacionais e, no mesmo dia, o nome dele vale.
 
@@ -106,9 +109,9 @@ O botão **Folha**, em Ajustes, abre a vista da folha:
 
 O botão **Estilo**, em Ajustes, abre a vista do estilo:
 
-- **Título:** as letras Manuscrito, Clássico ou Simples; o título abaixo ou sobre a imagem; o tamanho (P, M ou G); e, com o título sobre a imagem, o clarear da base da imagem.
+- **Título:** as letras Manuscrito, Clássico ou Simples, o título abaixo ou sobre a imagem e o tamanho (P, M ou G). Com o título sobre a imagem, vale também o clarear sob o título.
 - **Cores:** a cor do título e o fundo dos feriados, nas cores dos Engines. O último círculo abre "Outra cor", com o quadro de tons, a barra de cores e o código HEX.
-- **Dias:** os dias da semana com borda ou fundo, as linhas da grade, os números centralizados e os domingos e feriados em vermelho.
+- **Dias:** os dias da semana com borda ou fundo, as linhas da grade, os números ao centro e os domingos e feriados em vermelho.
 
 Uma opção que não se aplica fica apagada no lugar, em vez de sumir, para nada mudar de posição.
 
@@ -122,8 +125,10 @@ A prévia mostra as folhas como saem no papel. Mudar uma opção não muda a rol
 
 ### Barra do topo
 
-- **Restaurar padrão:** volta às escolhas de fábrica, ou às da cópia exportada, e tira as fotos e as anotações.
+- **Restaurar padrão:** volta às escolhas de fábrica, ou às da cópia exportada, e remove as imagens e as anotações.
 - **Tema:** o tema claro ou escuro da tela. A folha fica branca nos dois.
+
+</details>
 
 ## 7. Exportar uma versão
 
@@ -133,14 +138,14 @@ Cada cópia guarda as suas mudanças à parte, mesmo no mesmo navegador: duas c�
 
 > [!NOTE]
 > **As imagens vão dentro do arquivo.**
-> Uma cópia com muitas fotos fica maior. As imagens grandes já entram reduzidas, com até 2400 pixels no lado maior.
+> Uma cópia com muitas imagens fica maior. As imagens grandes já entram reduzidas, com até 2400 pixels no lado maior.
 
 ## 8. Privacidade
 
 - **O que vai para a rede:** ao abrir, o pedido das letras ao Google Fonts (`fonts.googleapis.com` e `fonts.gstatic.com`). Mais nada: as imagens não saem do computador, e não há telemetria.
 - **O que fica gravado:** as opções, as anotações e as imagens, no armazenamento local do navegador; cada cópia exportada guarda as suas à parte. O tema escolhido também fica gravado.
 
-As imagens de uma cópia exportada ficam dentro do arquivo: quem recebe a cópia recebe as fotos.
+As imagens de uma cópia exportada ficam dentro do arquivo: quem recebe a cópia recebe as imagens.
 
 Veja também: [`AGENTS.md`](AGENTS.md), seção "Armazenamento do navegador".
 
@@ -150,7 +155,7 @@ Veja também: [`AGENTS.md`](AGENTS.md), seção "Armazenamento do navegador".
 |---|---|
 | Letras sem internet | Sem internet, a folha usa as letras do sistema, e o título muda de aparência. |
 | Borda da impressora | Algumas impressoras não imprimem perto da borda; use a margem de 15 mm. |
-| Armazenamento do navegador | O navegador guarda poucos megabytes por página. Com muitas fotos grandes, uma mudança nova pode não ficar gravada. |
+| Armazenamento do navegador | O navegador guarda poucos megabytes por página. Com muitas imagens grandes, uma mudança nova pode não ficar gravada. |
 | Feriados nacionais | Só os do Brasil e de Portugal, sem os estaduais e os municipais. |
 
 <details>
@@ -235,7 +240,7 @@ calendar-engine.html
 ├── <body>
 │   ├── tema              → liga o tema escuro antes da primeira pintura
 │   ├── Barra do topo     → logo, nome, restaurar e tema
-│   ├── Painel            → Fotos, Meses, Ajustes (Folha e Estilo) e Imprimir
+│   ├── Painel            → Imagens, Meses, Ajustes (Folha e Estilo) e Imprimir
 │   ├── Prévia            → as folhas A4
 │   ├── Rodapé            → o texto do rodapé
 │   └── Janela do dia     → o texto e o fundo de um dia
@@ -255,7 +260,7 @@ calendar-engine.html
 
 <!-- diagrama: forma=componentes; saida=docs/images/architecture-components.svg; cor=#e86b2e
 grade: Gravam no navegador
-  Meses | meses e fotos
+  Meses | meses e imagens
   Folha | formato e feriados
   Estilo | letras e cores
   Dias | anotações
