@@ -16,14 +16,16 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 
 ### Adicionado
 
+- **Bandeja em carrossel:** com mais de 4 imagens, uma fileira que desliza, com a metade da quinta imagem à vista e as setas sobre um degradê. As imagens da bandeja têm o tamanho dos blocos do mês.
+- **Textos e espaços:** os textos e as dicas seguem o Capture Engine ("imagem", "Aplicar", "Restaurar", "Remover"), e o painel segue uma escala de espaços. Uma opção que não se aplica fica apagada no lugar, sem mudar a posição do resto.
 - **Painel novo:** uma coluna na ordem da tarefa (Imagens, Meses, Ajustes, Imprimir). Traz a bandeja de imagens e os meses livres em qualquer ano. As vistas Folha e Estilo têm as cores dos Engines e a lista de feriados personalizados. A prévia não salta ao mudar uma opção. Configurações e cópias antigas abrem convertidas.
 - **Calendário em A4:** retrato ou paisagem, com um ou dois calendários por folha. Com dois, os meses seguem ou o mesmo mês se repete, com a linha de corte. A margem é de 6, 10 ou 15 mm.
-- **Período:** o mês inicial, o ano e de 1 a 12 meses, com a semana a começar na segunda ou no domingo. Os feriados são os nacionais do Brasil ou de Portugal.
+- **Meses:** qualquer conjunto de meses, de qualquer ano, com a semana a começar na segunda ou no domingo. Os feriados são os nacionais do Brasil ou de Portugal, mais uma lista de feriados personalizados.
 - **Fases da lua e estações do ano** no pé de cada mês, com os ícones do Phosphor.
 - **Imagens:** a mesma imagem em todos os meses ou uma por mês, com até 4 blocos em mosaico, 4 blocos ou lado a lado. A altura e o zoom mudam no painel, e o enquadramento, pelo arrasto. As miniaturas mudam de ordem pelo arrasto, com as outras deslizando como no Capture Engine, ou pelo teclado (Alt + setas).
 - **Estilo:** três conjuntos de letras, o título abaixo ou sobre a imagem e as cores do título e do fundo dos feriados. Os dias da semana levam borda ou fundo, e há as linhas da grade, os números centralizados e os domingos e feriados em vermelho.
 - **Anotações nos dias:** um clique no dia escreve um texto e pinta o fundo.
-- **Imprimir ou salvar PDF:** a folha sai no tamanho exato do A4, com a moldura e as cores.
+- **Imprimir:** a folha sai no tamanho exato do A4, com a moldura e as cores, na impressora ou em PDF.
 - **Exportar versão:** grava uma cópia do arquivo que abre com as configurações, as anotações e as imagens da tela. Cada cópia guarda as suas escolhas à parte. O botão fica no modo administrador, aberto por 6 cliques no logo, como no Workpad Engine.
 - **Restaurar padrão**, os temas claro e escuro e a moldura comum dos Engines, com o logo, o kit do aplicativo e o rodapé da família.
 - **Página no GitHub Pages** (`index.html`), que abre o arquivo no navegador.

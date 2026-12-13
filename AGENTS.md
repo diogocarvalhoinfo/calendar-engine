@@ -126,6 +126,7 @@ As chaves `cal_state_v13` e `cal_images_v3` são convertidas uma vez (mês, ano 
 - Uma imagem da bandeja vai para um mês pelo arrasto e por dois cliques, e meses de anos diferentes entram no mesmo calendário.
 - Mudar uma opção não muda a rolagem da prévia, e nenhuma opção some do painel.
 - Uma configuração e uma cópia anteriores à D-0009 abrem convertidas.
+- Com mais de 4 imagens, a bandeja vira carrossel, e o painel abaixo dela não desce.
 - As miniaturas mudam de ordem pelo arrasto e pelo Alt + setas, e a ordem fica ao recarregar. No arrasto, a miniatura segue o ponteiro e as outras deslizam, como no capture-engine. Pelo dedo, ela sobe depois de um toque longo.
 
 ## 6. Decisões
@@ -140,12 +141,14 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0006:** as versões seguem o SemVer, e o changelog, o Keep a Changelog 1.1.0, como nos outros Engines. A primeira versão ainda não foi fechada. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0007:** a licença é a MIT, como nos outros Engines. O repositório fica local até o dono decidir publicar. Origem: o dono, em 12 de dezembro de 2026 ("Tudo local por enquanto").
 - **D-0008:** o "Exportar versão" fica no modo administrador, como no Workpad Engine. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, e 3 cliques em 1 segundo para escondê-lo. A cópia exportada abre com o botão escondido. Origem: o dono, em 12 de dezembro de 2026 ("Fica ao clicar 6x no logo").
-- **D-0009:** o painel é uma coluna única, na ordem da tarefa, como no capture-engine: Imagens, Meses, Ajustes (Folha e Estilo) e Imprimir. O botão Imprimir e o status só aparecem no painel inicial. Dentro do painel vale a escala de espaços 24, 16, 12 e 8, com margem de 16 e grades de 4 colunas. A escala é só do Calendar: o dono recusou levá-la ao Workpad Engine. Origem: o dono, em 12 de dezembro de 2026.
+- **D-0009:** o painel é uma coluna única, na ordem da tarefa, como no capture-engine: Imagens, Meses, Ajustes (Folha e Estilo) e Imprimir. O Imprimir e o status só aparecem no painel inicial. Os espaços seguem uma escala: 24 entre seções e 20 entre grupos. Há 12 de um título ao conteúdo e entre fileiras, e 8 entre peças. A escala vale só para o Calendar, porque o dono a recusou no Workpad Engine. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0010:** as cores do título e do fundo dos feriados são as dos Engines, em uma grade de 9 colunas, com "Outra cor" no fim. As letras são três: Manuscrito, Clássico e Simples. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0011:** os feriados regionais entram por uma lista personalizada, um por linha (`dia/mês/ano - nome`, ou sem o ano para repetir todo ano), e não por uma lista de municípios. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0012:** os meses do calendário se escolhem livremente, em qualquer ano, e as imagens ficam soltas em uma bandeja, de onde vão para um mês. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0013:** nenhuma opção some do painel (a que não se aplica fica apagada), e a prévia não muda de rolagem ao mudar uma opção. O botão diz "Imprimir". Origem: o dono, em 12 de dezembro de 2026.
 - **D-0014:** os textos do app seguem o capture-engine: "imagem" (e não "foto", porque a pessoa também usa desenhos), "Aplicar", "Restaurar" e "Remover". Nos termos que mudam entre Portugal e Brasil, vale o neutro, como "Números ao centro" e "Ajustar à janela". Origem: o dono, em 13 de dezembro de 2026.
+- **D-0015:** com mais de 4 imagens, a bandeja vira um carrossel de uma fileira, com a metade da quinta imagem à vista e setas sobre um degradê. As imagens da bandeja e os blocos do mês usam a mesma medida (`--thumb-h`). A opção escolhida tem o fundo dos botões Folha e Estilo, e não a cor principal. Origem: o dono, em 13 de dezembro de 2026.
+- **D-0016:** as dicas seguem o capture-engine: curtas, no infinitivo, sem ponto final, com o detalhe entre parênteses ("Aumentar zoom", "Próximo mês"). Uma opção que não se aplica mantém o rótulo no padrão e só apaga os controles, e o rótulo já diz quando ela vale ("Clarear sob o título", "Com 2 por folha"). Origem: o dono, em 13 de dezembro de 2026.
 
 ## 7. Pendentes
 
@@ -153,7 +156,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 
 Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o capture-engine e o Workpad Engine:
 
-- **F-0001** (`Médio`): o CSS tem 256 problemas no stylelint do modelo da referência (eram 323 antes da D-0009), e os outros Engines têm 0. São 186 regras com várias declarações em uma linha e 76 valores escritos sem token, como os pesos `500` e `600` e as cores `#fff` e `#3a3a3a`.
+- **F-0001** (`Médio`): o CSS tem 261 problemas no stylelint do modelo da referência (eram 323 antes da D-0009), e os outros Engines têm 0. São 186 regras com várias declarações em uma linha e 76 valores escritos sem token, como os pesos `500` e `600` e as cores `#fff` e `#3a3a3a`.
 - **F-0002** (`Médio`): o `validate.sh` confere 2 coisas, e os dos outros conferem 21 e 31. Faltam a sintaxe do JavaScript, o stylelint, a escrita, a cópia do `design-tokens.md`, o fecho do README e as imagens do README.
 - **F-0003** (`Médio`): os fluxos críticos não têm testes no `fluxos.py` da referência, nos 4 navegadores. São o "Exportar versão", a impressão e a ordem dos blocos.
 - **F-0004** (`Médio`): os tokens do papel (`--paper-*`) fogem dos nomes do `regras/visual.md`, que pede `--color-<componente>-<papel>`, como `--color-paper-ink`.

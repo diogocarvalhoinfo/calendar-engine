@@ -67,6 +67,7 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--focus-width` | `2px` | — | A espessura do contorno do foco |
 | `--focus-offset` | `2px` | — | O afastamento do contorno do foco |
 | `--top-bar-h` | `64px` | — | A altura da barra do topo |
+| `--thumb-h` | `36px` | — | A altura das miniaturas de imagem do painel: a bandeja e os blocos do mês |
 | `--sidebar-w` | `19rem` | — | A largura do painel de opções |
 | `--app-zoom` | `1` | — | O zoom da interface nas telas largas, em degraus de 2.5rem |
 
