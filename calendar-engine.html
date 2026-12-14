@@ -42,7 +42,6 @@
   --color-chip: #f4f3f0;
   --color-hover-overlay: rgb(0 0 0 / 5%);
   --color-action-hover: var(--color-hover-overlay);
-  --color-stage: var(--color-card); /* the preview is one block with its bar: no band of another colour */
   --color-modal-backdrop: rgb(0 0 0 / 72%);
 
   /* paper: same in both themes */
@@ -108,7 +107,6 @@ html.dark {
   --color-chip: #2a2a2a;
   --color-hover-overlay: rgb(255 255 255 / 6%);
   --color-action-hover: var(--color-hover-overlay);
-  --color-stage: var(--color-card);
   --shadow-sheet: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
@@ -1539,7 +1537,11 @@ html.dark .seg button[aria-pressed="true"] {
 .dot { width: 6px; height: 6px; border-radius: var(--radius-circle); background: #22c55e; }
 .zoom { display: flex; align-items: center; gap: calc(var(--spacing) * 1); }
 .zoom output { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
-.stage { flex: 1; overflow: auto; scrollbar-gutter: stable; background: var(--color-stage); padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) calc(var(--spacing) * 6); display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 8); }
+/* the preview (D-0021): the bar in a box like the panel, the sheets loose on the background of the app. With the fit,
+   a sheet goes down to the bottom of the panel, and the next one stays out of sight: the wheel turns one sheet at a time */
+.preview-bar { flex-shrink: 0; }
+.stage { flex: 1; overflow: auto; scrollbar-gutter: stable; padding: calc(var(--spacing) * 6) 0 0; display: flex; flex-direction: column; align-items: center; }
+
 .sheet-frame { flex: none; position: relative; }
 .sheet-label { position: absolute; top: calc(var(--spacing) * -4.5); left: 0; font-size: var(--text-micro); color: var(--color-muted-foreground); letter-spacing: 0.04em; text-transform: uppercase; }
 #app-footer { flex-shrink: 0; height: 58px; margin-top: calc(var(--spacing) * -14.5); display: flex; align-items: center; justify-content: center; font-size: var(--text-micro); font-weight: var(--font-weight-medium); color: var(--color-muted-foreground); letter-spacing: var(--tracking-footer); text-transform: uppercase; pointer-events: none; }
@@ -1724,7 +1726,7 @@ html.dark .seg button[aria-pressed="true"] {
   html, body { display: block !important; height: auto; background: #fff; overflow: visible; }
   #top-bar, .sidebar, .preview-bar, #app-footer, .sheet-label, .modal, .cpick, .drag-ghost { display: none !important; }
   .workspace, .preview, .stage { display: block; padding: 0; margin: 0; border: 0; box-shadow: none; background: none; overflow: visible; height: auto; }
-  .sheet-frame { width: auto !important; height: auto !important; break-after: page; }
+  .sheet-frame { width: auto !important; height: auto !important; margin: 0 !important; break-after: page; }
   .sheet-frame:last-child { break-after: auto; }
   .sheet { position: relative; transform: none !important; box-shadow: none; }
   .sheet.portrait { height: 296.8mm; }
@@ -1881,8 +1883,8 @@ html.dark .seg button[aria-pressed="true"] {
       </div>
     </aside>
 
-    <main class="preview panel">
-      <div class="preview-bar">
+    <main class="preview">
+      <div class="preview-bar panel">
         <div class="status"><span class="dot"></span><span id="status"></span></div>
         <div class="zoom">
           <button class="btn-icon" type="button" id="zoomOut" title="Reduzir zoom" aria-label="Reduzir zoom"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
@@ -2791,14 +2793,21 @@ html.dark .seg button[aria-pressed="true"] {
     const h = (state.ori === 'portrait' ? 297 : 210) * MM_PX;
     // the fit uses sizes that a passing scrollbar does not change: while the sheets are rebuilt a horizontal bar shows
     // for a moment, and a fit taken then left the sheet 2% smaller until the next reload
-    const avail = stage.clientWidth - 48;
-    const fit = Math.max(0.2, Math.min(1.2, avail / w, (stage.offsetHeight - 64) / h));
+    const avail = stage.clientWidth - 8;
+    const top = parseFloat(getComputedStyle(stage).paddingTop) || 0;
+    const fit = Math.max(0.2, Math.min(1.2, avail / w, (stage.offsetHeight - top) / h));
     const s = zoom == null ? fit : zoom;
     $('zoomVal').textContent = Math.round(s * 100) + '%';
     stage.style.setProperty('--preview-scale', s); // keeps the cut line visible when the sheet shrinks
-    stage.querySelectorAll('.sheet-frame').forEach((f) => {
+    // fitted on a wide screen, one sheet at a time: each one is a view lower than the last (the label of the next is
+    // not peeking at the bottom), and the wheel goes from sheet to sheet. Zoomed or stacked, a plain gap of 32
+    const one = zoom == null && !matchMedia('(width <= 56.25rem)').matches;
+    stage.classList.toggle('snap', one);
+    const frames = stage.querySelectorAll('.sheet-frame');
+    frames.forEach((f, i) => {
       f.style.width = w * s + 'px';
       f.style.height = h * s + 'px';
+      f.style.marginBottom = i === frames.length - 1 ? '0' : Math.max(32, one ? stage.clientHeight - h * s : 32) + 'px';
       f.querySelector('.sheet').style.transform = 'scale(' + s + ')';
     });
     stage.style.alignItems = w * s > avail ? 'flex-start' : 'center';
@@ -3528,6 +3537,21 @@ html.dark .seg button[aria-pressed="true"] {
     $('zoomOut').addEventListener('click', () => { zoom = [...steps].reverse().find((s) => s < cur() - 0.01) || steps[0]; layoutPreview(); });
     $('zoomFit').addEventListener('click', () => { zoom = null; layoutPreview(); });
     new ResizeObserver(() => layoutPreview()).observe(stage);
+    // one sheet per turn of the wheel. The CSS scroll snap held the sheet in Chrome and Edge: a normal turn (100 px)
+    // went back to the same sheet. A trackpad sends many small turns: the next sheet waits for them to stop
+    let paging = 0;
+    stage.addEventListener('wheel', (e) => {
+      if (!stage.classList.contains('snap') || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      const quiet = () => { clearTimeout(paging); paging = setTimeout(() => { paging = 0; }, 250); };
+      if (paging) { quiet(); return; }
+      const frames = [...stage.querySelectorAll('.sheet-frame')];
+      if (frames.length < 2) return;
+      const pitch = frames[1].offsetTop - frames[0].offsetTop;
+      const to = Math.max(0, Math.min(frames.length - 1, Math.round(stage.scrollTop / pitch) + Math.sign(e.deltaY)));
+      stage.scrollTo({ top: frames[to].offsetTop - frames[0].offsetTop, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      paging = setTimeout(() => { paging = 0; }, 450);
+    }, { passive: false });
     window.addEventListener('resize', fitSidebar);
 
     const syncTheme = () => {

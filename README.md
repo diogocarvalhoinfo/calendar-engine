@@ -127,7 +127,7 @@ Um clique em um dia da prévia abre uma janela para escrever um texto curto e pi
 
 ### A prévia
 
-A prévia mostra as folhas como saem no papel. Mudar uma opção não muda a rolagem: o mês que estava à vista continua no lugar.
+A prévia mostra as folhas como saem no papel. Mudar uma opção não muda a rolagem: o mês que estava à vista continua no lugar. No ajuste à janela, cada folha ocupa a altura do painel, e cada giro do mouse passa uma folha.
 
 ### Barra do topo
 

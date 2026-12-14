@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Alterado
+
+- **Prévia maior e sem caixa:** a barra de cima fica em uma caixa como o painel, e as folhas ficam soltas no fundo do app. A folha vai até a base do painel e, no notebook, passa de 65% para 70%. A folha seguinte não aparece mais embaixo, e cada giro do mouse passa uma folha. (D-0021)
+
 ## [1.1.0] - 2026-12-14
 
 O painel ficou mais claro e no tamanho dos outros Engines. Os meses se marcam com um clique, e as opções das imagens têm uma vista própria. O espaço e o tamanho seguem regras fixas.
