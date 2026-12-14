@@ -820,15 +820,11 @@ html.dark .pal button { border-color: rgb(255 255 255 / 14%); }
   outline-offset: var(--focus-offset);
 }
 
-.pal .none { background: var(--color-card); }
+/* "Sem fundo" is the white of the paper: on the sheet, white is no colour at all */
+.pal .none { background: #fff; }
 
-.pal .none::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-circle);
-  background: linear-gradient(-45deg, transparent 45%, #ef4444 46%, #ef4444 54%, transparent 55%);
-}
+/* a colour that cannot be read where the title is (white below the image, on white paper) */
+.pal button:disabled { opacity: 0.3; cursor: not-allowed; }
 
 .pal .rb {
   border: 0;
@@ -1999,10 +1995,10 @@ html.dark .seg button[aria-pressed="true"] {
   // the colours of the Engines (Tailwind 500), and the same hues light for the holiday background (D-0010)
   const TITLE_COLORS = [
     { v: '#1e1e1e', n: 'Preto' }, { v: '#ef4444', n: 'Vermelho' }, { v: '#f97316', n: 'Laranja' }, { v: '#eab308', n: 'Amarelo' },
-    { v: '#22c55e', n: 'Verde' }, { v: '#3b82f6', n: 'Azul' }, { v: '#a855f7', n: 'Roxo' }, { v: '#ffffff', n: 'Branco (para imagens escuras)' }
+    { v: '#22c55e', n: 'Verde' }, { v: '#3b82f6', n: 'Azul' }, { v: '#a855f7', n: 'Roxo' }, { v: '#ffffff', n: 'Branco (só com o título sobre a imagem)' }
   ];
   const HOL_COLORS = [
-    { v: '#ffffff', n: 'Sem fundo', none: true }, { v: '#e4e4e7', n: 'Cinza' }, { v: '#fee2e2', n: 'Vermelho claro' }, { v: '#ffedd5', n: 'Laranja claro' },
+    { v: '#ffffff', n: 'Sem fundo (o branco do papel)', none: true }, { v: '#e4e4e7', n: 'Cinza' }, { v: '#fee2e2', n: 'Vermelho claro' }, { v: '#ffedd5', n: 'Laranja claro' },
     { v: '#fef9c3', n: 'Amarelo claro' }, { v: '#dcfce7', n: 'Verde claro' }, { v: '#dbeafe', n: 'Azul claro' }, { v: '#f3e8ff', n: 'Roxo claro' }
   ];
   const MM_PX = 96 / 25.4;
@@ -3347,6 +3343,10 @@ html.dark .seg button[aria-pressed="true"] {
     $('imgFit').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === (img ? img.fit : 'cover'))));
     $('imgFit').classList.toggle('is-off', !img);
     $('imgZWrap').classList.toggle('is-off', !img || img.fit === 'contain');
+    // below the image the title sits on white paper: white (or almost) would vanish, so it only counts over the image
+    const onPaper = (c) => state.titlePos !== 'over' && contrast(c, '#ffffff') < 1.5;
+    if (onPaper(state.titleColor)) state.titleColor = DEFAULTS.titleColor;
+    $('titleColors').querySelectorAll('button[data-v]').forEach((b) => { b.disabled = onPaper(b.dataset.v); });
     syncPal('titleColors', TITLE_COLORS, state.titleColor);
     syncPal('holColors', HOL_COLORS, state.holColor);
     const nh = parseCustomHol(state.customHol).list.length;

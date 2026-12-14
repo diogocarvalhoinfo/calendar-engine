@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Alterado
 
+- **Branco onde ele faz sentido:** com o título abaixo da imagem, a cor branca fica apagada, porque some no papel branco; ela vale com o título sobre a imagem. No fundo dos feriados, o "Sem fundo" passa a ser um círculo branco, a cor do papel, no lugar do círculo riscado.
 - **Painel no tamanho dos outros Engines:** o painel não encolhe mais para caber na tela. No notebook ele ficava a 75%, com letras de 9 px, enquanto o Imprimir ficava grande. Agora tem 12 px, como o Capture Engine, e rola só em telas baixas. As opções das imagens foram para o botão **Imagem**, em Ajustes, e os ícones seguem a escala do Capture: 14 px no painel e 16 px no Imprimir. (D-0019, F-0018)
 - **Meses mais claros:** um clique sempre marca ou desmarca o mês; antes, o mesmo clique marcava, abria ou tirava, conforme o estado. O mês marcado tem fundo verde-água e um check redondo no canto, e o mês aberto, um contorno. A seta do ano mostra quantos meses estão marcados em outros anos, e o último mês treme em vez de sair.
 
