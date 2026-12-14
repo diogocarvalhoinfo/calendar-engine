@@ -33,6 +33,9 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 
 ### Corrigido
 
+- **Folha parada:** ao pôr uma imagem ou mudar uma opção, a folha encolhia 2% e só voltava com o F5. O tamanho agora é calculado sem contar as barras de rolagem.
+- **Arrasto sem salto na folha:** a imagem arrastada já sai do tamanho do bloco, sem a miniatura de cantos arredondados que crescia ao soltar.
+- **Imagem do README:** janeiro mostrava um bloco preto no lugar da imagem de exemplo. A captura agora usa uma cópia opaca da imagem.
 - **Linha de corte no telefone:** a prévia encolhe a folha para cerca de 30%, e a linha tracejada sumia. Agora ela é desenhada em traços de 1,5 mm, com pelo menos 1 pixel na tela e por cima do calendário, e continua na impressão.
 - **Auditoria de 14 de dezembro de 2026:** as setas do carrossel perderam a sombra do ícone, e o CSS caiu de 269 para 229 problemas no stylelint. A imagem anotada do README foi gerada de novo. Os achados abertos estão no `AGENTS.md`, em "Pendentes".
 - **Ano coerente com o mês:** nas letras Clássico e Simples, o ano passa a ter o mesmo tamanho e o mesmo peso do nome do mês.

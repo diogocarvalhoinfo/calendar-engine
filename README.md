@@ -24,7 +24,7 @@ Gerador de calendários para imprimir em A4, com imagens por mês, feriados e fa
 
 ## 1. O que é
 
-<!-- imagem-anotada: url=http://127.0.0.1:8841/calendar-engine.html; saida=docs/images/overview.svg; navegador=chromium -->
+<!-- imagem-anotada: url=http://127.0.0.1:8841/calendar-engine.html; saida=docs/images/overview.svg; navegador=chromium; preparo=calendar-engine-overview -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview.svg" alt="Primeira tela do Calendar Engine, com o painel de opções, a prévia das folhas A4 e o botão de imprimir anotados"></picture>
 
 1. **Meses**: os meses do calendário, de qualquer ano, e as imagens do mês aberto. <!-- anotação: alvo=#mgrid; lado=esquerda; ponto=0,0.5 -->

@@ -157,6 +157,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0015:** com mais de 4 imagens, a bandeja vira um carrossel de uma fileira, com a metade da quinta imagem à vista e setas sobre um degradê. As imagens da bandeja e os blocos do mês usam a mesma medida (`--thumb-h`). A opção escolhida tem o fundo dos botões Folha e Estilo, e não a cor principal. Origem: o dono, em 13 de dezembro de 2026.
 - **D-0016:** as dicas seguem o capture-engine: curtas, no infinitivo, sem ponto final, com o detalhe entre parênteses ("Aumentar zoom", "Próximo mês"). Uma opção que não se aplica mantém o rótulo no padrão e só apaga os controles, e o rótulo já diz quando ela vale ("Clarear sob o título", "Com 2 por folha"). Origem: o dono, em 13 de dezembro de 2026.
 - **D-0017:** a cor principal do Calendar é o teal `#0f766e`, que o distingue do capture-engine e passa no contraste com o texto branco (5,5). No tema escuro, os textos pequenos usam `#2dd4bf`. Na folha, um arrasto curto enquadra a imagem, e um arrasto além da borda leva a imagem a outro bloco do mesmo mês. Origem: o dono, em 13 de dezembro de 2026.
+- **D-0018:** a prévia é um bloco só: a barra de cima e a área das folhas têm a cor do painel, sem faixa de outra cor. As folhas brancas se separam do bloco por um contorno fino e pela sombra. Origem: o dono, em 14 de dezembro de 2026.
 
 ## 7. Pendentes
 

@@ -42,7 +42,7 @@
   --color-chip: #f4f3f0;
   --color-hover-overlay: rgb(0 0 0 / 5%);
   --color-action-hover: var(--color-hover-overlay);
-  --color-stage: #e9e8e4;
+  --color-stage: var(--color-card); /* the preview is one block with its bar: no band of another colour */
   --color-modal-backdrop: rgb(0 0 0 / 72%);
 
   /* paper: same in both themes */
@@ -75,7 +75,7 @@
   --radius-full: calc(infinity * 1px);
   --shadow-card: 0 2px 8px rgb(0 0 0 / 2%);
   --shadow-button: 0 1px 3px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 6%);
-  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 8%), 0 8px 24px rgb(0 0 0 / 8%);
+  --shadow-sheet: 0 0 0 1px rgb(0 0 0 / 6%), 0 1px 2px rgb(0 0 0 / 8%), 0 8px 24px rgb(0 0 0 / 8%); /* the hairline keeps the white sheet apart from the white block */
   --shadow-modal: 0 24px 64px rgb(0 0 0 / 45%);
   --shadow-input-focus: 0 0 0 1px var(--color-primary);
   --focus-width: 2px;
@@ -108,7 +108,7 @@ html.dark {
   --color-chip: #2a2a2a;
   --color-hover-overlay: rgb(255 255 255 / 6%);
   --color-action-hover: var(--color-hover-overlay);
-  --color-stage: #171717;
+  --color-stage: var(--color-card);
   --shadow-sheet: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
@@ -601,6 +601,8 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   pointer-events: none;
   transition: transform var(--duration-moderate-02) var(--ease-emphasized), opacity var(--duration-moderate-02) var(--ease-emphasized);
 }
+
+.drag-ghost.on-sheet { border-radius: 0; }
 
 .drag-ghost.settle {
   transition: left var(--duration-moderate-02) var(--ease-emphasized), top var(--duration-moderate-02) var(--ease-emphasized), transform var(--duration-moderate-02) var(--ease-emphasized);
@@ -1440,7 +1442,7 @@ html.dark .seg button[aria-pressed="true"] {
 .dot { width: 6px; height: 6px; border-radius: var(--radius-circle); background: #22c55e; }
 .zoom { display: flex; align-items: center; gap: calc(var(--spacing) * 1); }
 .zoom output { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
-.stage { flex: 1; overflow: auto; background: var(--color-stage); padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) calc(var(--spacing) * 6); display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 8); }
+.stage { flex: 1; overflow: auto; scrollbar-gutter: stable; background: var(--color-stage); padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) calc(var(--spacing) * 6); display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 8); }
 .sheet-frame { flex: none; position: relative; }
 .sheet-label { position: absolute; top: calc(var(--spacing) * -4.5); left: 0; font-size: var(--text-micro); color: var(--color-muted-foreground); letter-spacing: 0.04em; text-transform: uppercase; }
 #app-footer { flex-shrink: 0; height: 58px; margin-top: calc(var(--spacing) * -14.5); display: flex; align-items: center; justify-content: center; font-size: var(--text-micro); font-weight: var(--font-weight-medium); color: var(--color-muted-foreground); letter-spacing: var(--tracking-footer); text-transform: uppercase; pointer-events: none; }
@@ -2495,7 +2497,6 @@ html.dark .seg button[aria-pressed="true"] {
   // blocks of the panel do: it floats under the pointer, the place where it lands is marked and the other images slide
   // to their new blocks. On the drop it settles in that place (the same order change as the blocks of the panel).
   const LIFT_MARGIN = 12;
-  const GHOST_MAX = 240; // the widest the floating image gets, in px
   function bindBanner(box, im, img, mk, block) {
     box.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0) return;
@@ -2553,13 +2554,14 @@ html.dark .seg button[aria-pressed="true"] {
         // the framing goes back to where it was, and the image floats under the pointer
         img.x = ox; img.y = oy; paint();
         const z = uiZoom();
-        scale = Math.min(0.5, GHOST_MAX * z / r.width);
+        scale = 1; // the image keeps the size of its block from the start: no small copy that grows on the drop
         gdx = (sx - r.left) * scale; gdy = (sy - r.top) * scale;
-        ghost = el('div', 'drag-ghost');
+        ghost = el('div', 'drag-ghost on-sheet');
         ghost.style.width = r.width / z + 'px';
         ghost.style.height = r.height / z + 'px';
         ghost.style.backgroundImage = 'url("' + im.src + '")';
         ghost.style.backgroundPosition = img.x + '% ' + img.y + '%';
+        if (fitOf.get(block)) ghost.style.backgroundSize = 'contain';
         ghost.style.transformOrigin = '0 0';
         ghost.style.transform = 'scale(' + scale + ')';
         document.body.appendChild(ghost);
@@ -2661,8 +2663,10 @@ html.dark .seg button[aria-pressed="true"] {
   function layoutPreview() {
     const w = (state.ori === 'portrait' ? 210 : 297) * MM_PX;
     const h = (state.ori === 'portrait' ? 297 : 210) * MM_PX;
+    // the fit uses sizes that a passing scrollbar does not change: while the sheets are rebuilt a horizontal bar shows
+    // for a moment, and a fit taken then left the sheet 2% smaller until the next reload
     const avail = stage.clientWidth - 48;
-    const fit = Math.max(0.2, Math.min(1.2, avail / w, (stage.clientHeight - 64) / h));
+    const fit = Math.max(0.2, Math.min(1.2, avail / w, (stage.offsetHeight - 64) / h));
     const s = zoom == null ? fit : zoom;
     $('zoomVal').textContent = Math.round(s * 100) + '%';
     stage.style.setProperty('--preview-scale', s); // keeps the cut line visible when the sheet shrinks

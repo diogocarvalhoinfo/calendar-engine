@@ -25,7 +25,7 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 | `--color-chip` | `#f4f3f0` | `#2a2a2a` | O fundo dos campos e dos grupos de opções |
 | `--color-hover-overlay` | `rgb(0 0 0 / 5%)` | `rgb(255 255 255 / 6%)` | O fundo de um botão ao passar o mouse |
 | `--color-action-hover` | `var(--color-hover-overlay)` | `var(--color-hover-overlay)` | O fundo dos botões da barra do topo ao passar o mouse |
-| `--color-stage` | `#e9e8e4` | `#171717` | O fundo da área da prévia |
+| `--color-stage` | `var(--color-card)` | `var(--color-card)` | O fundo da área da prévia |
 | `--color-modal-backdrop` | `rgb(0 0 0 / 72%)` | — | O fundo escurecido atrás dos modais |
 | `--color-drop-placeholder` | `color-mix(in srgb, var(--color-foreground) 5%, transparent)` | — | O lugar onde a miniatura arrastada vai cair |
 | `--color-drop-placeholder-border` | `color-mix(in srgb, var(--color-foreground) 8%, transparent)` | — | A borda desse lugar |
@@ -89,7 +89,7 @@ Nenhum componente usa uma cor, um espaço ou um tamanho literal: usa um token. A
 |---|---|---|---|
 | `--shadow-card` | `0 2px 8px rgb(0 0 0 / 2%)` | — | Os painéis |
 | `--shadow-button` | `0 1px 3px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 6%)` | — | O botão escolhido de um grupo de opções |
-| `--shadow-sheet` | `0 1px 2px rgb(0 0 0 / 8%), 0 8px 24px rgb(0 0 0 / 8%)` | `0 8px 24px rgb(0 0 0 / 40%)` | A folha na prévia |
+| `--shadow-sheet` | `0 0 0 1px rgb(0 0 0 / 6%), 0 1px 2px rgb(0 0 0 / 8%), 0 8px 24px rgb(0 0 0 / 8%)` | `0 8px 24px rgb(0 0 0 / 40%)` | A folha na prévia |
 | `--shadow-modal` | `0 24px 64px rgb(0 0 0 / 45%)` | — | Os modais |
 | `--shadow-input-focus` | `0 0 0 1px var(--color-primary)` | — | Um campo ou uma opção escolhida |
 | `--shadow-dragging` | `0 8px 20px rgb(0 0 0 / 35%)` | — | A miniatura arrastada |
