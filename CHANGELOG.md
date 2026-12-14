@@ -39,8 +39,10 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 - **Imagem do README:** janeiro mostrava um bloco preto no lugar da imagem de exemplo. A captura agora usa uma cópia opaca da imagem.
 - **Linha de corte no telefone:** a prévia encolhe a folha para cerca de 30%, e a linha tracejada sumia. Agora ela é desenhada em traços de 1,5 mm, com pelo menos 1 pixel na tela e por cima do calendário, e continua na impressão.
 - **Auditoria de 14 de dezembro de 2026:** as setas do carrossel perderam a sombra do ícone, e o CSS caiu de 269 para 229 problemas no stylelint. A imagem anotada do README foi gerada de novo. Os achados abertos estão no `AGENTS.md`, em "Pendentes".
+- **Textos da imagem do README:** as notas da esquerda começam no alto da imagem, e a linha delas dobra com cantos arredondados até o alvo.
 - **Ano coerente com o mês:** nas letras Clássico e Simples, o ano passa a ter o mesmo tamanho e o mesmo peso do nome do mês.
 
 ### Removido
 
+- **Datas no topo da prévia:** a linha de cima mostra só o formato e o número de folhas, como "A4 · lado a lado · 6 folhas".
 - **O primeiro gerador** (`gerador-calendario.html`), que ficou no histórico do git. O projeto tem só o arquivo principal, como os outros Engines. (F-0014)

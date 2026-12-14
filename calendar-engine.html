@@ -2656,10 +2656,8 @@ html.dark .seg button[aria-pressed="true"] {
       frag.appendChild(frame);
     });
     stage.replaceChildren(frag);
-    const ml = monthList(), a = ml[0], b = ml[ml.length - 1];
-    const range = ml.length === 1 ? MONTHS[a.m] + ' ' + a.y : MONTHS[a.m].slice(0, 3) + ' ' + a.y + ' – ' + MONTHS[b.m].slice(0, 3) + ' ' + b.y;
-    const lay = state.per === 1 ? (state.ori === 'portrait' ? 'A4 retrato' : 'A4 paisagem') : (state.ori === 'portrait' ? 'A4 · 2 empilhados' : 'A4 · 2 lado a lado');
-    $('status').textContent = lay + ' · ' + range + ' · ' + list.length + (list.length === 1 ? ' folha' : ' folhas');
+    const lay = state.per === 1 ? (state.ori === 'portrait' ? 'A4 retrato' : 'A4 paisagem') : (state.ori === 'portrait' ? 'A4 · empilhados' : 'A4 · lado a lado');
+    $('status').textContent = lay + ' · ' + list.length + (list.length === 1 ? ' folha' : ' folhas');
     layoutPreview();
     if (anchorK) {
       const first = anchorK.split(' ')[0];
