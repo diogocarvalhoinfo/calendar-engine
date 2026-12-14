@@ -1487,8 +1487,10 @@ html.dark .seg button[aria-pressed="true"] {
 .cal-in > .title { flex: none; padding: calc(var(--u) * 0.79) calc(var(--u) * 1.5); }
 .t-month { font-size: calc(var(--u) * 7.26 * var(--title-scale)); font-weight: 600; text-transform: uppercase; }
 .t-year { font-size: calc(var(--u) * 6.42 * var(--title-scale)); font-weight: 500; }
-.t-minimal .t-month { font-weight: 600; letter-spacing: 0.02em; }
-.t-minimal .t-year { font-weight: 300; }
+/* In Clássico and Simples the month is in capitals: the year takes the same size, weight and spacing, with lining
+   figures, so the digits stand as tall and as heavy as the letters of the month */
+.t-modern .t-year, .t-minimal .t-year { font-size: calc(var(--u) * 7.26 * var(--title-scale)); font-weight: 600; font-variant-numeric: lining-nums; }
+.t-minimal .t-month, .t-minimal .t-year { letter-spacing: 0.02em; }
 .t-script .t-month { text-transform: none; font-size: calc(var(--u) * 8.2 * var(--title-scale)); font-weight: 700; letter-spacing: 0.01em; }
 
 .grid { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-left: 0.3mm; }
