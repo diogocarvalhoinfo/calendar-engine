@@ -4,7 +4,11 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-14
+
+O painel ficou mais claro e no tamanho dos outros Engines. Os meses se marcam com um clique, e as opções das imagens têm uma vista própria. O espaço e o tamanho seguem regras fixas.
+
+Teste da versão 1.1.0, em 14 de dezembro de 2026, no Chromium, no Firefox e no WebKit, por `file://` e por `http`. Os 6 cliques no logo mostram o "Exportar versão", e os 3 cliques o escondem. A cópia e a cópia da cópia saem iguais ao Motor, fora os dois `TOKEN_*`, e abrem com a opção mudada antes de exportar. O PDF tem páginas A4 em retrato e em paisagem: 12 com um mês por folha e 6 com dois. Nenhum erro na página.
 
 ### Alterado
 
