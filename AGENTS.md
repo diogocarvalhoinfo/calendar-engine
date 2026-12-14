@@ -159,6 +159,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0017:** a cor principal do Calendar é o teal `#0f766e`, que o distingue do capture-engine e passa no contraste com o texto branco (5,5). No tema escuro, os textos pequenos usam `#2dd4bf`. Na folha, um arrasto curto enquadra a imagem, e um arrasto além da borda leva a imagem a outro bloco do mesmo mês. Origem: o dono, em 13 de dezembro de 2026.
 - **D-0018:** a prévia é um bloco só: a barra de cima e a área das folhas têm a cor do painel, sem faixa de outra cor. As folhas brancas se separam do bloco por um contorno fino e pela sombra. Origem: o dono, em 14 de dezembro de 2026.
 - **D-0019:** o painel não encolhe e rola quando não cabe. Ele tem os tamanhos do capture-engine: 12 px nos títulos e nas opções, ícones de 14 px e 16 px no Imprimir. Para caber em um notebook (1536 × 777), as opções das imagens ficam na vista Imagem, aberta pelo Ajustes, ao lado de Folha e Estilo. Origem: o dono, em 14 de dezembro de 2026.
+- **D-0020:** o painel segue regras fixas, como nos sistemas da Apple e do Google. Os espaços seguem a grade de 8: 24 entre seções, sem linhas divisórias, como no capture-engine, 16 entre campos e 8 do rótulo ao controle. Os controles têm 30 px (meses e botões de opção) ou 40 px (Imagem, Folha, Estilo e Imprimir). Os botões de opção ficam em um trilho, com a escolhida em destaque. O status fica 24 px abaixo do Imprimir, como no capture-engine. Origem: o dono, em 14 de dezembro de 2026.
 
 ## 7. Pendentes
 
