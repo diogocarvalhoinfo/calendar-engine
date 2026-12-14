@@ -33,6 +33,7 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 
 ### Corrigido
 
+- **Auditoria de 14 de dezembro de 2026:** as setas do carrossel perderam a sombra do ícone, e o CSS caiu de 269 para 229 problemas no stylelint. A imagem anotada do README foi gerada de novo. Os achados abertos estão no `AGENTS.md`, em "Pendentes".
 - **Ano coerente com o mês:** nas letras Clássico e Simples, o ano passa a ter o mesmo tamanho e o mesmo peso do nome do mês.
 
 ### Removido

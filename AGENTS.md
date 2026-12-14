@@ -74,7 +74,13 @@ Toda mudança no `calendar-engine.html` mantém o Quine e a moldura dos Engines 
 
 ### Catálogo do repositório de referência
 
-As opções de cada conceito da pasta `padroes/` do repositório de referência são as do capture-engine e do Workpad Engine. São o foco B, os botões A, a cor escolhida A e os ícones A, com o ícone do Lucide do `icones.md`. (D-0001)
+A opção de cada conceito da pasta `padroes/` do repositório de referência, a mesma do capture-engine (D-0001):
+
+- Foco: opção B (padroes/foco.md). Um contorno de 2 px, afastado 2 px, sem outra linha.
+- Botões: opção A (padroes/botoes-parados.md). Ao passar o mouse ou ao focar, só a cor muda.
+- Cor escolhida: opção A (padroes/cor-escolhida.md). As cores da paleta ficam paradas, e a escolhida ganha um anel.
+- Cor de sucesso: opção B (padroes/cor-de-sucesso.md). O green 600 (`#16a34a`) com o texto branco, no "Exportar versão" do modo administrador.
+- Ícones: opção A (padroes/icones.md). Os ícones vêm do Lucide, pelo `icones.md`; o de imprimir é a exceção aberta no F-0006.
 
 ### Idioma
 
@@ -158,7 +164,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 
 Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o capture-engine e o Workpad Engine:
 
-- **F-0001** (`Médio`): o CSS tem 261 problemas no stylelint do modelo da referência (eram 323 antes da D-0009), e os outros Engines têm 0. São 186 regras com várias declarações em uma linha e 76 valores escritos sem token, como os pesos `500` e `600` e as cores `#fff` e `#3a3a3a`.
+- **F-0001** (`Médio`): o CSS tem 229 problemas no stylelint do modelo da referência, e os outros Engines têm 0. Eram 323 antes da D-0009 e 269 antes da auditoria de 14 de dezembro de 2026. São 104 regras com várias declarações em uma linha, 85 valores escritos sem token, como os pesos `500` e `600`, e 37 seletores fora da ordem de especificidade.
 - **F-0002** (`Médio`): o `validate.sh` confere 2 coisas, e os dos outros conferem 21 e 31. Faltam a sintaxe do JavaScript, o stylelint, a escrita, a cópia do `design-tokens.md`, o fecho do README e as imagens do README.
 - **F-0003** (`Médio`): os fluxos críticos não têm testes no `fluxos.py` da referência, nos 4 navegadores. São o "Exportar versão", a impressão e a ordem dos blocos.
 - **F-0004** (`Médio`): os tokens do papel (`--paper-*`) fogem dos nomes do `regras/visual.md`, que pede `--color-<componente>-<papel>`, como `--color-paper-ink`.
@@ -170,6 +176,14 @@ Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o 
 - **F-0011** (`Baixo`): o console não usa o `SysLogger` dos outros Engines.
 - **F-0012** (`Baixo`): não há limite de tamanho declarado para o arquivo, como os 200 000 a 600 000 bytes do Workpad Engine (D-0020 de lá).
 - **F-0013** (`Baixo`): a imagem anotada do README mostra a imagem de exemplo, sem um preparo com dados de exemplo em `projetos/calendar-engine/preparos/`.
+
+Os achados da auditoria de 14 de dezembro de 2026, feita com o prompt de auditoria do repositório de referência (os já corrigidos estão marcados):
+
+- **F-0015** (`Baixo`, corrigido): o `AGENTS.md` não declarava as opções de `padroes/` no formato pedido, e não declarava a cor de sucesso. O `medir/auditar.py` apontava os 5 conceitos.
+- **F-0016** (`Baixo`, corrigido): o ícone das setas do carrossel tinha um `drop-shadow`, um brilho que o `regras/visual.md` proíbe.
+- **F-0017** (`Baixo`, corrigido): a imagem anotada do README estava desatualizada em 68 pixels depois das mudanças de cor e de letras.
+- **F-0018** (`Médio`): em uma tela de notebook a 150% (1280 × 633), o painel encolhe até 70% e ainda rola. Os rótulos de 12 px ficam com cerca de 8 px, e Folha e Estilo só aparecem rolando o painel. A 125% (1536 × 777), o painel fica a 75% e cabe. Reproduzido no Chromium, no Chrome, no Edge, no Firefox e no WebKit.
+- **F-0019** (`Baixo`): o "Clarear sob o título" pinta um degradê sobre a imagem da folha. O `regras/visual.md` só aceita o degradê no logo ou onde ele informa, e nenhuma decisão `D-` registra essa exceção.
 
 ## 8. IDs
 
