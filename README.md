@@ -4,6 +4,10 @@
 
 Gerador de calendários para imprimir em A4, com imagens por mês, feriados e fases da lua, em um único arquivo HTML que abre no navegador.
 
+<!-- cartoes: logotipo=docs/images/logo.svg; arquivo=calendar-engine.html; site=diogocarvalhoinfo.github.io/calendar-engine; cor=#0f766e -->
+<a href="https://github.com/diogocarvalhoinfo/calendar-engine/releases/latest/download/calendar-engine.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/card-download-dark.svg"><img src="docs/images/card-download-light.svg" alt="Download do Calendar Engine: calendar-engine.html" width="300" height="78"></picture></a><br>
+<a href="https://diogocarvalhoinfo.github.io/calendar-engine/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/card-site-dark.svg"><img src="docs/images/card-site-light.svg" alt="Abrir o site do Calendar Engine: diogocarvalhoinfo.github.io" width="300" height="78"></picture></a>
+
 ## Índice
 
 1. [O que é](#1-o-que-é)
@@ -27,7 +31,7 @@ Gerador de calendários para imprimir em A4, com imagens por mês, feriados e fa
 <!-- imagem-anotada: url=http://127.0.0.1:8841/calendar-engine.html; saida=docs/images/overview.svg; navegador=chromium; preparo=calendar-engine-overview -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview.svg" alt="Primeira tela do Calendar Engine, com o painel de opções, a prévia das folhas A4 e o botão de imprimir anotados"></picture>
 
-1. **Meses**: os meses do calendário, de qualquer ano, e as imagens do mês aberto. <!-- anotação: alvo=#mgrid; lado=esquerda; ponto=0,0.5 -->
+1. **Meses**: os meses do calendário, de qualquer ano, e as imagens do mês aberto. <!-- anotação: alvo=section.sec:has(#mCount) .sec-hdr; lado=esquerda; ponto=0,0.5 -->
 2. **Imprimir**: abre a janela de impressão do navegador, onde também se salva em PDF. <!-- anotação: alvo=#btnPrint; lado=esquerda; ponto=0,0.5 -->
 3. **Prévia**: as folhas A4 como saem no papel; um clique em um dia escreve nele. <!-- anotação: alvo=#stage .sheet; lado=direita; ponto=1,0.4 -->
 

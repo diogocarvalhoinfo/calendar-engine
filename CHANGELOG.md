@@ -16,6 +16,7 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 
 ### Adicionado
 
+- **Cartões do README:** "Download" e "Abrir o site" no topo, como nos outros Engines.
 - **Cor própria e ordem pela folha:** o teal passa a ser a cor principal do Calendar. Na folha, uma imagem puxada além da borda do bloco vai para outro bloco do mesmo mês. O arrasto na folha e o da bandeja seguem o padrão dos blocos do painel: a imagem flutua sob o cursor, e o destino aparece antes de soltar.
 - **Bandeja em carrossel:** com mais de 4 imagens, uma fileira que desliza, com a metade da quinta imagem à vista e as setas sobre um degradê. As imagens da bandeja têm o tamanho dos blocos do mês.
 - **Textos e espaços:** os textos e as dicas seguem o Capture Engine ("imagem", "Aplicar", "Restaurar", "Remover"), e o painel segue uma escala de espaços. Uma opção que não se aplica fica apagada no lugar, sem mudar a posição do resto.
@@ -34,7 +35,7 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 ### Corrigido
 
 - **Folha parada:** ao pôr uma imagem ou mudar uma opção, a folha encolhia 2% e só voltava com o F5. O tamanho agora é calculado sem contar as barras de rolagem.
-- **Arrasto sem salto na folha:** a imagem arrastada já sai do tamanho do bloco, sem a miniatura de cantos arredondados que crescia ao soltar.
+- **Arrasto sem salto na folha:** a imagem arrastada já sai do tamanho do bloco, sem a miniatura de cantos arredondados que crescia ao soltar. Sobre outro bloco, ela toma o tamanho dele enquanto ainda está segura.
 - **Imagem do README:** janeiro mostrava um bloco preto no lugar da imagem de exemplo. A captura agora usa uma cópia opaca da imagem.
 - **Linha de corte no telefone:** a prévia encolhe a folha para cerca de 30%, e a linha tracejada sumia. Agora ela é desenhada em traços de 1,5 mm, com pelo menos 1 pixel na tela e por cima do calendário, e continua na impressão.
 - **Auditoria de 14 de dezembro de 2026:** as setas do carrossel perderam a sombra do ícone, e o CSS caiu de 269 para 229 problemas no stylelint. A imagem anotada do README foi gerada de novo. Os achados abertos estão no `AGENTS.md`, em "Pendentes".

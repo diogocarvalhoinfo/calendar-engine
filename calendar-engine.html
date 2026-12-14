@@ -602,10 +602,10 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
   transition: transform var(--duration-moderate-02) var(--ease-emphasized), opacity var(--duration-moderate-02) var(--ease-emphasized);
 }
 
-.drag-ghost.on-sheet { border-radius: 0; }
+.drag-ghost.on-sheet { border-radius: 0; transition: width var(--duration-moderate-02) var(--ease-emphasized), height var(--duration-moderate-02) var(--ease-emphasized); }
 
 .drag-ghost.settle {
-  transition: left var(--duration-moderate-02) var(--ease-emphasized), top var(--duration-moderate-02) var(--ease-emphasized), transform var(--duration-moderate-02) var(--ease-emphasized);
+  transition: left var(--duration-moderate-02) var(--ease-emphasized), top var(--duration-moderate-02) var(--ease-emphasized), width var(--duration-moderate-02) var(--ease-emphasized), height var(--duration-moderate-02) var(--ease-emphasized);
 }
 
 .tph.src-lifted { opacity: 0.35; }
@@ -2512,9 +2512,17 @@ html.dark .seg button[aria-pressed="true"] {
       const imgOf = new Map(cells.map((c) => [+c.dataset.block, c.querySelector('img')]));
       const fitOf = new Map(cells.map((c) => [+c.dataset.block, c.classList.contains('contain')]));
       const cellOf = new Map(cells.map((c) => [+c.dataset.block, c]));
-      let ghost = null, scale = 1, gdx = 0, gdy = 0, to = block;
+      let ghost = null, scale = 1, gdx = 0, gdy = 0, fx = 0.5, fy = 0.5, to = block;
       const outside = (e) => e.clientX < r.left - LIFT_MARGIN || e.clientX > r.right + LIFT_MARGIN || e.clientY < r.top - LIFT_MARGIN || e.clientY > r.bottom + LIFT_MARGIN;
       const paint = () => document.querySelectorAll('.banner[data-block="' + block + '"] img').forEach((n) => { if (n.src === im.src) applyPos(n, img); });
+      // the floating image takes the size of the block it would land in, so nothing grows or shrinks on the drop
+      const fitGhost = (e) => {
+        const d = cells.find((c) => c.classList.contains('ph')).getBoundingClientRect(), z = uiZoom();
+        ghost.style.width = d.width / z + 'px';
+        ghost.style.height = d.height / z + 'px';
+        gdx = fx * d.width; gdy = fy * d.height;
+        placeGhost(e.clientX, e.clientY);
+      };
       const placeGhost = (cx, cy) => { const z = uiZoom(); ghost.style.left = (cx - gdx) / z + 'px'; ghost.style.top = (cy - gdy) / z + 'px'; };
       // the order the blocks take if the image lands on block t (the same splice as moveBlock)
       const orderFor = (t) => {
@@ -2556,6 +2564,7 @@ html.dark .seg button[aria-pressed="true"] {
         const z = uiZoom();
         scale = 1; // the image keeps the size of its block from the start: no small copy that grows on the drop
         gdx = (sx - r.left) * scale; gdy = (sy - r.top) * scale;
+        fx = (sx - r.left) / r.width; fy = (sy - r.top) / r.height;
         ghost = el('div', 'drag-ghost on-sheet');
         ghost.style.width = r.width / z + 'px';
         ghost.style.height = r.height / z + 'px';
@@ -2582,7 +2591,7 @@ html.dark .seg button[aria-pressed="true"] {
         if (ghost) {
           placeGhost(e.clientX, e.clientY);
           const h = hit(e.clientX, e.clientY);
-          if (h != null && h !== to) { to = h; preview(to); }
+          if (h != null && h !== to) { to = h; preview(to); fitGhost(e); }
           return;
         }
         img.x = Math.round(Math.max(0, Math.min(100, ox - (e.clientX - sx) / r.width * 100)));
@@ -2600,7 +2609,8 @@ html.dark .seg button[aria-pressed="true"] {
         ghost.classList.add('settle');
         ghost.style.left = dest.left / z + 'px';
         ghost.style.top = dest.top / z + 'px';
-        ghost.style.transform = 'scale(' + dest.width / r.width + ',' + dest.height / r.height + ')';
+        ghost.style.width = dest.width / z + 'px';
+        ghost.style.height = dest.height / z + 'px';
         setTimeout(done, 240);
       };
       box.addEventListener('pointermove', move);
