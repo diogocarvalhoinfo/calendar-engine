@@ -4,15 +4,17 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-14
 
-Primeira versão em preparação. Um gerador de calendários para imprimir em A4, com uma ou duas folhas por página, imagens por mês e feriados, em um único arquivo HTML que abre no navegador.
+Primeira versão. Um gerador de calendários para imprimir em A4, com uma ou duas folhas por página, imagens por mês e feriados, em um único arquivo HTML que abre no navegador.
 
 O histórico de 6 a 11 de dezembro de 2026 foi reconstruído a partir das conversas no Antigravity, no Claude Code e no OpenCode, com a data de cada pedido. O nome, a estrutura e as regras dos Engines entraram em 12 de dezembro de 2026.
 
 Teste no navegador (`AGENTS.md`, seção 5): o "Exportar versão" foi testado com o Playwright, por `file://`, no Chromium, no Firefox e no WebKit, e por `http` no Chromium. A cópia sai igual ao Motor, fora os dois `TOKEN_*`, abre com as opções, as anotações e as imagens, e uma cópia da cópia mantém a configuração. A moldura passa nas 10 telas da verificação do repositório de referência.
 
 Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine. Cobriu o stylelint do modelo, o `validate.sh`, os ícones e os tokens. Cobriu também a exportação, o histórico do git e a estrutura do repositório. Os 14 achados estão no `AGENTS.md`, em "Pendentes", menos o F-0008 e o F-0014, já corrigidos. O F-0008 reescreveu o histórico local com a identidade do projeto, sem mudar as datas nem o conteúdo de nenhum commit. Não medidos: o contraste, o teclado e os leitores de tela.
+
+Teste da versão 1.0.0, em 14 de dezembro de 2026, no Chromium, no Firefox e no WebKit, por `file://` e por `http`. Os 6 cliques no logo mostram o "Exportar versão", e os 3 cliques o escondem. A cópia e a cópia da cópia saem iguais ao Motor, fora os dois `TOKEN_*`, e abrem com a opção mudada antes de exportar. O PDF tem páginas A4 em retrato e em paisagem: 12 com um mês por folha e 6 com dois. Nenhum erro na página.
 
 ### Adicionado
 
