@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Alterado
+
+- **Folha atual na barra:** a barra da prévia diz qual folha está à vista ("A4 · lado a lado · Folha 2 de 6") e muda ao rolar. A linha em cima de cada folha saiu, e a folha ganhou esse espaço. No telefone, cada folha mantém a linha dela.
+
 ## [1.2.0] - 2026-12-14
 
 A prévia ficou maior: as folhas saem da caixa e vão até a base do painel.

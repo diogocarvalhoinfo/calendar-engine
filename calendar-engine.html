@@ -1540,10 +1540,12 @@ html.dark .seg button[aria-pressed="true"] {
 /* the preview (D-0021): the bar in a box like the panel, the sheets loose on the background of the app. With the fit,
    a sheet goes down to the bottom of the panel, and the next one stays out of sight: the wheel turns one sheet at a time */
 .preview-bar { flex-shrink: 0; }
-.stage { flex: 1; overflow: auto; scrollbar-gutter: stable; padding: calc(var(--spacing) * 6) 0 0; display: flex; flex-direction: column; align-items: center; }
+.stage { flex: 1; overflow: auto; scrollbar-gutter: stable; padding: calc(var(--spacing) * 4) 0 0; display: flex; flex-direction: column; align-items: center; }
 
 .sheet-frame { flex: none; position: relative; }
 .sheet-label { position: absolute; top: calc(var(--spacing) * -4.5); left: 0; font-size: var(--text-micro); color: var(--color-muted-foreground); letter-spacing: 0.04em; text-transform: uppercase; }
+/* on a wide screen the bar says which sheet is in sight ("Folha 2 de 6"); stacked (phone), each sheet keeps its label */
+@media (width >= 56.3125rem) { .sheet-label { display: none; } }
 #app-footer { flex-shrink: 0; height: 58px; margin-top: calc(var(--spacing) * -14.5); display: flex; align-items: center; justify-content: center; font-size: var(--text-micro); font-weight: var(--font-weight-medium); color: var(--color-muted-foreground); letter-spacing: var(--tracking-footer); text-transform: uppercase; pointer-events: none; }
 
 /* ============================================================
@@ -2777,7 +2779,7 @@ html.dark .seg button[aria-pressed="true"] {
     });
     stage.replaceChildren(frag);
     const lay = state.per === 1 ? (state.ori === 'portrait' ? 'A4 retrato' : 'A4 paisagem') : (state.ori === 'portrait' ? 'A4 · empilhados' : 'A4 · lado a lado');
-    $('status').textContent = lay + ' · ' + list.length + (list.length === 1 ? ' folha' : ' folhas');
+    sheetLay = lay;
     layoutPreview();
     if (anchorK) {
       const first = anchorK.split(' ')[0];
@@ -2786,6 +2788,18 @@ html.dark .seg button[aria-pressed="true"] {
     }
     syncStatus();
     save();
+  }
+
+  // the bar: the layout and the sheet in sight ("A4 · lado a lado · Folha 2 de 6"); stacked, the number of sheets
+  let sheetLay = '';
+  function syncSheetInfo() {
+    const frames = stage.querySelectorAll('.sheet-frame'), n = frames.length;
+    let txt = n + (n === 1 ? ' folha' : ' folhas');
+    if (n > 1 && !matchMedia('(width <= 56.25rem)').matches) {
+      const pitch = frames[1].offsetTop - frames[0].offsetTop;
+      txt = 'Folha ' + (Math.max(0, Math.min(n - 1, Math.round(stage.scrollTop / pitch))) + 1) + ' de ' + n;
+    }
+    $('status').textContent = sheetLay + ' · ' + txt;
   }
 
   function layoutPreview() {
@@ -2811,6 +2825,7 @@ html.dark .seg button[aria-pressed="true"] {
       f.querySelector('.sheet').style.transform = 'scale(' + s + ')';
     });
     stage.style.alignItems = w * s > avail ? 'flex-start' : 'center';
+    syncSheetInfo();
   }
 
   /* ---------- sidebar ---------- */
@@ -3539,6 +3554,8 @@ html.dark .seg button[aria-pressed="true"] {
     new ResizeObserver(() => layoutPreview()).observe(stage);
     // one sheet per turn of the wheel. The CSS scroll snap held the sheet in Chrome and Edge: a normal turn (100 px)
     // went back to the same sheet. A trackpad sends many small turns: the next sheet waits for them to stop
+    let infoRaf = 0;
+    stage.addEventListener('scroll', () => { cancelAnimationFrame(infoRaf); infoRaf = requestAnimationFrame(syncSheetInfo); });
     let paging = 0;
     stage.addEventListener('wheel', (e) => {
       if (!stage.classList.contains('snap') || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
