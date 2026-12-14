@@ -31,6 +31,10 @@ Auditoria de 12 de dezembro de 2026, contra o capture-engine e o Workpad Engine.
 - **Restaurar padrão**, os temas claro e escuro e a moldura comum dos Engines, com o logo, o kit do aplicativo e o rodapé da família.
 - **Página no GitHub Pages** (`index.html`), que abre o arquivo no navegador.
 
+### Corrigido
+
+- **Ano coerente com o mês:** nas letras Clássico e Simples, o ano passa a ter o mesmo tamanho e o mesmo peso do nome do mês.
+
 ### Removido
 
 - **O primeiro gerador** (`gerador-calendario.html`), que ficou no histórico do git. O projeto tem só o arquivo principal, como os outros Engines. (F-0014)
