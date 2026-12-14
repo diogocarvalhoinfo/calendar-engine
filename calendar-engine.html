@@ -647,6 +647,7 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 }
 
 .mchip {
+  position: relative;
   height: 26px;
   padding: 0;
   border: 0;
@@ -660,18 +661,57 @@ html.dark .sidebar .seg button[aria-pressed="true"] {
 
 .mchip:hover { color: var(--color-foreground); }
 
+/* a month in the calendar: tinted, with a round check in the corner. The check is one vector shape (a mask), so it
+   stays round when the panel shrinks; a 10px circle drawn with border-radius fell between pixels and looked oval */
 .mchip.on {
-  background: var(--color-chip);
-  box-shadow: none;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 45%, transparent);
   color: var(--color-foreground);
   font-weight: var(--font-weight-medium);
 }
 
-.mchip.act {
+.mchip.on::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 13px;
+  height: 13px;
+  background: var(--color-primary-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM6.6 12.6l3.6 3.6l7.4-7.6l-1.6-1.5l-5.8 6l-2-2z'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* the open month (the images below): an outline, so it still shows the check */
+.mchip.act { outline: 2px solid var(--color-primary-text); outline-offset: 1px; }
+
+.mchip.deny { animation: deny 0.3s ease; }
+
+@keyframes deny {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) { .mchip.deny { animation: none; } }
+
+/* months marked in other years: a count beside the year arrow, on the inner side (the panel edge would cut it) */
+.nav-btn[data-n]::after {
+  content: attr(data-n);
+  position: absolute;
+  top: 7px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 7px;
   background: var(--color-primary);
   color: var(--color-primary-foreground);
-  font-weight: var(--font-weight-medium);
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 14px;
+  text-align: center;
 }
+
+#yPrev[data-n]::after { left: 100%; }
+#yNext[data-n]::after { right: 100%; }
 
 .stepper {
   display: flex;
@@ -3078,7 +3118,8 @@ html.dark .seg button[aria-pressed="true"] {
     });
   }
 
-  /* Meses: the twelve months of a year; a click puts a month in the calendar and opens it, a second click takes it out */
+  /* Meses: the twelve months of a year; one click always puts a month in the calendar or takes it out. A month put in
+     opens below; another month opens by the arrows below or a click on its sheet */
   let viewYear = ymParse(state.imgMonth).y;
   function addMonth(k) {
     if (!state.months.includes(k)) { state.months.push(k); state.months.sort(); }
@@ -3086,13 +3127,15 @@ html.dark .seg button[aria-pressed="true"] {
   function monthClick(k) {
     if (picked) { if (!state.months.includes(k)) addMonth(k); placePicked(k, null); return; }
     if (!state.months.includes(k)) { addMonth(k); state.imgMonth = k; }
-    else if (state.imgMode === 'all' || state.imgMonth === k) {
-      if (state.months.length > 1) {
-        const at = state.months.indexOf(k);
-        state.months.splice(at, 1);
-        if (state.imgMonth === k) state.imgMonth = state.months[Math.min(at, state.months.length - 1)];
-      }
-    } else state.imgMonth = k;
+    else if (state.months.length === 1) {   // the calendar keeps at least one month
+      const b = document.querySelector('.mchip[data-k="' + k + '"]');
+      if (b) { b.classList.remove('deny'); void b.offsetWidth; b.classList.add('deny'); }
+      return;
+    } else {
+      const at = state.months.indexOf(k);
+      state.months.splice(at, 1);
+      if (state.imgMonth === k) state.imgMonth = state.months[Math.min(at, state.months.length - 1)];
+    }
     state.imgBlock = 0;
     syncControls(); render();
   }
@@ -3121,12 +3164,20 @@ html.dark .seg button[aria-pressed="true"] {
       b.dataset.k = k;
       b.setAttribute('aria-pressed', String(on));
       const mn = MONTHS[m].toLowerCase() + ' de ' + viewYear;
-      b.title = !on ? 'Incluir ' + mn : (act || state.imgMode === 'all') ? 'Remover ' + mn + ' do calendário' : 'Abrir ' + mn;
+      b.title = !on ? 'Incluir ' + mn : state.months.length === 1 ? 'O calendário precisa de pelo menos um mês' : 'Remover ' + mn + ' do calendário';
       b.setAttribute('aria-label', MONTHS[m] + ' de ' + viewYear + (on ? ', no calendário' : ''));
       b.addEventListener('click', () => monthClick(k));
       g.appendChild(b);
     }
     $('yName').textContent = viewYear;
+    const before = state.months.filter((k) => ymParse(k).y < viewYear).length, after = state.months.filter((k) => ymParse(k).y > viewYear).length;
+    const count = (btn, n, label) => {
+      if (n) btn.dataset.n = n; else delete btn.dataset.n;
+      btn.title = label + (n ? ' · ' + n + (n === 1 ? ' mês marcado' : ' meses marcados') : '');
+      btn.setAttribute('aria-label', btn.title);
+    };
+    count($('yPrev'), before, 'Ano anterior');
+    count($('yNext'), after, 'Próximo ano');
     $('mCount').textContent = state.months.length + (state.months.length === 1 ? ' mês' : ' meses');
   }
 

@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Alterado
+
+- **Meses mais claros:** um clique sempre marca ou desmarca o mês; antes, o mesmo clique marcava, abria ou tirava, conforme o estado. O mês marcado tem fundo verde-água e um check redondo no canto, e o mês aberto, um contorno. A seta do ano mostra quantos meses estão marcados em outros anos, e o último mês treme em vez de sair.
+
 ## [1.0.0] - 2026-12-14
 
 Primeira versão. Um gerador de calendários para imprimir em A4, com uma ou duas folhas por página, imagens por mês e feriados, em um único arquivo HTML que abre no navegador.

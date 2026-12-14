@@ -74,7 +74,7 @@ HTML, CSS e JavaScript em um único arquivo, o `calendar-engine.html`, sem bibli
 
 1. Abra o `calendar-engine.html` com um clique duplo: ele abre no navegador.
 2. Em **Imagens**, clique em "Adicionar" e escolha as imagens, quantas quiser. Elas ficam soltas na bandeja.
-3. Em **Meses**, clique nos meses do calendário, de qualquer ano. Um clique abre o mês.
+3. Em **Meses**, clique nos meses do calendário, de qualquer ano. Um clique marca o mês, e outro o desmarca.
 4. Arraste uma imagem da bandeja para o mês aberto, ou clique na imagem e depois no bloco. Um mês leva até 4 imagens.
 5. Clique em **Imprimir**. Na janela de impressão, escolha o papel A4, as margens "Nenhuma", a escala de 100% e ligue os gráficos de segundo plano. Para ter o arquivo, escolha "Salvar como PDF".
 
@@ -92,7 +92,8 @@ O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes e 
 
 ### Meses
 
-- **A grade:** os 12 meses do ano, com as setas para trocar de ano. Um clique em um mês fora do calendário põe o mês e o abre. Um clique em um mês do calendário o abre, e um segundo clique o remove.
+- **A grade:** os 12 meses do ano. Um clique marca o mês, com um check no canto, e outro o desmarca. O mês aberto tem um contorno; para abrir outro, use as setas de baixo ou a folha na prévia.
+- **Outros anos:** a seta do ano mostra quantos meses estão marcados nos outros anos.
 - **O mês aberto:** as setas ao lado do nome passam para o mês anterior ou o seguinte do calendário.
 - **Os blocos:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ remove a imagem, e o arrasto muda a ordem, com as outras miniaturas deslizando para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
 - **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado; a altura da faixa das imagens (P, M ou G); o zoom da imagem escolhida; e "Preencher" ou "Imagem inteira". Na folha, um arrasto curto dentro de uma imagem muda o enquadramento. Puxada além da borda, a imagem flutua sob o cursor, e as outras deslizam para abrir o lugar onde ela vai cair, no mesmo mês. A imagem arrastada da bandeja também flutua e aparece no bloco antes de ser solta.
