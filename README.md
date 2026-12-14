@@ -82,7 +82,7 @@ As escolhas ficam guardadas no navegador, e o calendário abre como ficou.
 
 ## 6. Usar o gerador
 
-O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes e Imprimir.
+O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes (Imagem, Folha e Estilo) e Imprimir.
 
 ### Imagens
 
@@ -96,8 +96,9 @@ O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes e 
 - **Outros anos:** a seta do ano mostra quantos meses estão marcados nos outros anos.
 - **O mês aberto:** as setas ao lado do nome passam para o mês anterior ou o seguinte do calendário.
 - **Os blocos:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ remove a imagem, e o arrasto muda a ordem, com as outras miniaturas deslizando para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
-- **Arranjo, altura e zoom:** o mosaico, os 4 blocos ou lado a lado; a altura da faixa das imagens (P, M ou G); o zoom da imagem escolhida; e "Preencher" ou "Imagem inteira". Na folha, um arrasto curto dentro de uma imagem muda o enquadramento. Puxada além da borda, a imagem flutua sob o cursor, e as outras deslizam para abrir o lugar onde ela vai cair, no mesmo mês. A imagem arrastada da bandeja também flutua e aparece no bloco antes de ser solta.
-- **Mesma imagem em todos os meses:** os blocos passam a valer para o calendário inteiro.
+- **Na folha:** um arrasto curto dentro de uma imagem muda o enquadramento. Puxada além da borda, a imagem flutua e as outras abrem o lugar onde ela vai cair, no mesmo mês.
+
+O botão **Imagem**, em Ajustes, abre a vista das imagens. Ela tem a arrumação (mosaico, 4 blocos ou lado a lado), a altura da faixa e a mesma imagem em todos os meses. Para a imagem escolhida, tem o encaixe e o zoom.
 
 <details>
 <summary>Folha, Estilo, dias, prévia e barra do topo</summary>
@@ -245,7 +246,7 @@ calendar-engine.html
 ├── <body>
 │   ├── tema              → liga o tema escuro antes da primeira pintura
 │   ├── Barra do topo     → logo, nome, restaurar e tema
-│   ├── Painel            → Imagens, Meses, Ajustes (Folha e Estilo) e Imprimir
+│   ├── Painel            → Imagens, Meses, Ajustes e Imprimir
 │   ├── Prévia            → as folhas A4
 │   ├── Rodapé            → o texto do rodapé
 │   └── Janela do dia     → o texto e o fundo de um dia

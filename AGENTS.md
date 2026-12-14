@@ -148,7 +148,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0006:** as versões seguem o SemVer, e o changelog, o Keep a Changelog 1.1.0, como nos outros Engines. A primeira versão ainda não foi fechada. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0007:** a licença é a MIT, como nos outros Engines. O repositório fica local até o dono decidir publicar. Origem: o dono, em 12 de dezembro de 2026 ("Tudo local por enquanto").
 - **D-0008:** o "Exportar versão" fica no modo administrador, como no Workpad Engine. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, e 3 cliques em 1 segundo para escondê-lo. A cópia exportada abre com o botão escondido. Origem: o dono, em 12 de dezembro de 2026 ("Fica ao clicar 6x no logo").
-- **D-0009:** o painel é uma coluna única, na ordem da tarefa, como no capture-engine: Imagens, Meses, Ajustes (Folha e Estilo) e Imprimir. O Imprimir e o status só aparecem no painel inicial. Os espaços seguem uma escala: 24 entre seções e 20 entre grupos. Há 12 de um título ao conteúdo e entre fileiras, e 8 entre peças. A escala vale só para o Calendar, porque o dono a recusou no Workpad Engine. Origem: o dono, em 12 de dezembro de 2026.
+- **D-0009:** o painel é uma coluna única, na ordem da tarefa, como no capture-engine: Imagens, Meses, Ajustes (Imagem, Folha e Estilo) e Imprimir. O Imprimir e o status só aparecem no painel inicial. Os espaços seguem uma escala: 24 entre seções e 20 entre grupos. Há 12 de um título ao conteúdo e entre fileiras, e 8 entre peças. A escala vale só para o Calendar, porque o dono a recusou no Workpad Engine. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0010:** as cores do título e do fundo dos feriados são as dos Engines, em uma grade de 9 colunas, com "Outra cor" no fim. As letras são três: Manuscrito, Clássico e Simples. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0011:** os feriados regionais entram por uma lista personalizada, um por linha (`dia/mês/ano - nome`, ou sem o ano para repetir todo ano), e não por uma lista de municípios. Origem: o dono, em 12 de dezembro de 2026.
 - **D-0012:** os meses do calendário se escolhem livremente, em qualquer ano, e as imagens ficam soltas em uma bandeja, de onde vão para um mês. Origem: o dono, em 12 de dezembro de 2026.
@@ -158,6 +158,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0016:** as dicas seguem o capture-engine: curtas, no infinitivo, sem ponto final, com o detalhe entre parênteses ("Aumentar zoom", "Próximo mês"). Uma opção que não se aplica mantém o rótulo no padrão e só apaga os controles, e o rótulo já diz quando ela vale ("Clarear sob o título", "Com 2 por folha"). Origem: o dono, em 13 de dezembro de 2026.
 - **D-0017:** a cor principal do Calendar é o teal `#0f766e`, que o distingue do capture-engine e passa no contraste com o texto branco (5,5). No tema escuro, os textos pequenos usam `#2dd4bf`. Na folha, um arrasto curto enquadra a imagem, e um arrasto além da borda leva a imagem a outro bloco do mesmo mês. Origem: o dono, em 13 de dezembro de 2026.
 - **D-0018:** a prévia é um bloco só: a barra de cima e a área das folhas têm a cor do painel, sem faixa de outra cor. As folhas brancas se separam do bloco por um contorno fino e pela sombra. Origem: o dono, em 14 de dezembro de 2026.
+- **D-0019:** o painel não encolhe e rola quando não cabe. Ele tem os tamanhos do capture-engine: 12 px nos títulos e nas opções, ícones de 14 px e 16 px no Imprimir. Para caber em um notebook (1536 × 777), as opções das imagens ficam na vista Imagem, aberta pelo Ajustes, ao lado de Folha e Estilo. Origem: o dono, em 14 de dezembro de 2026.
 
 ## 7. Pendentes
 
@@ -183,7 +184,7 @@ Os achados da auditoria de 14 de dezembro de 2026, feita com o prompt de auditor
 - **F-0015** (`Baixo`, corrigido): o `AGENTS.md` não declarava as opções de `padroes/` no formato pedido, e não declarava a cor de sucesso. O `medir/auditar.py` apontava os 5 conceitos.
 - **F-0016** (`Baixo`, corrigido): o ícone das setas do carrossel tinha um `drop-shadow`, um brilho que o `regras/visual.md` proíbe.
 - **F-0017** (`Baixo`, corrigido): a imagem anotada do README estava desatualizada em 68 pixels depois das mudanças de cor e de letras.
-- **F-0018** (`Médio`): em uma tela de notebook a 150% (1280 × 633), o painel encolhe até 70% e ainda rola. Os rótulos de 12 px ficam com cerca de 8 px, e Folha e Estilo só aparecem rolando o painel. A 125% (1536 × 777), o painel fica a 75% e cabe. Reproduzido no Chromium, no Chrome, no Edge, no Firefox e no WebKit.
+- **F-0018** (`Médio`, corrigido pela D-0019): em uma tela de notebook a 150% (1280 × 633), o painel encolhe até 70% e ainda rola. Os rótulos de 12 px ficam com cerca de 8 px, e Folha e Estilo só aparecem rolando o painel. A 125% (1536 × 777), o painel fica a 75% e cabe. Reproduzido no Chromium, no Chrome, no Edge, no Firefox e no WebKit.
 - **F-0019** (`Baixo`): o "Clarear sob o título" pinta um degradê sobre a imagem da folha. O `regras/visual.md` só aceita o degradê no logo ou onde ele informa, e nenhuma decisão `D-` registra essa exceção.
 
 ## 8. IDs
