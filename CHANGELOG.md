@@ -8,7 +8,8 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Corrigido
 
-- **"×" da bandeja só com o mouse em cima:** depois de clicar em uma imagem da bandeja, o "×" de remover ficava à vista. Agora ele aparece só com o mouse sobre a imagem ou ao chegar nela pelo teclado. Na tela de toque, continua à vista, como o "×" das imagens da folha.
+- **"×" das miniaturas só com o mouse em cima:** na bandeja, depois de um clique, o "×" de remover ficava à vista; nos blocos do mês, ele estava sempre à vista. Agora os dois aparecem só com o mouse sobre a imagem ou ao chegar nela pelo teclado. Na tela de toque, continuam à vista, como o "×" das imagens da folha.
+- **Um só "×" nas miniaturas:** o "×" dos blocos do mês era menor, ficava dentro da imagem e tinha um anel branco. Agora é igual ao da bandeja: uma bolinha escura no canto, metade para fora.
 
 ## [1.4.0] - 2026-12-15
 

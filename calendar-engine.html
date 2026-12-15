@@ -1391,24 +1391,29 @@ html.dark .seg button[aria-pressed="true"] {
   pointer-events: none;
 }
 
+/* the same x as the tray (.tph-x): a dark dot on the corner, half outside the block */
 .bthumb-x {
   position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 17px;
-  height: 17px;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 0;
   border-radius: var(--radius-full);
-  background: rgb(0 0 0 / 60%);
+  background: rgb(0 0 0 / 70%);
   color: var(--color-white);
   cursor: pointer;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 45%);
 }
 
-.bthumb-x:hover { background: rgb(0 0 0 / 82%); }
+/* as the x of the sheet images: with a mouse it shows only over the block, or with the keyboard focus;
+   on a touch screen it stays in sight */
+@media (hover: hover) {
+  .bthumb-x { opacity: 0; transition: opacity var(--duration-fast-02) var(--ease-out); }
+  .bslot:hover .bthumb-x, .bthumb-x:focus-visible, .bthumb:focus-visible + .bthumb-x { opacity: 1; }
+}
 
 .bthumb-x svg {
   width: 9px;
