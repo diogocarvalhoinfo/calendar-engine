@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Alterado
 
+- **Botão de ajustar à janela:** o ícone passa a ser uma folha com setas para cima e para baixo, como o "ajustar à página" do leitor de PDF do Chrome. As duas setas para fora pareciam tela cheia. O botão fica destacado enquanto a folha está ajustada, e o Ctrl+0 ajusta de novo.
 - **Folha atual na barra:** a barra da prévia diz qual folha está à vista ("A4 · lado a lado · Folha 2 de 6") e muda ao rolar. A linha em cima de cada folha saiu, e a folha ganhou esse espaço. No telefone, cada folha mantém a linha dela.
 
 ## [1.2.0] - 2026-12-14
