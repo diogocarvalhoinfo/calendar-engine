@@ -8,7 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Adicionado
 
-- **Zoom na própria imagem:** com o mouse sobre uma imagem da folha aparece o controle de zoom do capture-engine: lupa −, a porcentagem e lupa +. Um clique na porcentagem volta a 100%. No telefone, o controle aparece na imagem tocada. Antes, o zoom ficava só em Ajustes, longe da imagem. (D-0027)
+- **Zoom na própria imagem:** com o mouse sobre uma imagem da folha aparece o controle de zoom do capture-engine: lupa −, a porcentagem e lupa +. Um clique na porcentagem volta a 100%. No telefone, o controle aparece na imagem tocada. Antes, o zoom ficava só em Ajustes, longe da imagem. O "×" da imagem ganhou a mesma caixa escura do zoom, com a mesma altura. (D-0027)
 - **Menu do clique direito na imagem:** aumentar e diminuir o zoom, imagem inteira ou preencher o bloco, trocar a imagem e remover. (D-0027)
 
 ### Corrigido

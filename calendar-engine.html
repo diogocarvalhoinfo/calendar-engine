@@ -1639,8 +1639,11 @@ html.dark .seg button[aria-pressed="true"] {
 .banner.drop { box-shadow: inset 0 0 0 2px var(--color-primary); }
 .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .banner.contain img { object-fit: contain; }
-.banner-x { position: absolute; top: calc(var(--u) * 0.9); right: calc(var(--u) * 0.9); width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); transition: background var(--duration-fast-02) var(--ease-out); }
-.banner-x:hover { background: rgb(0 0 0 / 78%); }
+/* the × and the zoom of a sheet image: dark boxes with rounded corners, as in the image viewer of the capture-engine,
+   both 22 px high, so the two read as one set of controls */
+.banner { container-type: inline-size; }
+.banner-x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; box-sizing: border-box; display: grid; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 10%); border-radius: var(--radius-md); background: rgb(25 25 25 / 70%); color: var(--color-white); cursor: pointer; box-shadow: 0 2px 8px rgb(0 0 0 / 15%); transition: background var(--duration-fast-02) var(--ease-out); }
+.banner-x:hover { background: rgb(25 25 25 / 85%); }
 /* the × of an image on the sheet shows under the mouse (or the keyboard), so the preview looks like the paper;
    on a touch screen, with no mouse to pass over the image, it stays */
 @media (hover: hover) {
@@ -1652,19 +1655,20 @@ html.dark .seg button[aria-pressed="true"] {
   .banner-x, .banner-zoom { opacity: 0; pointer-events: none; transition: opacity var(--duration-fast-02) var(--ease-out); }
   .banner.sel .banner-x, .banner.sel .banner-zoom { opacity: 1; pointer-events: auto; }
 }
-/* Zoom of a sheet image, the control of the image viewer of the capture-engine (zoom out, the level, which goes back to
-   100% on a click, and zoom in) drawn at the size and in the style of the ×: the same height, dark fill and light edge,
-   and it grows and shrinks with the sheet as the × does. It shows when the × shows. */
-.banner-zoom { position: absolute; left: 50%; bottom: calc(var(--u) * 0.9); transform: translateX(-50%); height: calc(var(--u) * 3.6); display: flex; align-items: center; padding: 0 calc(var(--u) * 0.3); border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); cursor: default; }
-.banner-zoom button { width: calc(var(--u) * 3.2); height: calc(var(--u) * 3.2); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-white); font-family: var(--font-sans); cursor: pointer; }
-.banner-zoom button svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Zoom of a sheet image: zoom out, the level (a click goes back to 100%) and zoom in, at the bottom centre, in the same
+   box as the ×. It shows when the × shows; a narrow image keeps only the two buttons. */
+.banner-zoom { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); height: 22px; box-sizing: border-box; display: flex; align-items: center; gap: 1px; padding: 1px 2px; background: rgb(25 25 25 / 70%); border: 1px solid rgb(255 255 255 / 10%); border-radius: var(--radius-md); box-shadow: 0 2px 8px rgb(0 0 0 / 15%); cursor: default; }
+.banner-zoom button { width: 18px; height: 18px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-white); font-family: var(--font-sans); cursor: pointer; }
+.banner-zoom button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .banner-zoom button:disabled { opacity: 0.4; cursor: default; }
-.banner-zoom .zl { width: auto; min-width: calc(var(--u) * 5.4); padding: 0 calc(var(--u) * 0.5); font-size: calc(var(--u) * 1.45); font-weight: var(--font-weight-semibold); }
-.banner-zoom button:not(:disabled):hover { background: rgb(255 255 255 / 15%); }
+.banner-zoom .zl { width: auto; min-width: 34px; padding: 0 4px; font-size: 10px; font-weight: var(--font-weight-semibold); }
+.banner-zoom button:not(:disabled):hover { background: rgb(255 255 255 / 12%); }
 @media (hover: hover) {
   .banner-zoom { opacity: 0; transition: opacity var(--duration-fast-02) var(--ease-out); }
   .banner:hover .banner-zoom, .banner-zoom:focus-within { opacity: 1; }
 }
+@container (max-width: 130px) { .banner-zoom .zl { display: none; } }
+@container (max-width: 70px) { .banner-zoom { display: none; } }
 /* right click on a sheet image: the image actions in one menu (zoom, whole image or fill, replace, remove) */
 .img-menu { position: fixed; z-index: var(--z-modal); min-width: 200px; padding: 4px; background: var(--color-card); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal); }
 .img-menu button { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-foreground); font: inherit; font-size: var(--text-xs); text-align: left; cursor: pointer; }
@@ -1673,7 +1677,7 @@ html.dark .seg button[aria-pressed="true"] {
 .img-menu button span { color: var(--color-muted-foreground); }
 .img-menu button.danger { color: #dc2626; }
 .img-menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--color-border); }
-.banner-x svg { width: 62%; height: 62%; }
+.banner-x svg { width: 12px; height: 12px; }
 .banner-fade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(255 255 255 / calc(var(--fade) * 100%)) 0%, rgb(255 255 255 / 0%) 52%); }
 .banner-group.scrim .banner-fade { background: linear-gradient(to top, rgb(0 0 0 / calc(var(--fade) * 100%)) 0%, rgb(0 0 0 / 0%) 52%); }
 
@@ -2531,7 +2535,7 @@ html.dark .seg button[aria-pressed="true"] {
         x.type = 'button';
         x.title = 'Remover imagem';
         x.setAttribute('aria-label', 'Remover imagem');
-        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
         x.addEventListener('pointerdown', (ev) => ev.stopPropagation());
         x.addEventListener('click', (ev) => { ev.stopPropagation(); removeImage(state.imgMode === 'all' ? 'all' : mk, i); });
         box.appendChild(x);
