@@ -6,9 +6,15 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Adicionado
+
+- **Zoom na própria imagem:** com o mouse sobre uma imagem da folha aparece o controle de zoom do capture-engine: lupa −, a porcentagem e lupa +. Um clique na porcentagem volta a 100%. No telefone, o controle aparece na imagem tocada. Antes, o zoom ficava só em Ajustes, longe da imagem. (D-0027)
+- **Menu do clique direito na imagem:** aumentar e diminuir o zoom, imagem inteira ou preencher o bloco, trocar a imagem e remover. (D-0027)
+
 ### Corrigido
 
 - **"×" das miniaturas só com o mouse em cima:** na bandeja, depois de um clique, o "×" de remover ficava à vista; nos blocos do mês, ele estava sempre à vista. Agora os dois aparecem só com o mouse sobre a imagem ou ao chegar nela pelo teclado. Na tela de toque, continuam à vista, como o "×" das imagens da folha.
+- **"×" das imagens da folha no telefone:** o "×" ficava sempre à vista em todas as imagens. Agora aparece só na imagem tocada, e some ao tocar fora dela. Um "×" escondido não pode ser tocado, para não apagar uma imagem sem querer.
 - **Um só "×" nas miniaturas:** o "×" dos blocos do mês era menor, ficava dentro da imagem e tinha um anel branco. Agora é igual ao da bandeja: uma bolinha escura no canto, metade para fora.
 
 ## [1.4.0] - 2026-12-15
