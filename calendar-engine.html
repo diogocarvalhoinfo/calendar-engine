@@ -1538,8 +1538,7 @@ html.dark .seg button[aria-pressed="true"] {
 .zoom { display: flex; align-items: center; gap: calc(var(--spacing) * 1); }
 .zoom output { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
 /* "Ajustar à janela": a sheet that fills the height (as "ajustar à página" in the PDF viewer of Chrome), not the two
-   arrows out of the corners, which say full screen. Lit while the sheet is fitted, plain after − or + */
-#zoomFit[aria-pressed="true"] { color: var(--color-primary-text); background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
+   arrows out of the corners, which say full screen. A plain icon, as − and + (a lit button broke the pattern) */
 /* the preview (D-0021): the bar in a box like the panel, the sheets loose on the background of the app. With the fit,
    a sheet goes down to the bottom of the panel, and the next one stays out of sight: the wheel turns one sheet at a time */
 .preview-bar { flex-shrink: 0; }
@@ -1895,7 +1894,7 @@ html.dark .seg button[aria-pressed="true"] {
           <button class="btn-icon" type="button" id="zoomOut" title="Reduzir zoom" aria-label="Reduzir zoom"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
           <output id="zoomVal"></output>
           <button class="btn-icon" type="button" id="zoomIn" title="Aumentar zoom" aria-label="Aumentar zoom"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button>
-          <button class="btn-icon" type="button" id="zoomFit" title="Ajustar à janela (Ctrl+0)" aria-label="Ajustar à janela (Ctrl+0)" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"></rect><path d="M12 7.5v9M10 9.5l2-2 2 2M10 14.5l2 2 2-2"></path></svg></button>
+          <button class="btn-icon" type="button" id="zoomFit" title="Ajustar à janela (Ctrl+0)" aria-label="Ajustar à janela (Ctrl+0)"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"></rect><path d="M12 7.5v9M10 9.5l2-2 2 2M10 14.5l2 2 2-2"></path></svg></button>
         </div>
       </div>
       <div class="stage" id="stage"></div>
@@ -2829,7 +2828,6 @@ html.dark .seg button[aria-pressed="true"] {
     });
     stage.style.alignItems = w * s > avail ? 'flex-start' : 'center';
     syncSheetInfo();
-    $('zoomFit').setAttribute('aria-pressed', String(zoom == null));
   }
 
   /* ---------- sidebar ---------- */
