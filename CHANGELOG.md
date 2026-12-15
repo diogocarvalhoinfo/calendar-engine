@@ -10,6 +10,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 - **Sem zoom no toque duplo do telefone:** dois toques seguidos ampliavam a página, e no capture-engine isso não acontece. Agora a página não amplia nem com o toque duplo nem com a pinça, e a rolagem continua. (D-0029)
 - **Área de clique maior no "×" e no zoom da imagem:** como no capture-engine, o "×" aceita o clique até 10 px em volta do desenho. As lupas do zoom têm 28 px de altura de clique, e o desenho não mudou.
+- **Imagem do README:** a imagem de exemplo aparecia encolhida no canto do bloco. O gerador da imagem fixava o tamanho da imagem pelo tamanho na tela, e a prévia mostra a folha reduzida.
 
 ## [1.5.0] - 2026-12-15
 
