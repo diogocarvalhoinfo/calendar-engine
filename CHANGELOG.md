@@ -6,10 +6,20 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-15
+
+A imagem da folha ganhou zoom e um menu próprio, e os "×" ficaram iguais e só aparecem quando é preciso.
+
+Teste da versão 1.5.0, em 15 de dezembro de 2026, no Chromium, no Firefox e no WebKit, por `file://` e por `http`. Os 6 cliques no logo mostram o "Exportar versão", e os 3 cliques o escondem. A cópia e a cópia da cópia saem iguais ao Motor, fora os dois `TOKEN_*`, e abrem com a opção mudada antes de exportar. O zoom, o menu do clique direito e o Shift + clique direito funcionam nos três navegadores, e no telefone os controles aparecem só na imagem tocada. O PDF tem páginas A4 em retrato e em paisagem: 12 com um mês por folha e 6 com dois. Nenhum erro na página.
+
 ### Adicionado
 
 - **Zoom na própria imagem:** com o mouse sobre uma imagem da folha aparece o controle de zoom do capture-engine: lupa −, a porcentagem e lupa +. Um clique na porcentagem volta a 100%. No telefone, o controle aparece na imagem tocada. Antes, o zoom ficava só em Ajustes, longe da imagem. O "×" da imagem ficou vermelho, como o remover das miniaturas do capture-engine, com 20 px. (D-0027)
 - **Menu do clique direito na imagem:** aumentar e diminuir o zoom, imagem inteira ou preencher o bloco, trocar a imagem e remover. (D-0027)
+
+### Alterado
+
+- **Clique direito como no capture-engine:** o menu do navegador só abre com Shift + clique direito, ou em um campo de digitar. No resto do app, o clique direito não abre nada, e sobre uma imagem da folha abre o menu da imagem. O Recarregar e o Voltar do menu do navegador fechavam o trabalho sem aviso. (D-0028)
 
 ### Corrigido
 
