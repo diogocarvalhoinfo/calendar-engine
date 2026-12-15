@@ -6,6 +6,12 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-15
+
+A imagem de exemplo virou um desenho leve em linhas, o painel diz "Pronto", e o texto da tela não se seleciona mais ao arrastar no telefone.
+
+Teste da versão 1.4.0, em 15 de dezembro de 2026, no Chromium, no Firefox e no WebKit, por `file://` e por `http`. Os 6 cliques no logo mostram o "Exportar versão", e os 3 cliques o escondem. A cópia e a cópia da cópia saem iguais ao Motor, fora os dois `TOKEN_*`, e abrem com a opção mudada antes de exportar. A imagem de exemplo carrega nos 12 meses nos três navegadores. O PDF tem páginas A4 em retrato e em paisagem: 12 com um mês por folha e 6 com dois. Nenhum erro na página.
+
 ### Alterado
 
 - **Sem seleção de texto ao arrastar no telefone:** no iPhone, segurar uma imagem para arrastar selecionava o texto da tela. O texto da interface não se seleciona mais, e os campos de digitar continuam selecionáveis, como no capture-engine. (D-0024)
