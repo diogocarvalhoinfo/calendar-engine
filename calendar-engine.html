@@ -1652,21 +1652,19 @@ html.dark .seg button[aria-pressed="true"] {
   .banner-x, .banner-zoom { opacity: 0; pointer-events: none; transition: opacity var(--duration-fast-02) var(--ease-out); }
   .banner.sel .banner-x, .banner.sel .banner-zoom { opacity: 1; pointer-events: auto; }
 }
-/* Zoom of a sheet image, the same control as the image viewer of the capture-engine: zoom out, the level (a click
-   goes back to 100%) and zoom in, in a dark box at the bottom centre. It shows when the × shows. */
-.banner { container-type: inline-size; }
-.banner-zoom { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: rgb(25 25 25 / 70%); border: 1px solid rgb(255 255 255 / 10%); border-radius: var(--radius-lg); box-shadow: 0 4px 12px rgb(0 0 0 / 15%); cursor: default; }
-.banner-zoom button { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-white); font-family: var(--font-sans); cursor: pointer; }
-.banner-zoom button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Zoom of a sheet image, the control of the image viewer of the capture-engine (zoom out, the level, which goes back to
+   100% on a click, and zoom in) drawn at the size and in the style of the ×: the same height, dark fill and light edge,
+   and it grows and shrinks with the sheet as the × does. It shows when the × shows. */
+.banner-zoom { position: absolute; left: 50%; bottom: calc(var(--u) * 0.9); transform: translateX(-50%); height: calc(var(--u) * 3.6); display: flex; align-items: center; padding: 0 calc(var(--u) * 0.3); border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); cursor: default; }
+.banner-zoom button { width: calc(var(--u) * 3.2); height: calc(var(--u) * 3.2); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-white); font-family: var(--font-sans); cursor: pointer; }
+.banner-zoom button svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .banner-zoom button:disabled { opacity: 0.4; cursor: default; }
-.banner-zoom .zl { min-width: 56px; padding: 0 8px; font-size: var(--text-xs); font-weight: var(--font-weight-semibold); }
-.banner-zoom button:not(:disabled):hover { background: rgb(255 255 255 / 12%); }
+.banner-zoom .zl { width: auto; min-width: calc(var(--u) * 5.4); padding: 0 calc(var(--u) * 0.5); font-size: calc(var(--u) * 1.45); font-weight: var(--font-weight-semibold); }
+.banner-zoom button:not(:disabled):hover { background: rgb(255 255 255 / 15%); }
 @media (hover: hover) {
   .banner-zoom { opacity: 0; transition: opacity var(--duration-fast-02) var(--ease-out); }
   .banner:hover .banner-zoom, .banner-zoom:focus-within { opacity: 1; }
 }
-@container (max-width: 190px) { .banner-zoom .zl { display: none; } }
-@container (max-width: 110px) { .banner-zoom { display: none; } }
 /* right click on a sheet image: the image actions in one menu (zoom, whole image or fill, replace, remove) */
 .img-menu { position: fixed; z-index: var(--z-modal); min-width: 200px; padding: 4px; background: var(--color-card); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal); }
 .img-menu button { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-foreground); font: inherit; font-size: var(--text-xs); text-align: left; cursor: pointer; }
