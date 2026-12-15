@@ -2666,6 +2666,13 @@ html.dark .seg button[aria-pressed="true"] {
     });
   }
   document.addEventListener('pointerdown', (e) => { if (imgMenu && !imgMenu.contains(e.target)) closeImgMenu(); }, true);
+  // The right click, as in the capture-engine (D-0217 there): with Shift, the menu of the browser, anywhere and before the
+  // menu of the image; in a field, the menu of the browser (to paste); elsewhere, the menu of the image or nothing (D-0028)
+  addEventListener('contextmenu', (e) => { if (e.shiftKey) e.stopImmediatePropagation(); }, true);
+  addEventListener('contextmenu', (e) => {
+    if (e.shiftKey || e.defaultPrevented || (e.target.closest && e.target.closest('input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"]'))) return;
+    e.preventDefault();
+  });
   addEventListener('resize', closeImgMenu);
   addEventListener('blur', closeImgMenu);
   document.addEventListener('scroll', closeImgMenu, true);
