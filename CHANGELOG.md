@@ -6,6 +6,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Corrigido
+
+- **"×" da bandeja só com o mouse em cima:** depois de clicar em uma imagem da bandeja, o "×" de remover ficava à vista. Agora ele aparece só com o mouse sobre a imagem ou ao chegar nela pelo teclado. Na tela de toque, continua à vista, como o "×" das imagens da folha.
+
 ## [1.4.0] - 2026-12-15
 
 A imagem de exemplo virou um desenho leve em linhas, o painel diz "Pronto", e o texto da tela não se seleciona mais ao arrastar no telefone.

@@ -510,7 +510,10 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
   height: 8px;
 }
 
-.tph:hover .tph-x, .tph:focus-within .tph-x { display: grid; }
+/* the remove button shows only under the mouse, or with the keyboard focus; a click leaves no x behind.
+   On a touch screen there is no mouse, so it stays in sight, like the x of the sheet images */
+.tph:hover .tph-x, .tph:focus-visible .tph-x { display: grid; }
+@media (hover: none) { .tph-x { display: grid; } }
 
 .tph-empty {
   display: grid;
