@@ -109,7 +109,7 @@ O botão **Folha**, em Ajustes, abre a vista da folha:
 
 - **Folha A4:** retrato, paisagem, 2 empilhados (um em cima do outro) ou 2 lado a lado. Com dois por folha, os meses seguidos ou o mesmo mês repetido, e a linha de corte entre os dois. A margem é de 6, 10 ou 15 mm; uma impressora a jato de tinta corta perto da borda, e com 15 mm nada se perde.
 - **Calendário:** o dia em que a semana começa, os feriados do Brasil ou de Portugal, as fases da lua e as estações do ano.
-- **Feriados personalizados:** o link "Personalizados", ao lado de Feriados, abre uma lista com um feriado por linha, no formato `dia/mês/ano - nome`. Sem o ano, o feriado se repete todo ano: `13/06 - Santo António`. Uma linha com erro aparece embaixo, com o número dela. Um feriado da lista aparece como os nacionais e, no mesmo dia, o nome dele vale.
+- **Feriados personalizados:** a linha "Feriados personalizados", embaixo dos feriados do país, mostra quantos há e abre uma lista com um feriado por linha, no formato `dia/mês/ano - nome`. Sem o ano, o feriado se repete todo ano: `13/06 - Santo António`. Uma linha com erro aparece embaixo, com o número dela. Um feriado da lista aparece como os nacionais e, no mesmo dia, o nome dele vale.
 
 ### Estilo
 
