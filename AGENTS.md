@@ -163,6 +163,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0021:** a barra da prévia fica em uma caixa como o painel, e as folhas ficam soltas sobre o fundo do app. No ajuste à janela, a folha vai até a base do painel, a seguinte fica fora da vista, e cada giro do mouse passa uma folha. Origem: o dono, em 14 de dezembro de 2026.
 - **D-0022:** as vistas Imagem, Folha e Estilo são mais densas que o painel inicial. Assim cabem sem barra de rolagem em um notebook (1536 × 777): botões de opção de 32 px, 12 entre campos e 6 do rótulo ao controle. No Estilo, Tamanho e Posição dividem a linha, e "Clarear sob o título" vem logo depois da Posição, porque depende dela. Os feriados personalizados abrem por uma linha própria, com a contagem, e não por um link verde. Origem: o dono, em 15 de dezembro de 2026.
 - **D-0023:** no telefone, o Imprimir fica no painel, logo acima das folhas. Uma barra fixa no pé da tela, com o Imprimir sempre à vista, foi proposta e recusada. Origem: o dono, em 15 de dezembro de 2026.
+- **D-0024:** o texto da interface não se seleciona, e os campos (`input`, `textarea`, `[contenteditable]`) continuam selecionáveis, como na D-0166 do capture-engine. No iPhone, o toque longo para arrastar uma imagem selecionava a tela. O Safari do iPhone lê só o `-webkit-user-select`, por isso o prefixo fica. Origem: o dono, em 15 de dezembro de 2026.
 
 ## 7. Pendentes
 

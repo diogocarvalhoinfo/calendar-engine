@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Alterado
 
+- **Sem seleção de texto ao arrastar no telefone:** no iPhone, segurar uma imagem para arrastar selecionava o texto da tela. O texto da interface não se seleciona mais, e os campos de digitar continuam selecionáveis, como no capture-engine. (D-0024)
 - **Aviso embaixo do Imprimir:** "12 meses ainda sem imagem" passou a dizer o que vai para o papel: "12 meses com a imagem de exemplo", e "1 mês sem imagem" quando um mês fica vazio. Com todos os meses com imagem própria, a bolinha fica verde e diz "Pronto para imprimir", como o "Pronto" do capture-engine.
 
 ### Removido
