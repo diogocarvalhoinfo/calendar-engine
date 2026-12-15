@@ -164,6 +164,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0022:** as vistas Imagem, Folha e Estilo são mais densas que o painel inicial. Assim cabem sem barra de rolagem em um notebook (1536 × 777): botões de opção de 32 px, 12 entre campos e 6 do rótulo ao controle. No Estilo, Tamanho e Posição dividem a linha, e "Clarear sob o título" vem logo depois da Posição, porque depende dela. Os feriados personalizados abrem por uma linha própria, com a contagem, e não por um link verde. Origem: o dono, em 15 de dezembro de 2026.
 - **D-0023:** no telefone, o Imprimir fica no painel, logo acima das folhas. Uma barra fixa no pé da tela, com o Imprimir sempre à vista, foi proposta e recusada. Origem: o dono, em 15 de dezembro de 2026.
 - **D-0024:** o texto da interface não se seleciona, e os campos (`input`, `textarea`, `[contenteditable]`) continuam selecionáveis, como na D-0166 do capture-engine. No iPhone, o toque longo para arrastar uma imagem selecionava a tela. O Safari do iPhone lê só o `-webkit-user-select`, por isso o prefixo fica. Origem: o dono, em 15 de dezembro de 2026.
+- **D-0025:** embaixo do Imprimir fica "Pronto", em verde, como no capture-engine. A contagem de meses sem imagem foi tirada, porque o calendário pode ser impresso a qualquer momento. Quando houver um histórico de sessões, essa linha segue o capture-engine. Origem: o dono, em 15 de dezembro de 2026.
 
 ## 7. Pendentes
 

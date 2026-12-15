@@ -1566,7 +1566,6 @@ html.dark .seg button[aria-pressed="true"] {
   background: var(--color-green-500);
 }
 
-.sb-status.warn i { background: #f59e0b; }
 
 /* ---- preview ---- */
 .preview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
@@ -1922,7 +1921,8 @@ html.dark .seg button[aria-pressed="true"] {
 
       <div class="sidebar-foot" id="sbFoot">
         <button type="button" class="btn-send btn-block" id="btnPrint" title="Abrir a impressão (para PDF, escolha Salvar como PDF)"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>Imprimir</button>
-        <div class="sb-status" id="sbStatus"><i></i><span></span></div>
+        <!-- "Pronto", as in the capture-engine; with a history of sessions it will follow the capture-engine (D-0025) -->
+        <div class="sb-status" id="sbStatus"><i></i><span>Pronto</span></div>
       </div>
     </aside>
 
@@ -2826,7 +2826,6 @@ html.dark .seg button[aria-pressed="true"] {
       const f = [...stage.children].find((x) => x.dataset.k.split(' ').includes(first)) || [...stage.children].find((x) => x.dataset.k.split(' ')[0] >= first);
       if (f) stage.scrollTop = f.offsetTop - anchorOff;
     }
-    syncStatus();
     save();
   }
 
@@ -3439,23 +3438,6 @@ html.dark .seg button[aria-pressed="true"] {
     if (res.errs.length > 3) row('bad', 'E mais ' + (res.errs.length - 3) + ' linhas com erro');
   }
 
-  // status under Imprimir: how many months still have no photo of their own
-  function syncStatus() {
-    const box = $('sbStatus');
-    if (!box) return;
-    // what goes to the paper: months with the mock-up image, months with no image at all, or "Pronto para imprimir"
-    const panels = state.imgMode === 'all' ? state.months.map(() => images.all) : state.months.map((k) => panelForKey(k));
-    const mock = panels.filter((p) => !p.items.some(isReal) && p.items.some(isGeneric)).length;
-    const none = panels.filter((p) => !p.items.some(Boolean)).length;
-    // short, on one line: "12 meses com imagem de exemplo", "2 meses sem imagem", or both as "11 com exemplo · 1 sem imagem"
-    const months = (c) => c + (c === 1 ? ' mês' : ' meses');
-    const txt = mock && none ? mock + ' com exemplo · ' + none + ' sem imagem'
-      : mock ? months(mock) + ' com imagem de exemplo'
-      : none ? months(none) + ' sem imagem' : 'Pronto para imprimir';
-    box.classList.toggle('warn', !!(mock || none));
-    box.querySelector('span').textContent = txt;
-  }
-
   const NUM_KEYS = ['margin', 'weekStart', 'imgH', 'titleScale', 'fade'];
   function syncControls() {
     clampBlock();
@@ -3498,7 +3480,6 @@ html.dark .seg button[aria-pressed="true"] {
     const nh = parseCustomHol(state.customHol).list.length;
     $('holCount').textContent = nh ? nh : '';
     if (view === 'feriados') syncCustomHol();
-    syncStatus();
     fitSidebar();
   }
 
