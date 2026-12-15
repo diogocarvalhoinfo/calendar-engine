@@ -312,33 +312,6 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
   letter-spacing: 0;
 }
 
-.hdr-link {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-  border: 0;
-  background: none;
-  padding: 0;
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-medium);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--color-primary-text);
-  cursor: pointer;
-}
-
-.hdr-link svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hdr-link:hover { filter: brightness(1.15); }
 
 .sub {
   display: flex;
@@ -544,6 +517,18 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
 .tph-empty:hover {
   color: var(--color-foreground);
 }
+
+/* the tray with no image: one block, "+ Adicionar imagens" in the middle */
+.tph-empty.tph-add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tph-empty.tph-add svg { width: 16px; height: 16px; }
 
 .tph-empty svg {
   width: 13px;
@@ -1822,7 +1807,7 @@ html.dark .seg button[aria-pressed="true"] {
     <aside class="sidebar panel" id="sidebar">
       <div class="sb-view" id="view-main">
         <section class="sec">
-          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Imagens</span><button type="button" class="hdr-link" id="btnAddPhotos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</button></div>
+          <div class="sec-hdr"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Imagens</span></div>
           <div class="tray-wrap"><div class="tray" id="tray" role="group" aria-label="Imagens soltas"></div><button type="button" class="car-arrow l" id="trayPrev" title="Imagens anteriores" aria-label="Imagens anteriores" hidden=""><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button><button type="button" class="car-arrow r" id="trayNext" title="Próximas imagens" aria-label="Próximas imagens" hidden=""><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div>
           <input type="file" id="file" accept="image/*" multiple="" hidden="">
         </section>
@@ -3116,7 +3101,7 @@ html.dark .seg button[aria-pressed="true"] {
     box.textContent = '';
     const list = images.tray, used = usedSrcs();
     // more than 4: one row that slides, with half of the fifth in sight to show there is more (carousel)
-    box.classList.toggle('car', list.length > 4);
+    box.classList.toggle('car', list.length >= 4); // the images and the + after them: more than 4 places
     list.forEach((t) => {
       const b = el('button', 'tph' + (used.has(t.src) ? ' used' : '') + (picked === t.id ? ' picked' : ''));
       b.type = 'button';
@@ -3140,13 +3125,18 @@ html.dark .seg button[aria-pressed="true"] {
     });
     // with no image, one block with one "+" in the whole row; from the first image, one place for each next one.
     // The row keeps its height either way (no jump)
-    for (let n = list.length; n < (list.length ? 4 : 1); n++) {
+    // with 4 or more, one + after the images (the only way to add by a click, with no link in the title)
+    for (let n = list.length; n < (list.length >= 4 ? list.length + 1 : list.length ? 4 : 1); n++) {
       const e = el('button', 'tph tph-empty');
-      if (!list.length) e.style.gridColumn = '1 / -1';
       e.type = 'button';
       e.title = 'Adicionar imagens (ou Ctrl+V, ou arrastar do computador)';
       e.setAttribute('aria-label', 'Adicionar imagens');
       e.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+      if (!list.length) {
+        e.style.gridColumn = '1 / -1';
+        e.classList.add('tph-add');
+        e.appendChild(el('span', '', 'Adicionar imagens'));
+      }
       e.addEventListener('click', () => { fileTarget = null; $('file').click(); });
       box.appendChild(e);
     }
@@ -3566,7 +3556,6 @@ html.dark .seg button[aria-pressed="true"] {
     $('imgZIn').addEventListener('click', () => { const img = getImg(); if (!img) return; img.z = Math.min(300, img.z + 10); saveImages(); syncControls(); render(); });
     $('imgFit').addEventListener('click', (e) => { const b = e.target.closest('button'); const img = getImg(); if (!b || !img) return; img.fit = b.dataset.v; saveImages(); syncControls(); render(); });
 
-    $('btnAddPhotos').addEventListener('click', () => { fileTarget = null; $('file').click(); });
     const trayBox = $('tray');
     const traySlide = (d) => { const step = (trayBox.firstElementChild ? trayBox.firstElementChild.getBoundingClientRect().width / (trayBox.currentCSSZoom || uiZoom()) + 8 : 60) * 4; trayBox.scrollBy({ left: d * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     $('trayPrev').addEventListener('click', () => traySlide(-1));

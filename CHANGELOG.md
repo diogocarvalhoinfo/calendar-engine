@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Alterado
 
+- **"Adicionar imagens" na bandeja:** sem imagens, a bandeja mostra "+ Adicionar imagens" no meio do bloco, e o "+ Adicionar" verde do título saiu, porque repetia a mesma ação. Com 4 imagens ou mais, um "+" fica no fim da fileira.
 - **Prévia mais limpa:** a bolinha verde da barra da prévia saiu, porque estava sempre verde e não informava nada. O "×" das imagens da folha só aparece com o mouse sobre a imagem; na tela de toque, continua à vista.
 - **Vistas sem barra de rolagem:** no notebook, a Folha passava 11 px da altura e o Estilo, 147 px. As vistas Imagem, Folha e Estilo ficaram mais densas, e no Estilo, Tamanho e Posição voltaram a dividir a linha. A Posição fica à direita, logo acima de "Clarear sob o título", que depende dela. Agora as três cabem sem rolar. (D-0022)
 - **Feriados personalizados em uma linha própria:** o link verde "Personalizados", espremido entre o rótulo e os botões, virou uma linha com o ícone, o nome e quantos feriados há. (D-0022)

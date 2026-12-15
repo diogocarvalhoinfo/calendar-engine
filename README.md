@@ -73,7 +73,7 @@ HTML, CSS e JavaScript em um único arquivo, o `calendar-engine.html`, sem bibli
 ## 5. Início rápido
 
 1. Abra o `calendar-engine.html` com um clique duplo: ele abre no navegador.
-2. Em **Imagens**, clique em "Adicionar" e escolha as imagens, quantas quiser. Elas ficam soltas na bandeja.
+2. Em **Imagens**, clique em "Adicionar imagens" e escolha as imagens, quantas quiser. Elas ficam soltas na bandeja.
 3. Em **Meses**, clique nos meses do calendário, de qualquer ano. Um clique marca o mês, e outro o desmarca.
 4. Arraste uma imagem da bandeja para o mês aberto, ou clique na imagem e depois no bloco. Um mês leva até 4 imagens.
 5. Clique em **Imprimir**. Na janela de impressão, escolha o papel A4, as margens "Nenhuma", a escala de 100% e ligue os gráficos de segundo plano. Para ter o arquivo, escolha "Salvar como PDF".
@@ -86,7 +86,7 @@ O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes (I
 
 ### Imagens
 
-- **A bandeja:** as imagens entram pelo "Adicionar", pelo Ctrl+V ou arrastadas do computador para o painel ou para a folha. Com mais de 4, a bandeja vira uma fileira que desliza. A metade da quinta imagem mostra que há mais; as setas, o mouse ou o dedo mostram o resto.
+- **A bandeja:** as imagens entram pelo "+" da bandeja, pelo Ctrl+V ou arrastadas do computador para o painel ou para a folha. Com 4 ou mais, a bandeja vira uma fileira que desliza, com o "+" no fim. A metade da quinta imagem mostra que há mais; as setas, o mouse ou o dedo mostram o resto.
 - **Levar uma imagem a um mês:** arraste a imagem para um mês da grade, para um bloco do mês aberto ou para um mês da folha. Sem arrastar, clique na imagem e depois no mês ou no bloco; o Esc desfaz a escolha.
 - **O ✓:** marca as imagens que já estão em algum mês. A mesma imagem pode ir para mais de um mês. O ✕ remove a imagem da bandeja; os meses que a usam continuam com ela.
 
