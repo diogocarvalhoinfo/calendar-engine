@@ -6,6 +6,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Alterado
+
+- **Aviso embaixo do Imprimir:** "12 meses ainda sem imagem" passou a dizer o que vai para o papel: "12 meses com a imagem de exemplo", e "1 mês sem imagem" quando um mês fica vazio. Com todos os meses com imagem própria, a bolinha fica verde e diz "Pronto para imprimir", como o "Pronto" do capture-engine.
+
 ### Removido
 
 - **"Folha 1 de 6" em cima das folhas:** a linha saiu também no telefone. A folha à vista fica só na barra da prévia: "Folha 2 de 6" no computador e o total de folhas no telefone.

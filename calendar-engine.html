@@ -3436,10 +3436,16 @@ html.dark .seg button[aria-pressed="true"] {
   function syncStatus() {
     const box = $('sbStatus');
     if (!box) return;
-    const missing = state.imgMode === 'all' ? (images.all.items.some(isReal) ? 0 : state.months.length)
-      : state.months.filter((k) => !panelForKey(k).items.some(isReal)).length;
-    box.classList.toggle('warn', missing > 0);
-    box.querySelector('span').textContent = missing ? missing + (missing === 1 ? ' mês ainda sem imagem' : ' meses ainda sem imagem') : 'Pronto';
+    // what goes to the paper: months with the mock-up image, months with no image at all, or "Pronto para imprimir"
+    const panels = state.imgMode === 'all' ? state.months.map(() => images.all) : state.months.map((k) => panelForKey(k));
+    const mock = panels.filter((p) => !p.items.some(isReal) && p.items.some(isGeneric)).length;
+    const none = panels.filter((p) => !p.items.some(Boolean)).length;
+    const n = (c, one, many) => c + (c === 1 ? one : many);
+    const parts = [];
+    if (mock) parts.push(n(mock, ' mês com a imagem de exemplo', ' meses com a imagem de exemplo'));
+    if (none) parts.push(n(none, ' mês sem imagem', ' meses sem imagem'));
+    box.classList.toggle('warn', parts.length > 0);
+    box.querySelector('span').textContent = parts.length ? parts.join(' · ') : 'Pronto para imprimir';
   }
 
   const NUM_KEYS = ['margin', 'weekStart', 'imgH', 'titleScale', 'fade'];
