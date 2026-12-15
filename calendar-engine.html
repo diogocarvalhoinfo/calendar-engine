@@ -1641,10 +1641,10 @@ html.dark .seg button[aria-pressed="true"] {
 .banner.drop { box-shadow: inset 0 0 0 2px var(--color-primary); }
 .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .banner.contain img { object-fit: contain; }
-/* the × and the zoom of a sheet image: boxes with rounded corners, both 22 px high. The zoom is dark, as in the image
+/* the × and the zoom of a sheet image: boxes with rounded corners, the × 20 px and the zoom 22 px high. The zoom is dark, as in the image
    viewer of the capture-engine; the × is solid red, as the remove of the capture-engine thumbnails */
 .banner { container-type: inline-size; }
-.banner-x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; box-sizing: border-box; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-md); background: var(--color-red-500); color: var(--color-white); cursor: pointer; box-shadow: 0 2px 8px rgb(0 0 0 / 15%); transition: background var(--duration-fast-02) var(--ease-out); }
+.banner-x { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; box-sizing: border-box; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-md); background: var(--color-red-500); color: var(--color-white); cursor: pointer; box-shadow: 0 2px 8px rgb(0 0 0 / 15%); transition: background var(--duration-fast-02) var(--ease-out); }
 .banner-x:hover { background: var(--color-red-600); }
 /* the × of an image on the sheet shows under the mouse (or the keyboard), so the preview looks like the paper;
    on a touch screen, with no mouse to pass over the image, it stays */
