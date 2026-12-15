@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Alterado
 
+- **Prévia mais limpa:** a bolinha verde da barra da prévia saiu, porque estava sempre verde e não informava nada. O "×" das imagens da folha só aparece com o mouse sobre a imagem; na tela de toque, continua à vista.
 - **Vistas sem barra de rolagem:** no notebook, a Folha passava 11 px da altura e o Estilo, 147 px. As vistas Imagem, Folha e Estilo ficaram mais densas, e no Estilo, Tamanho e Posição voltaram a dividir a linha. A Posição fica à direita, logo acima de "Clarear sob o título", que depende dela. Agora as três cabem sem rolar. (D-0022)
 - **Feriados personalizados em uma linha própria:** o link verde "Personalizados", espremido entre o rótulo e os botões, virou uma linha com o ícone, o nome e quantos feriados há. (D-0022)
 - **Botão de ajustar à janela:** o ícone passa a ser uma folha com setas para cima e para baixo, como o "ajustar à página" do leitor de PDF do Chrome. As duas setas para fora pareciam tela cheia. O Ctrl+0 ajusta de novo.

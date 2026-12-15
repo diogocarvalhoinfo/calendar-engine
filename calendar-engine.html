@@ -1580,7 +1580,6 @@ html.dark .seg button[aria-pressed="true"] {
 .preview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 3); height: 44px; padding: 0 calc(var(--spacing) * 3) 0 calc(var(--spacing) * 4); font-size: var(--text-xs); color: var(--color-muted-foreground); }
 .status { display: flex; align-items: center; gap: calc(var(--spacing) * 2); }
-.dot { width: 6px; height: 6px; border-radius: var(--radius-circle); background: #22c55e; }
 .zoom { display: flex; align-items: center; gap: calc(var(--spacing) * 1); }
 .zoom output { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
 /* "Ajustar à janela": a sheet that fills the height (as "ajustar à página" in the PDF viewer of Chrome), not the two
@@ -1646,6 +1645,12 @@ html.dark .seg button[aria-pressed="true"] {
 .banner.contain img { object-fit: contain; }
 .banner-x { position: absolute; top: calc(var(--u) * 0.9); right: calc(var(--u) * 0.9); width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-full); background: rgb(0 0 0 / 55%); color: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); transition: background var(--duration-fast-02) var(--ease-out); }
 .banner-x:hover { background: rgb(0 0 0 / 78%); }
+/* the × of an image on the sheet shows under the mouse (or the keyboard), so the preview looks like the paper;
+   on a touch screen, with no mouse to pass over the image, it stays */
+@media (hover: hover) {
+  .banner-x { opacity: 0; transition: opacity var(--duration-fast-02) var(--ease-out), background var(--duration-fast-02) var(--ease-out); }
+  .banner:hover .banner-x, .banner-x:focus-visible { opacity: 1; }
+}
 .banner-x svg { width: 62%; height: 62%; }
 .banner-fade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(255 255 255 / calc(var(--fade) * 100%)) 0%, rgb(255 255 255 / 0%) 52%); }
 .banner-group.scrim .banner-fade { background: linear-gradient(to top, rgb(0 0 0 / calc(var(--fade) * 100%)) 0%, rgb(0 0 0 / 0%) 52%); }
@@ -1934,7 +1939,7 @@ html.dark .seg button[aria-pressed="true"] {
 
     <main class="preview">
       <div class="preview-bar panel">
-        <div class="status"><span class="dot"></span><span id="status"></span></div>
+        <div class="status"><span id="status"></span></div>
         <div class="zoom">
           <button class="btn-icon" type="button" id="zoomOut" title="Reduzir zoom" aria-label="Reduzir zoom"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
           <output id="zoomVal"></output>
