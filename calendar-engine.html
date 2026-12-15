@@ -1575,9 +1575,6 @@ html.dark .seg button[aria-pressed="true"] {
 .stage { flex: 1; overflow: auto; scrollbar-gutter: stable; padding: calc(var(--spacing) * 4) 0 0; display: flex; flex-direction: column; align-items: center; }
 
 .sheet-frame { flex: none; position: relative; }
-.sheet-label { position: absolute; top: calc(var(--spacing) * -4.5); left: 0; font-size: var(--text-micro); color: var(--color-muted-foreground); letter-spacing: 0.04em; text-transform: uppercase; }
-/* on a wide screen the bar says which sheet is in sight ("Folha 2 de 6"); stacked (phone), each sheet keeps its label */
-@media (width >= 56.3125rem) { .sheet-label { display: none; } }
 #app-footer { flex-shrink: 0; height: 58px; margin-top: calc(var(--spacing) * -14.5); display: flex; align-items: center; justify-content: center; font-size: var(--text-micro); font-weight: var(--font-weight-medium); color: var(--color-muted-foreground); letter-spacing: var(--tracking-footer); text-transform: uppercase; pointer-events: none; }
 
 /* ============================================================
@@ -1764,7 +1761,7 @@ html.dark .seg button[aria-pressed="true"] {
   :root { --app-zoom: 1 !important; }
   html { zoom: 1 !important; overflow: visible; }
   html, body { display: block !important; height: auto; background: #fff; overflow: visible; }
-  #top-bar, .sidebar, .preview-bar, #app-footer, .sheet-label, .modal, .cpick, .drag-ghost { display: none !important; }
+  #top-bar, .sidebar, .preview-bar, #app-footer, .modal, .cpick, .drag-ghost { display: none !important; }
   .workspace, .preview, .stage { display: block; padding: 0; margin: 0; border: 0; box-shadow: none; background: none; overflow: visible; height: auto; }
   .sheet-frame { width: auto !important; height: auto !important; margin: 0 !important; break-after: page; }
   .sheet-frame:last-child { break-after: auto; }
@@ -2794,10 +2791,9 @@ html.dark .seg button[aria-pressed="true"] {
     }
     const frag = document.createDocumentFragment();
     const list = sheets();
-    list.forEach((pair, idx) => {
+    list.forEach((pair) => {
       const frame = el('div', 'sheet-frame');
       frame.dataset.k = pair.filter(Boolean).map((x) => ymKey(x.y, x.m)).join(' ');
-      frame.appendChild(el('div', 'sheet-label', 'Folha ' + (idx + 1) + ' de ' + list.length));
       const sheet = el('div', 'sheet ' + state.ori);
       if (state.per === 2) sheet.classList.add(state.ori === 'portrait' ? 'stack' : 'side');
       if (state.per === 2 && state.cut && pair[1]) sheet.classList.add('cut'); // no cut line next to an empty half

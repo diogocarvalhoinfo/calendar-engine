@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Removido
+
+- **"Folha 1 de 6" em cima das folhas:** a linha saiu também no telefone. A folha à vista fica só na barra da prévia: "Folha 2 de 6" no computador e o total de folhas no telefone.
+
 ## [1.3.0] - 2026-12-15
 
 A prévia e o painel ficaram mais claros: a barra diz a folha à vista, as vistas cabem sem rolar no notebook, e a bandeja diz como adicionar imagens.
