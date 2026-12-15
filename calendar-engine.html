@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="msapplication-TileColor" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src blob: data:;">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Calendar Engine</title>
 <!-- calendar typefaces; without internet the sheet falls back to Georgia / system fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,6 +149,11 @@ html.dark {
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html { zoom: var(--app-zoom); }
+/* On the phone the page does not zoom, as in the capture-engine (D-0116 there): manipulation keeps the scroll and drops
+   the double-tap zoom, and the viewport (maximum-scale=1) drops the pinch and the zoom when a field takes the focus.
+   The rules with their own touch-action (the drags) keep it, since * has no specificity (D-0029) */
+* { touch-action: manipulation; }
+
 html, body { margin: 0; padding: 0; height: 100%; overflow: clip; }
 body { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-foreground); background: var(--color-background); display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
