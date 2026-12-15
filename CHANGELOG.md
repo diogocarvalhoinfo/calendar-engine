@@ -10,6 +10,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 - **Sem seleção de texto ao arrastar no telefone:** no iPhone, segurar uma imagem para arrastar selecionava o texto da tela. O texto da interface não se seleciona mais, e os campos de digitar continuam selecionáveis, como no capture-engine. (D-0024)
 - **"Pronto" embaixo do Imprimir:** o aviso "12 meses ainda sem imagem" deu lugar a "Pronto", em verde, como no capture-engine. O calendário pode ser impresso a qualquer momento, e a contagem de meses só ocupava espaço. (D-0025)
+- **Nova imagem de exemplo:** as flores coloridas deram lugar a um desenho em linhas finas cinza: uma ponte, duas pessoas e um barco à vela, inspirado em Rembrandt. A imagem é leve na folha e cabe em qualquer layout sem cortar a cena. O arquivo passou de 206 KB para 379 KB. (D-0026)
 
 ### Removido
 

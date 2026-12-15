@@ -305,3 +305,5 @@ Veja também: [`AGENTS.md`](AGENTS.md), seções "Regras" e "Fechar uma versão"
 © 2026 Calendar Engine · [Diogo Carvalho](https://diogocarvalhoinfo.com) · [GitHub](https://github.com/diogocarvalhoinfo)
 
 Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para os termos completos.
+
+A imagem de exemplo foi gerada com o Gemini, inspirada em *A ponte de Six* (1645), gravura de Rembrandt van Rijn em domínio público.
