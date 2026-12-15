@@ -1551,7 +1551,7 @@ html.dark .seg button[aria-pressed="true"] {
 
 .sb-status {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* the dot with the first line, if the text ever wraps */
   gap: calc(var(--spacing) * 2);
   font-size: var(--text-xs);
   color: var(--color-muted-foreground);
@@ -1560,6 +1560,7 @@ html.dark .seg button[aria-pressed="true"] {
 .sb-status i {
   width: 7px;
   height: 7px;
+  margin-top: 0.375em;
   flex: none;
   border-radius: var(--radius-circle);
   background: var(--color-green-500);
@@ -3446,12 +3447,13 @@ html.dark .seg button[aria-pressed="true"] {
     const panels = state.imgMode === 'all' ? state.months.map(() => images.all) : state.months.map((k) => panelForKey(k));
     const mock = panels.filter((p) => !p.items.some(isReal) && p.items.some(isGeneric)).length;
     const none = panels.filter((p) => !p.items.some(Boolean)).length;
-    const n = (c, one, many) => c + (c === 1 ? one : many);
-    const parts = [];
-    if (mock) parts.push(n(mock, ' mês com a imagem de exemplo', ' meses com a imagem de exemplo'));
-    if (none) parts.push(n(none, ' mês sem imagem', ' meses sem imagem'));
-    box.classList.toggle('warn', parts.length > 0);
-    box.querySelector('span').textContent = parts.length ? parts.join(' · ') : 'Pronto para imprimir';
+    // short, on one line: "12 meses com imagem de exemplo", "2 meses sem imagem", or both as "11 com exemplo · 1 sem imagem"
+    const months = (c) => c + (c === 1 ? ' mês' : ' meses');
+    const txt = mock && none ? mock + ' com exemplo · ' + none + ' sem imagem'
+      : mock ? months(mock) + ' com imagem de exemplo'
+      : none ? months(none) + ' sem imagem' : 'Pronto para imprimir';
+    box.classList.toggle('warn', !!(mock || none));
+    box.querySelector('span').textContent = txt;
   }
 
   const NUM_KEYS = ['margin', 'weekStart', 'imgH', 'titleScale', 'fade'];
