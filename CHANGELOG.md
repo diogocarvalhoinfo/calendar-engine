@@ -12,6 +12,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 - **Bloco novo ao parar:** da bandeja ou de outro mês, sobre uma imagem ela é trocada, com contorno e véu verde. Parada meio segundo na borda ou fora das imagens, o mês abre um bloco novo, e as imagens deslizam sem esticar. (D-0030)
 - **Menu da imagem no padrão do capture-engine:** ícones, zoom em uma linha com − e +, e "Girar imagem", que gira 90° para a direita.
 
+### Alterado
+
+- **Logo com a mesma altura dos outros Engines:** o calendário ficou quadrado, com as argolas por dentro e o traço mais forte. No app, no ícone da aba, nos cartões e na imagem do README. (D-0032)
+
 ### Corrigido
 
 - **Sem zoom no toque duplo do telefone:** dois toques seguidos ampliavam a página, e no capture-engine isso não acontece. Agora a página não amplia nem com o toque duplo nem com a pinça, e a rolagem continua. (D-0029)
