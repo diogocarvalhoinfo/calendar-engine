@@ -1467,6 +1467,9 @@ html.dark .seg button[aria-pressed="true"] {
   border: 1px solid var(--color-drop-placeholder-border);
 }
 
+/* on its way to another month, the place of the block shows its image faded, as .tph.src-lifted in the tray */
+.reorder-placeholder.src-lifted { background: var(--color-chip) center / cover no-repeat; border-color: transparent; opacity: 0.35; }
+
 @media (prefers-reduced-motion: reduce) { .bslot.reorder-anim { transition: none; } }
 
 /* switch */
@@ -3256,6 +3259,8 @@ html.dark .seg button[aria-pressed="true"] {
     // the open view may be zoomed to fit: a fixed element inside it is scaled by that zoom and by the page zoom
     const uz = () => strip.currentCSSZoom || uiZoom() * (parseFloat(strip.closest('.sb-view').style.zoom) || 1);
     const sx = ev.clientX, sy = ev.clientY;
+    // out of the strip, over the sheet, the block goes to another month as an image of the sheet does (D-0030)
+    const mk = curKey(), item = curPanel().items[from], src = srcOf(item) || GENERIC_SRC;
     let active = false, ph = null, grabDX = 0, grabDY = 0, lastX = sx, lastY = sy, longTimer = null;
     const others = () => [...strip.children].filter((c) => c !== slot && c !== ph);
     const place = (cx, cy) => { const z = uz(); slot.style.left = (cx - grabDX) / z + 'px'; slot.style.top = (cy - grabDY) / z + 'px'; };
@@ -3281,9 +3286,9 @@ html.dark .seg button[aria-pressed="true"] {
       }
       return list.length;
     };
-    const placeAt = (cx, cy) => {
+    const placeAt = (cx, cy, at) => {
       place(cx, cy);
-      const list = others(), to = targetIndex(cx);
+      const list = others(), to = at == null ? targetIndex(cx) : at;
       const cur = [...strip.children].filter((c) => c !== slot).indexOf(ph);
       if (to === cur) return;
       const firsts = new Map(list.map((o) => [o, o.getBoundingClientRect()]));
@@ -3298,21 +3303,35 @@ html.dark .seg button[aria-pressed="true"] {
         requestAnimationFrame(() => { o.classList.add('reorder-anim'); o.style.transform = ''; });
       });
     };
+    const offStrip = (x, y) => {
+      const r = strip.getBoundingClientRect(), m = 24;
+      return x < r.left - m || x > r.right + m || y < r.top - m || y > r.bottom + m;
+    };
+    let lastE = null;
     const move = (e) => {
+      lastE = e;
       lastX = e.clientX; lastY = e.clientY;
       if (!active) {
         if (e.pointerType === 'touch' || Math.hypot(lastX - sx, lastY - sy) < DRAG_THRESHOLD) return;
         lift();
       }
       e.preventDefault();
+      // toward the sheet, the strip goes back as it was and the block waits in its place, faded, as a photo of the tray
+      const out = state.imgMode !== 'all' && offStrip(lastX, lastY);
+      ph.classList.toggle('src-lifted', out);
+      ph.style.backgroundImage = out ? 'url("' + src + '")' : '';
+      if (out) { placeAt(lastX, lastY, from); markSheet(sheetSpot(lastX, lastY, mk), src); return; }
+      unmarkSheet();
       placeAt(lastX, lastY);
     };
+    spotDrag(() => lastE && active && move(lastE));
     const touchBlock = (e) => { if (active) e.preventDefault(); };
     const up = () => {
       clearTimeout(longTimer);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
       strip.removeEventListener('touchmove', touchBlock);
       b.style.touchAction = '';
+      spotDrag(null);
       if (!active) return;
       const to = [...strip.children].filter((c) => c !== slot).indexOf(ph);
       b.dataset.dragged = '1';
@@ -3320,6 +3339,18 @@ html.dark .seg button[aria-pressed="true"] {
       const swallow = (e2) => { e2.stopPropagation(); e2.preventDefault(); };
       window.addEventListener('click', swallow, { capture: true, once: true });
       setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
+      if (sm && !sm.full) {
+        // to another month: the image takes the block marked there and leaves its own
+        const c = sm, at = c.banner ? c.i : c.add;
+        dropSheet();
+        panelForKey(c.k).items[at] = item;
+        panelForKey(mk).items[from] = null;
+        state.imgMonth = c.k; state.imgBlock = at;
+        selBanner = { mk: c.k, b: at };
+        clampBlock(); saveImages(); syncControls(); render();
+        return;
+      }
+      unmarkSheet();
       if (to === from) buildBlockStrip(); else moveBlock(from, to);
     };
     window.addEventListener('pointermove', move, { passive: false });
