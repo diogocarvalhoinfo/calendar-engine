@@ -15,6 +15,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Alterado
 
+- **Arrastar das miniaturas com um padrão só:** na bandeja e nas miniaturas do mês, o lugar de onde a imagem saiu fica claro, com contorno verde. A cópia sob o mouse também tem o contorno verde. As duas usam as mesmas classes, então uma mudança vale para as duas. (D-0033)
 - **Logo com a mesma altura dos outros Engines:** o calendário ficou quadrado, com as argolas por dentro e o traço mais forte. No app, no ícone da aba, nos cartões e na imagem do README. (D-0032)
 
 ### Corrigido

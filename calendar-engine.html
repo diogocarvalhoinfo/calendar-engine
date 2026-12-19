@@ -90,6 +90,9 @@
   --shadow-settings: 0 10px 25px rgb(0 0 0 / 20%);
   --z-dragging: 2; /* local: the block thumbnail being dragged */
   --shadow-dragging: 0 8px 20px rgb(0 0 0 / 35%);
+  /* drag of a thumbnail (tray and blocks of the month, one pattern): the mark of what is carried and of the place it left */
+  --color-drag-mark: var(--color-primary);
+  --color-drag-veil: color-mix(in srgb, var(--color-background) 62%, transparent);
   --color-drop-placeholder: color-mix(in srgb, var(--color-foreground) 5%, transparent);
   --color-drop-placeholder-border: color-mix(in srgb, var(--color-foreground) 8%, transparent);
   --duration-fast-02: 110ms;
@@ -651,7 +654,6 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
   transition: left var(--duration-moderate-02) var(--ease-emphasized), top var(--duration-moderate-02) var(--ease-emphasized), width var(--duration-moderate-02) var(--ease-emphasized), height var(--duration-moderate-02) var(--ease-emphasized);
 }
 
-.tph.src-lifted { opacity: 0.35; }
 
 .drop-preview {
   position: absolute;
@@ -1454,10 +1456,11 @@ html.dark .seg button[aria-pressed="true"] {
 
 .bslot.dragging .bthumb {
   cursor: grabbing;
-  box-shadow: var(--shadow-dragging);
 }
 
 .bslot.dragging .bthumb-x { display: none; }
+/* the floating block looks as the floating photo of the tray: the image alone, with the mark of .drag-floating */
+.bslot.dragging .bthumb-n { display: none; }
 
 .reorder-placeholder {
   box-sizing: border-box;
@@ -1467,8 +1470,19 @@ html.dark .seg button[aria-pressed="true"] {
   border: 1px solid var(--color-drop-placeholder-border);
 }
 
-/* on its way to another month, the place of the block shows its image faded, as .tph.src-lifted in the tray */
-.reorder-placeholder.src-lifted { background: var(--color-chip) center / cover no-repeat; border-color: transparent; opacity: 0.35; }
+/* Drag of a thumbnail, one pattern for the tray and the blocks of the month (a change here changes both).
+   .drag-source: the place the image left, faded under a veil, with the green mark.
+   .drag-floating: the copy under the pointer, with the same green mark */
+.drag-source {
+  border-color: var(--color-drag-mark);
+  background: var(--color-chip) center / cover no-repeat;
+  box-shadow: inset 0 0 0 999px var(--color-drag-veil), 0 0 0 1px var(--color-drag-mark);
+}
+
+.drag-floating {
+  border: 1px solid var(--color-drag-mark);
+  box-shadow: 0 0 0 1px var(--color-drag-mark), var(--shadow-dragging);
+}
 
 @media (prefers-reduced-motion: reduce) { .bslot.reorder-anim { transition: none; } }
 
@@ -3272,6 +3286,7 @@ html.dark .seg button[aria-pressed="true"] {
       strip.insertBefore(ph, slot);
       slot.style.width = r.width / z + 'px';
       slot.classList.add('dragging');
+      b.classList.add('drag-floating');
       place(lastX, lastY);
       b.style.touchAction = 'none';
       try { b.setPointerCapture(ev.pointerId); } catch (e) { /* the pointer already ended */ }
@@ -3318,7 +3333,7 @@ html.dark .seg button[aria-pressed="true"] {
       e.preventDefault();
       // toward the sheet, the strip goes back as it was and the block waits in its place, faded, as a photo of the tray
       const out = state.imgMode !== 'all' && offStrip(lastX, lastY);
-      ph.classList.toggle('src-lifted', out);
+      ph.classList.toggle('drag-source', out);
       ph.style.backgroundImage = out ? 'url("' + src + '")' : '';
       if (out) { placeAt(lastX, lastY, from); markSheet(sheetSpot(lastX, lastY, mk), src); return; }
       unmarkSheet();
@@ -3501,14 +3516,14 @@ html.dark .seg button[aria-pressed="true"] {
           if (Math.hypot(e.clientX - sx, e.clientY - sy) < DRAG_THRESHOLD) return;
           const z = uiZoom(), r = b.getBoundingClientRect();
           gdx = (sx - r.left) * 0.75; gdy = (sy - r.top) * 0.75;
-          ghost = el('div', 'drag-ghost');
+          ghost = el('div', 'drag-ghost drag-floating');
           ghost.style.width = r.width / z + 'px';
           ghost.style.height = r.height / z + 'px';
           ghost.style.backgroundImage = 'url("' + t.src + '")';
           ghost.style.transformOrigin = '0 0';
           ghost.style.transform = 'scale(0.75)';
           document.body.appendChild(ghost);
-          b.classList.add('src-lifted');
+          b.classList.add('drag-source');
         }
         e.preventDefault();
         place(e.clientX, e.clientY);
@@ -3522,7 +3537,7 @@ html.dark .seg button[aria-pressed="true"] {
         window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
         spotDrag(null);
         if (!ghost) { picked = picked === t.id ? null : t.id; buildTray(); return; } // a click: picks the image
-        ghost.remove(); b.classList.remove('src-lifted');
+        ghost.remove(); b.classList.remove('drag-source');
         if (prev) { prev.remove(); prev = null; }
         if (over) over.classList.remove('drop-on');
         over = null;
