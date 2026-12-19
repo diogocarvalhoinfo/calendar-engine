@@ -18,6 +18,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Corrigido
 
+- **A rolagem das folhas não trava mais:** a cada giro do mouse a folha travava até a rolagem parar. Agora a rolagem é livre, e ao parar a folha se encaixa na vista. Um giro curto já passa para a folha seguinte. (D-0031)
 - **Sem zoom no toque duplo do telefone:** dois toques seguidos ampliavam a página, e no capture-engine isso não acontece. Agora a página não amplia nem com o toque duplo nem com a pinça, e a rolagem continua. (D-0029)
 - **Área de clique maior no "×" e no zoom da imagem:** como no capture-engine, o "×" aceita o clique até 10 px em volta do desenho. As lupas do zoom têm 28 px de altura de clique, e o desenho não mudou.
 - **Imagem do README:** a imagem de exemplo aparecia encolhida no canto do bloco. O gerador da imagem fixava o tamanho da imagem pelo tamanho na tela, e a prévia mostra a folha reduzida. O check dos meses aparecia como um quadrado verde no iPhone, e agora é desenhado como vetor.
