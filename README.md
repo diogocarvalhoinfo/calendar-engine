@@ -286,15 +286,14 @@ liga: TOKEN_* -> Quine
 ### Fluxo do export
 
 <!-- diagrama: forma=fluxo; saida=docs/images/architecture-export.svg; cor=#0f766e
-passo: Logo | 6 cliques | ícone=lock-open
-passo: Exportar | botão verde | ícone=save
-passo: `pristinePromise` | tirado ao abrir
+passo: Exportar | clique do admin | ícone=upload
+passo: `pristinePromise` | ao abrir o arquivo
 decisão: `fetch` | lê o próprio arquivo?
-  sim (http): HTML original | igual ao arquivo
+  sim: HTML original | igual ao arquivo
   não (file://): `outerHTML` | antes dos scripts | tracejado
 passo: `TOKEN_CONFIG` | grava as escolhas
 passo: `TOKEN_STORE` | armazenamento próprio
-fim: Download | calendar-engine e a data | ícone=download
+fim: Download | `calendar-engine.html` | ícone=download
 -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-export-dark.svg"><img src="docs/images/architecture-export.svg" alt="Fluxo do export: lê o próprio arquivo, grava as escolhas no TOKEN_CONFIG e um armazenamento próprio no TOKEN_STORE."></picture>
 

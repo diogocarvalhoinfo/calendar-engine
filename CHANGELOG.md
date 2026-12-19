@@ -9,6 +9,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 ### Corrigido
 
 - **Logo do ícone da aba e do cartão de Download do mesmo tamanho do capture-engine:** o desenho ocupava 62% do quadro, e o do capture-engine ocupa 76%. Sobrepostos, os dois agora coincidem nas bordas. Dentro do app o logo já tinha o mesmo tamanho. (D-0032)
+- **Diagrama "Fluxo do export" do README no padrão do capture-engine:** o diagrama tinha três passos antes da decisão e dava uma volta longa até o Download. Agora segue a ordem do "Fluxo do Quine": dois passos, a decisão na primeira linha e `calendar-engine.html` no Download, como o `capture-engine.html` e o `workpad-engine.html`.
 
 ## [1.6.0] - 2026-12-19
 
