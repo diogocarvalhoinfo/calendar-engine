@@ -6,6 +6,12 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-19
+
+As imagens passam de um mês para outro, o logo ficou com a altura dos outros Engines e a rolagem das folhas não trava mais.
+
+Teste da versão 1.6.0, em 19 de dezembro de 2026, no Chromium, no Firefox e no WebKit, por `file://` e por `http`. A cópia e a cópia da cópia saem iguais ao Motor, fora os dois `TOKEN_*`, e abrem com a opção mudada antes de exportar. Arrastar da bandeja, da folha e das miniaturas do mês troca a imagem no centro. Parado meio segundo na borda ou fora das imagens, abre um bloco novo. Um mês cheio só aceita a troca. O "Girar imagem" do menu gira a imagem, um giro do mouse passa uma folha, e tudo continua depois de recarregar. O PDF tem páginas A4 em retrato e em paisagem: 12 com um mês por folha e 6 com dois. Nenhum erro na página.
+
 ### Adicionado
 
 - **Arrastar uma imagem para outro mês:** puxada da folha até outro mês, a imagem muda de mês. Sobre uma imagem do outro mês, ela a substitui, e no resto do mês ela é adicionada, até 4 imagens. O lugar de destino aparece antes de soltar, como no capture-engine e no Workpad Engine. (D-0030)
