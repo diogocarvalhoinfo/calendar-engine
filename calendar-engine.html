@@ -86,6 +86,8 @@
   --sidebar-w: 19rem;
   --app-zoom: 1;
   --z-modal: 1055;
+  --z-popover: 1070; /* the menu of the right click, as in the capture-engine */
+  --shadow-settings: 0 10px 25px rgb(0 0 0 / 20%);
   --z-dragging: 2; /* local: the block thumbnail being dragged */
   --shadow-dragging: 0 8px 20px rgb(0 0 0 / 35%);
   --color-drop-placeholder: color-mix(in srgb, var(--color-foreground) 5%, transparent);
@@ -639,6 +641,10 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
   transition: transform var(--duration-moderate-02) var(--ease-emphasized), opacity var(--duration-moderate-02) var(--ease-emphasized);
 }
 
+.strip-move { position: fixed; z-index: 999; overflow: hidden; pointer-events: none; }
+.strip-move img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.strip-move.contain img { object-fit: contain; }
+
 .drag-ghost.on-sheet { border-radius: 0; transition: width var(--duration-moderate-02) var(--ease-emphasized), height var(--duration-moderate-02) var(--ease-emphasized); }
 
 .drag-ghost.settle {
@@ -675,6 +681,8 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
 }
 
 .drop-on { box-shadow: 0 0 0 2px var(--color-primary) !important; }
+/* over an image of the sheet, the image that will take its place shows under a light veil of the main colour (D-0030) */
+.banner.drop-on::after { content: ""; position: absolute; inset: 0; z-index: 2; background: color-mix(in srgb, var(--color-primary) 22%, transparent); pointer-events: none; }
 
 /* Meses: free choice of months, in any year */
 .mgrid {
@@ -1676,14 +1684,27 @@ html.dark .seg button[aria-pressed="true"] {
 }
 @container (max-width: 130px) { .banner-zoom .zl { display: none; } }
 @container (max-width: 70px) { .banner-zoom { display: none; } }
-/* right click on a sheet image: the image actions in one menu (zoom, whole image or fill, replace, remove) */
-.img-menu { position: fixed; z-index: var(--z-modal); min-width: 200px; padding: 4px; background: var(--color-card); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal); }
-.img-menu button { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-foreground); font: inherit; font-size: var(--text-xs); text-align: left; cursor: pointer; }
-.img-menu button:hover, .img-menu button:focus-visible { background: var(--color-hover-overlay); outline: none; }
-.img-menu button:disabled { color: var(--color-muted-foreground); opacity: 0.6; cursor: default; background: transparent; }
-.img-menu button span { color: var(--color-muted-foreground); }
-.img-menu button.danger { color: #dc2626; }
-.img-menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--color-border); }
+/* The menu of the right click on a sheet image, in the form of the capture-engine and the Workpad Engine (D-0129 and
+   D-0031 there): a grey icon on each row, the zoom on one row with − and +, the groups apart by a line, and the remove
+   that turns red only under the pointer (D-0031) */
+.ctx-menu { position: fixed; z-index: var(--z-popover); min-width: 220px; padding: calc(var(--spacing) * 1); background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-settings); }
+.ctx-menu:focus { outline: none; }
+.ctx-item { display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); width: 100%; padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5); border: none; border-radius: var(--radius-sm); background: transparent; font-family: inherit; font-size: var(--text-control); color: var(--color-foreground); text-align: left; cursor: pointer; }
+.ctx-icon { width: 16px; height: 16px; fill: none; stroke: var(--color-muted-foreground); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.ctx-key { margin-left: auto; padding-left: calc(var(--spacing) * 6); font-size: var(--text-xs); color: var(--color-muted-foreground); }
+.ctx-item:hover, .ctx-item:focus-visible { background: var(--color-background); outline: none; }
+.ctx-danger:hover, .ctx-danger:focus-visible, .ctx-danger:hover :is(.ctx-icon, .ctx-key), .ctx-danger:focus-visible :is(.ctx-icon, .ctx-key) { color: var(--color-red-500); stroke: var(--color-red-500); }
+.ctx-item:disabled { background: none; color: var(--color-muted-foreground); cursor: default; }
+.ctx-sep { height: 1px; margin: calc(var(--spacing) * 1) calc(var(--spacing) * 1.5); background: var(--color-border); }
+.ctx-step { cursor: default; }
+.ctx-menu .ctx-step:hover:not(:focus-visible) { background: none; }
+.ctx-steps { display: flex; align-items: center; margin-right: calc(var(--spacing) * -1); margin-left: auto; }
+.ctx-step-btn { display: flex; align-items: center; justify-content: center; width: calc(var(--spacing) * 7); height: calc(var(--spacing) * 7); padding: 0; border: 0; background: none; cursor: pointer; }
+.ctx-step-btn span { display: flex; align-items: center; justify-content: center; width: calc(var(--spacing) * 5); height: calc(var(--spacing) * 5); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.ctx-step-btn:hover:not(:disabled) span { background: var(--color-background); }
+.ctx-step-btn:disabled { opacity: 0.4; cursor: default; }
+.ctx-step-btn .ctx-icon { width: 14px; height: 14px; }
+.ctx-step-val { display: flex; align-items: center; justify-content: center; min-width: calc(var(--spacing) * 10); text-align: center; font-variant-numeric: tabular-nums; }
 .banner-x svg { width: 12px; height: 12px; }
 /* the hit areas are larger than the drawing, as in the capture-engine: the × gets 10 px on each side, as its thumbnail
    remove (.t-del), and the zoom buttons reach the 28 px of its viewer buttons, without changing the look */
@@ -2618,20 +2639,116 @@ html.dark .seg button[aria-pressed="true"] {
     group.style.setProperty('--rows', Math.max(1, n - 1));
     group.style.setProperty('--rows2', Math.max(2, Math.ceil(n / 2)));
   }
-  // Pulled to another month on the sheet, an image moves there (D-0030), with the parts the blocks already use: over an
-  // image of that month, the drop outline and the new image showing (it is replaced); elsewhere in a month with room, the
-  // strip of that month opens a soft empty block where the image will be (it is added); a full month takes it only over
-  // one of its images. The image leaves the month it came from.
-  function crossTarget(x, y, fromKey) {
-    if (state.imgMode === 'all') return null;
+  // Where an image lands on the sheet, from the tray or from another month (D-0030). Over an image it replaces it: the
+  // drop outline and the new image show, under a light veil. Held still for half a second elsewhere in the month, or on
+  // the edge of an image (any side), it is added instead: the strip of that month opens a soft empty block where it will be.
+  // A full month only replaces, and outside its images nothing happens. Once the empty block is open, the pointer must reach the middle of an image to go back to
+  // replacing, so the strip does not flicker while it rearranges.
+  const EDGE_IN = 0.22, EDGE_OUT = 0.32, DWELL = 500;
+  let sm = null, smKey = '', edgeKey = '', edgeAt = 0, dwellT = 0, dwellCb = null;
+  function sheetSpot(x, y, skipKey) {
     const n = document.elementFromPoint(x, y);
     const slot = n && n.closest('.slot[data-k]');
-    if (!slot || slot.dataset.k === fromKey) return null;
-    const k = slot.dataset.k, banner = n.closest('.banner');
-    if (banner && !banner.classList.contains('xadd')) return { k, slot, banner, i: +banner.dataset.block };
-    const items = panelForKey(k).items;
+    const banner = n && n.closest('.banner');
+    if (!slot || slot.dataset.k === skipKey) { edgeKey = ''; return null; }
+    const k = slot.dataset.k, pk = state.imgMode === 'all' ? 'all' : k;
+    const items = panelForKey(pk).items;
     const free = [0, 1, 2, 3].find((j) => !items[j]);
-    return free == null ? { k, slot, full: true } : { k, slot, add: free };
+    if (!banner) {
+      // outside the images, held still for half a second: the month opens a new block (the sample image gives its
+      // place); a full month does nothing. Once the block is open it stays while the pointer is outside the images
+      const gi = items.findIndex(isGeneric), gb = gi >= 0 && slot.querySelector('.banner[data-block="' + gi + '"]');
+      if (free == null && !gb) { edgeKey = ''; return null; }
+      if (sm && sm.k === k && (sm.add != null || (gb && sm.banner === gb))) return sm;
+      if (!dwelled(k + ':out')) return null;
+      return gb ? { k, pk, slot, banner: gb, i: gi } : { k, pk, slot, add: free };
+    }
+    if (banner.classList.contains('xadd')) return { k, pk, slot, add: +banner.dataset.block };
+    const i = +banner.dataset.block, replace = { k, pk, slot, banner, i };
+    // the sample image only holds the place: a new image takes it, it never goes beside it
+    if (free == null || isGeneric(items[i])) { edgeKey = ''; return replace; }
+    const adding = !!(sm && sm.add != null && sm.k === k);
+    const r = banner.getBoundingClientRect(), e = adding ? EDGE_OUT : EDGE_IN;
+    const edge = x < r.left + r.width * e || x > r.right - r.width * e || y < r.top + r.height * e || y > r.bottom - r.height * e;
+    if (!edge) { edgeKey = ''; return replace; }
+    if (adding) return { k, pk, slot, add: sm.add };
+    return dwelled(k + ':' + i) ? { k, pk, slot, add: free } : replace;
+  }
+  // true once the pointer has stayed half a second on the same place; the drag's last move runs again at that moment
+  function dwelled(key) {
+    const now = performance.now();
+    if (edgeKey !== key) {
+      edgeKey = key; edgeAt = now;
+      clearTimeout(dwellT);
+      dwellT = setTimeout(() => { if (dwellCb) dwellCb(); }, DWELL + 20);
+    }
+    return now - edgeAt >= DWELL;
+  }
+  // the drag that asks for spots: after the half second on an edge, its last move is run again
+  function spotDrag(cb) { dwellCb = cb; edgeKey = ''; clearTimeout(dwellT); }
+  // The strip of a month opens or closes the new block with the motion of the capture-engine (240 ms, the emphasized
+  // curve), as a photo grid reflows: each image is a window that slides and resizes from where it was to where it goes,
+  // and the image inside keeps its proportions (only more or less of it shows); the new block fades in
+  function flipStrip(g, change) {
+    if (reducedMotion()) { change(); return; }
+    const items = [...g.querySelectorAll('.banner:not(.xadd)')];
+    items.forEach((b) => { if (b._mv) b._mv.cancel(); });
+    const first = new Map(items.map((b) => [b, b.getBoundingClientRect()]));
+    change();
+    const z = uiZoom(), ease = { duration: 240, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
+    const at = (r) => ({ left: r.left / z + 'px', top: r.top / z + 'px', width: r.width / z + 'px', height: r.height / z + 'px' });
+    items.forEach((b) => {
+      const f = first.get(b), l = b.getBoundingClientRect(), im = b.querySelector('img');
+      if (!im || !b.isConnected || !l.width || !l.height) return;
+      if (Math.abs(f.left - l.left) < 0.5 && Math.abs(f.top - l.top) < 0.5 && Math.abs(f.width - l.width) < 0.5 && Math.abs(f.height - l.height) < 0.5) return;
+      const win = el('div', 'strip-move' + (b.classList.contains('contain') ? ' contain' : ''));
+      const c = im.cloneNode();
+      c.style.objectPosition = im.style.objectPosition;
+      c.style.transformOrigin = im.style.transformOrigin;
+      c.style.transform = im.style.transform;
+      win.appendChild(c);
+      document.body.appendChild(win);
+      b.style.visibility = 'hidden';
+      const anim = win.animate([at(f), at(l)], ease);
+      b._mv = anim;
+      const end = () => { win.remove(); b.style.visibility = ''; if (b._mv === anim) b._mv = null; };
+      anim.onfinish = end; anim.oncancel = end;
+    });
+    const ph = g.querySelector('.xadd');
+    if (ph) ph.animate([{ opacity: 0 }, { opacity: 1 }], ease);
+  }
+  function unmarkSheet() {
+    if (!sm) return;
+    if (sm.banner) { sm.banner.classList.remove('drop-on'); const pv = sm.banner.querySelector('.drop-preview'); if (pv) pv.remove(); }
+    if (sm.ph) { const c = sm; flipStrip(c.group, () => { c.ph.remove(); c.group.className = c.cls; groupRows(c.group, c.n); }); }
+    sm = null; smKey = '';
+  }
+  // marks the spot and gives back the box where the image would land (null when nothing is marked)
+  function markSheet(c, src) {
+    const key = c ? c.k + ':' + (c.banner ? 'b' + c.i : c.add != null ? 'a' : 'f') : '';
+    if (key === smKey) return sm && !sm.full ? (sm.banner || sm.ph).getBoundingClientRect() : null;
+    unmarkSheet();
+    smKey = key; sm = c;
+    if (!c || c.full) return null;
+    if (c.banner) {
+      c.banner.classList.add('drop-on');
+      const pv = el('div', 'drop-preview');
+      pv.style.backgroundImage = 'url("' + src + '")';
+      c.banner.appendChild(pv);
+      requestAnimationFrame(() => pv.classList.add('show'));
+      return c.banner.getBoundingClientRect();
+    }
+    const g = c.slot.querySelector('.banner-group');
+    const n = g.querySelectorAll('.banner').length;
+    c.group = g; c.cls = g.className; c.n = n;
+    c.ph = el('div', 'banner ph xadd');
+    c.ph.dataset.block = c.add;
+    flipStrip(g, () => {
+      g.className = groupClass(n + 1); groupRows(g, n + 1);
+      const after = [...g.querySelectorAll('.banner')].find((b) => +b.dataset.block > c.add);
+      g.insertBefore(c.ph, after || null);
+    });
+    return c.ph.getBoundingClientRect();
   }
   // zoom of a sheet image: 100% fills the block, up to 300%, in steps of 10 (the same as the Zoom of Ajustes)
   const ZOOM_OUT_SVG = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg>';
@@ -2664,36 +2781,70 @@ html.dark .seg button[aria-pressed="true"] {
     bar.addEventListener('pointerdown', (ev) => ev.stopPropagation()); // the buttons do not start a drag of the image
     return bar;
   }
-  // the menu of the right click on a sheet image
+  // the menu of the right click on a sheet image, built as the one of the capture-engine (ctxOpen and ctxItem there)
+  const MI = {
+    zoom: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
+    minus: '<path d="M5 12h14"/>',
+    plus: '<path d="M5 12h14M12 5v14"/>',
+    fit: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+    rotate: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    del: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  };
+  const ctxSvg = (d) => '<svg class="ctx-icon" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
   let imgMenu = null;
   function closeImgMenu() { if (imgMenu) { imgMenu.remove(); imgMenu = null; } }
   function openImgMenu(cx, cy, img, key, i) {
     closeImgMenu();
-    const m = el('div', 'img-menu'); m.setAttribute('role', 'menu');
-    const item = (label, hint, fn, opt = {}) => {
-      const b = el('button', opt.danger ? 'danger' : ''); b.type = 'button'; b.setAttribute('role', 'menuitem');
-      b.textContent = label; if (hint) b.appendChild(el('span', '', hint));
-      b.disabled = !!opt.off;
+    const m = el('div', 'ctx-menu'); m.setAttribute('role', 'menu');
+    const item = ([icon, label, hint, fn, danger]) => {
+      const b = el('button', 'ctx-item' + (danger ? ' ctx-danger' : '')); b.type = 'button'; b.setAttribute('role', 'menuitem');
+      b.innerHTML = ctxSvg(MI[icon]);
+      b.appendChild(el('span', '', label));
+      if (hint) b.appendChild(el('span', 'ctx-key', hint));
       b.addEventListener('click', () => { closeImgMenu(); fn(); });
-      m.appendChild(b);
+      return b;
+    };
+    // the zoom on one row, as the size of a text in the capture-engine (D-0210 there): − and + keep the menu open
+    const zoomRow = () => {
+      const r = el('div', 'ctx-item ctx-step'); r.setAttribute('role', 'menuitem');
+      r.innerHTML = ctxSvg(MI.zoom);
+      r.appendChild(el('span', '', 'Zoom'));
+      const box = el('div', 'ctx-steps'), val = el('span', 'ctx-step-val');
+      const btn = (d, icon, label) => {
+        const b = el('button', 'ctx-step-btn'); b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-label', label);
+        b.innerHTML = '<span>' + ctxSvg(MI[icon]) + '</span>';
+        b.addEventListener('mousedown', (e) => e.preventDefault());
+        b.addEventListener('click', () => { setZoom(img, img.z + d); show(); });
+        return b;
+      };
+      const out = btn(-10, 'minus', 'Diminuir zoom'), inn = btn(10, 'plus', 'Aumentar zoom');
+      const show = () => { val.textContent = img.z + '%'; out.disabled = img.z <= 100; inn.disabled = img.z >= 300; };
+      box.append(out, val, inn); r.appendChild(box); show();
+      r.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); (e.key === 'ArrowLeft' ? out : inn).click(); } });
+      r.tabIndex = -1;
+      return r;
     };
     const cover = img.fit !== 'contain';
-    item('Aumentar zoom', img.z + '%', () => setZoom(img, img.z + 10), { off: !cover || img.z >= 300 });
-    item('Diminuir zoom', '', () => setZoom(img, img.z - 10), { off: !cover || img.z <= 100 });
-    m.appendChild(el('hr'));
-    item(cover ? 'Imagem inteira' : 'Preencher o bloco', '', () => { img.fit = cover ? 'contain' : 'cover'; saveImages(); syncControls(); render(); });
-    item('Trocar imagem…', '', () => { fileTarget = { k: key, i }; $('file').click(); });
-    m.appendChild(el('hr'));
-    item('Remover imagem', '', () => removeImage(key, i), { danger: true });
+    const groups = [
+      [cover ? zoomRow : null, ['fit', cover ? 'Imagem inteira' : 'Preencher o bloco', '', () => { img.fit = cover ? 'contain' : 'cover'; saveImages(); syncControls(); render(); }], ['rotate', 'Girar imagem', '', () => rotateImage(img)]],
+      [['image', 'Trocar imagem…', '', () => { fileTarget = { k: key, i }; $('file').click(); }]],
+      [['del', 'Remover imagem', '', () => removeImage(key, i), true]],
+    ];
+    groups.forEach((g, gi) => {
+      if (gi) { const sp = el('div', 'ctx-sep'); sp.setAttribute('role', 'separator'); m.appendChild(sp); }
+      g.filter(Boolean).forEach((it) => m.appendChild(typeof it === 'function' ? it() : item(it)));
+    });
     document.body.appendChild(m);
     imgMenu = m;
-    const r = m.getBoundingClientRect();
-    m.style.left = Math.max(4, Math.min(cx, innerWidth - r.width - 4)) + 'px';
-    m.style.top = Math.max(4, Math.min(cy, innerHeight - r.height - 4)) + 'px';
-    const first = m.querySelector('button:not(:disabled)'); if (first) first.focus();
+    const z = uiZoom(), r = m.getBoundingClientRect();
+    m.style.left = Math.max(4, Math.min(cx, innerWidth - r.width - 4)) / z + 'px';
+    m.style.top = Math.max(4, Math.min(cy, innerHeight - r.height - 4)) / z + 'px';
+    // opened by the mouse, the menu holds the focus itself and no row is marked until an arrow (F-0241 there)
+    m.tabIndex = -1; m.focus({ preventScroll: true });
     m.addEventListener('keydown', (e) => {
-      const list = [...m.querySelectorAll('button:not(:disabled)')], at = list.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list[(at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus(); }
+      const list = [...m.querySelectorAll('.ctx-item:not(:disabled)')], at = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list[(at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1) + list.length) % list.length].focus(); }
       else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeImgMenu(); }
     });
   }
@@ -2797,46 +2948,6 @@ html.dark .seg button[aria-pressed="true"] {
         group.classList.add('reordering');
         box.classList.add('ph');
       };
-      let cross = null, crossKey = '';
-      // the mark in the other month: undone before another one is shown
-      const unmark = () => {
-        if (!cross) return;
-        if (cross.banner) { cross.banner.classList.remove('drop-on'); const pv = cross.banner.querySelector('.drop-preview'); if (pv) pv.remove(); }
-        if (cross.ph) { cross.ph.remove(); cross.group.className = cross.cls; groupRows(cross.group, cross.n); }
-        cross = null; crossKey = '';
-      };
-      const showCross = (c, e) => {
-        const key = c ? c.k + ':' + (c.banner ? 'b' + c.i : c.add != null ? 'a' : 'f') : '';
-        if (key === crossKey) return;
-        unmark();
-        crossKey = key;
-        if (!c || c.full) { cross = c; return; }
-        const z = uiZoom();
-        let dest;
-        if (c.banner) {
-          c.banner.classList.add('drop-on');
-          const pv = el('div', 'drop-preview');
-          pv.style.backgroundImage = 'url("' + im.src + '")';
-          c.banner.appendChild(pv);
-          requestAnimationFrame(() => pv.classList.add('show'));
-          dest = c.banner.getBoundingClientRect();
-        } else {
-          const g = c.slot.querySelector('.banner-group');
-          const n = g.querySelectorAll('.banner').length;
-          c.group = g; c.cls = g.className; c.n = n;
-          g.className = groupClass(n + 1); groupRows(g, n + 1);
-          c.ph = el('div', 'banner ph xadd');
-          c.ph.dataset.block = c.add;
-          const after = [...g.querySelectorAll('.banner')].find((b) => +b.dataset.block > c.add);
-          g.insertBefore(c.ph, after || null);
-          dest = c.ph.getBoundingClientRect();
-        }
-        cross = c;
-        // the floating image takes the size of the place it would land in
-        ghost.style.width = dest.width / z + 'px'; ghost.style.height = dest.height / z + 'px';
-        gdx = fx * dest.width; gdy = fy * dest.height;
-        if (e) placeGhost(e.clientX, e.clientY);
-      };
       const hit = (x, y) => {
         // the block under the pointer, by the blocks' own places (they do not move, only their images do)
         for (const c of cells) {
@@ -2845,15 +2956,25 @@ html.dark .seg button[aria-pressed="true"] {
         }
         return null;
       };
+      let lastE = null;
+      spotDrag(() => lastE && move(lastE));
       const move = (e) => {
+        lastE = e;
         if (!ghost && (cells.length > 1 || state.imgMode !== 'all') && outside(e)) lift(e);
         if (ghost) {
           placeGhost(e.clientX, e.clientY);
           const h = hit(e.clientX, e.clientY);
-          if (h != null) { showCross(null); if (h !== to) { to = h; preview(to); fitGhost(e); } return; }
-          const c = crossTarget(e.clientX, e.clientY, mk);
+          if (h != null) { unmarkSheet(); if (h !== to) { to = h; preview(to); fitGhost(e); } return; }
+          const c = state.imgMode === 'all' ? null : sheetSpot(e.clientX, e.clientY, mk);
           if (c && to !== block) { to = block; preview(block); }
-          showCross(c, e);
+          const was = smKey, dest = markSheet(c, im.src);
+          if (dest && smKey !== was) {
+            // the floating image takes the size of the place it would land in
+            const z = uiZoom();
+            ghost.style.width = dest.width / z + 'px'; ghost.style.height = dest.height / z + 'px';
+            gdx = fx * dest.width; gdy = fy * dest.height;
+            placeGhost(e.clientX, e.clientY);
+          }
           return;
         }
         img.x = Math.round(Math.max(0, Math.min(100, ox - (e.clientX - sx) / r.width * 100)));
@@ -2862,13 +2983,14 @@ html.dark .seg button[aria-pressed="true"] {
       };
       const up = () => {
         box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up);
+        spotDrag(null);
         if (!ghost) { saveImages(); return; }
-        if (cross && !cross.full) {
+        if (sm && !sm.full) {
           // to another month: the image takes the block marked there and leaves its own
-          const c = cross, z = uiZoom(), dest = (c.banner || c.ph).getBoundingClientRect();
+          const c = sm, z = uiZoom(), dest = (c.banner || c.ph).getBoundingClientRect();
           const at = c.banner ? c.i : c.add;
           const finish = () => {
-            ghost.remove();
+            ghost.remove(); unmarkSheet();
             panelForKey(c.k).items[at] = img;
             panelForKey(mk).items[block] = null;
             state.imgMonth = c.k; state.imgBlock = at;
@@ -2882,7 +3004,7 @@ html.dark .seg button[aria-pressed="true"] {
           setTimeout(finish, 240);
           return;
         }
-        unmark();
+        unmarkSheet();
         // the floating image settles into the marked place, then the order is kept
         const dest = cells.find((c) => c.classList.contains('ph')).getBoundingClientRect();
         const z = uiZoom();
@@ -3206,6 +3328,25 @@ html.dark .seg button[aria-pressed="true"] {
   let picked = null, fileTarget = null;
   const XSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   const trayId = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  // Turns an image of a block 90 degrees to the right: the picture itself is turned (it prints and exports turned) and
+  // the framing goes back to the middle. Its copy in the tray turns with it when no other block uses it; otherwise the
+  // turned picture joins the tray, so the browser keeps its bytes only once
+  function rotateImage(img) {
+    const from = img.src, probe = new Image();
+    probe.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = probe.naturalHeight; c.height = probe.naturalWidth;
+      const g = c.getContext('2d');
+      g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(probe, 0, 0);
+      const to = /^data:image\/png/.test(from) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.92);
+      const others = [images.all, ...Object.values(images.months)].reduce((n, p) => n + p.items.filter((it) => it && it !== img && it.src === from).length, 0);
+      const t = images.tray.find((x) => x.src === from);
+      if (t && !others) t.src = to; else addToTray(to);
+      img.src = to; img.x = 50; img.y = 50;
+      saveImages(); buildTray(); syncControls(); render();
+    };
+    probe.src = from;
+  }
   function addToTray(src) {
     let t = images.tray.find((x) => x.src === src);
     if (!t) { t = { id: trayId(), src }; images.tray.push(t); }
@@ -3298,7 +3439,7 @@ html.dark .seg button[aria-pressed="true"] {
     b.addEventListener('pointerdown', (ev) => {
       if (ev.button != null && ev.button !== 0) return;
       const sx = ev.clientX, sy = ev.clientY;
-      let ghost = null, over = null, prev = null, gdx = 0, gdy = 0;
+      let ghost = null, over = null, prev = null, gdx = 0, gdy = 0, spot = null;
       const mark = (tg) => {
         const nel = tg ? tg.el : null;
         if (over === nel) return;
@@ -3315,7 +3456,10 @@ html.dark .seg button[aria-pressed="true"] {
         }
       };
       const place = (cx, cy) => { const z = uiZoom(); ghost.style.left = (cx - gdx) / z + 'px'; ghost.style.top = (cy - gdy) / z + 'px'; };
+      let lastE = null;
+      spotDrag(() => lastE && move(lastE));
       const move = (e) => {
+        lastE = e;
         if (!ghost) {
           if (Math.hypot(e.clientX - sx, e.clientY - sy) < DRAG_THRESHOLD) return;
           const z = uiZoom(), r = b.getBoundingClientRect();
@@ -3331,10 +3475,15 @@ html.dark .seg button[aria-pressed="true"] {
         }
         e.preventDefault();
         place(e.clientX, e.clientY);
-        mark(dropTarget(e.clientX, e.clientY));
+        const tg = dropTarget(e.clientX, e.clientY);
+        if (tg && !tg.el.closest('.slot')) { unmarkSheet(); spot = null; mark(tg); return; }
+        mark(null);
+        spot = sheetSpot(e.clientX, e.clientY, null);
+        markSheet(spot, t.src);
       };
       const up = (e) => {
         window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        spotDrag(null);
         if (!ghost) { picked = picked === t.id ? null : t.id; buildTray(); return; } // a click: picks the image
         ghost.remove(); b.classList.remove('src-lifted');
         if (prev) { prev.remove(); prev = null; }
@@ -3343,7 +3492,11 @@ html.dark .seg button[aria-pressed="true"] {
         const swallow = (e2) => { e2.stopPropagation(); e2.preventDefault(); };
         window.addEventListener('click', swallow, { capture: true, once: true });
         setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
-        if (e.type === 'pointerup') placeInto(dropTarget(e.clientX, e.clientY), t.src);
+        const s2 = spot, target = s2 ? null : dropTarget(e.clientX, e.clientY);
+        unmarkSheet(); spot = null;
+        if (e.type !== 'pointerup') return;
+        if (s2) { placeSrc(s2.pk, t.src, s2.banner ? s2.i : s2.add); return; }
+        if (target && !target.el.closest('.slot')) placeInto(target, t.src); // a month chip or a block of the panel
       };
       window.addEventListener('pointermove', move, { passive: false });
       window.addEventListener('pointerup', up);
