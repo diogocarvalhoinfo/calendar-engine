@@ -6,6 +6,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Corrigido
+
+- **Logo do ícone da aba e do cartão de Download do mesmo tamanho do capture-engine:** o desenho ocupava 62% do quadro, e o do capture-engine ocupa 76%. Sobrepostos, os dois agora coincidem nas bordas. Dentro do app o logo já tinha o mesmo tamanho. (D-0032)
+
 ## [1.6.0] - 2026-12-19
 
 As imagens passam de um mês para outro, o logo ficou com a altura dos outros Engines e a rolagem das folhas não trava mais.
