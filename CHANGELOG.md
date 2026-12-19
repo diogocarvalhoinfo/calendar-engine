@@ -6,6 +6,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Adicionado
+
+- **Arrastar uma imagem para outro mês:** puxada da folha até outro mês, a imagem muda de mês. Sobre uma imagem do outro mês, ela a substitui, e no resto do mês ela é adicionada, até 4 imagens. O lugar de destino aparece antes de soltar, como no capture-engine e no Workpad Engine. (D-0030)
+
 ### Corrigido
 
 - **Sem zoom no toque duplo do telefone:** dois toques seguidos ampliavam a página, e no capture-engine isso não acontece. Agora a página não amplia nem com o toque duplo nem com a pinça, e a rolagem continua. (D-0029)

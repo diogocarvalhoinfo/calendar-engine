@@ -96,7 +96,7 @@ O painel segue a ordem da tarefa, de cima para baixo: Imagens, Meses, Ajustes (I
 - **Outros anos:** a seta do ano mostra quantos meses estão marcados nos outros anos.
 - **O mês aberto:** as setas ao lado do nome passam para o mês anterior ou o seguinte do calendário.
 - **Os blocos:** os 4 blocos do mês. Um clique escolhe o bloco, o ✕ remove a imagem, e o arrasto muda a ordem, com as outras miniaturas deslizando para o lugar, como no Capture Engine. Pelo dedo, o arrasto começa com um toque longo; pelo teclado, o Alt + setas.
-- **Na folha:** com o mouse sobre uma imagem aparecem o "×" e o zoom (lupa −, porcentagem e lupa +; um clique na porcentagem volta a 100%). O clique direito abre um menu com zoom, imagem inteira, trocar e remover. No telefone, os controles aparecem na imagem tocada. Um arrasto curto dentro de uma imagem muda o enquadramento. Puxada além da borda, a imagem flutua e as outras abrem o lugar onde ela vai cair, no mesmo mês.
+- **Na folha:** com o mouse sobre uma imagem aparecem o "×" e o zoom (lupa −, porcentagem e lupa +; um clique na porcentagem volta a 100%). O clique direito abre um menu com zoom, imagem inteira, trocar e remover. No telefone, os controles aparecem na imagem tocada. Um arrasto curto muda o enquadramento. Puxada além da borda, a imagem flutua: no mesmo mês, muda de ordem; em outro mês, troca a imagem de baixo ou entra junto, até 4.
 
 O botão **Imagem**, em Ajustes, abre a vista das imagens. Ela tem a arrumação (mosaico, 4 blocos ou lado a lado), a altura da faixa e a mesma imagem em todos os meses. Para a imagem escolhida, tem o encaixe e o zoom.
 
