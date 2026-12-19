@@ -583,10 +583,15 @@ html.dark .sidebar .stepper { background: rgb(255 255 255 / 5%); }
   touch-action: pan-x;
 }
 
-/* inside the sliding row the remove button would be cut by the edge: it goes inside the photo */
-.tray.car .tph-x {
-  top: 2px;
-  right: 2px;
+/* the sliding row clips what goes past it: room above and after the last photo keeps the x on the corner,
+   half outside, as on the blocks of the month */
+.tray.car {
+  padding-top: 5px;
+  margin-top: -5px;
+}
+
+.tray.car > :last-child {
+  margin-right: 5px;
 }
 
 /* the arrows sit on a shade that darkens the edge of the row, not on a solid circle */

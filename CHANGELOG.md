@@ -20,6 +20,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Corrigido
 
+- **"×" da bandeja no canto:** com 4 imagens ou mais, a bandeja vira uma fileira que rola, e o "×" entrava na foto. Agora ele fica no canto, metade para fora, como nas miniaturas do mês.
 - **A rolagem das folhas não trava mais:** a cada giro do mouse a folha travava até a rolagem parar. Agora a rolagem é livre, e ao parar a folha se encaixa na vista. Um giro curto já passa para a folha seguinte. (D-0031)
 - **Sem zoom no toque duplo do telefone:** dois toques seguidos ampliavam a página, e no capture-engine isso não acontece. Agora a página não amplia nem com o toque duplo nem com a pinça, e a rolagem continua. (D-0029)
 - **Área de clique maior no "×" e no zoom da imagem:** como no capture-engine, o "×" aceita o clique até 10 px em volta do desenho. As lupas do zoom têm 28 px de altura de clique, e o desenho não mudou.
