@@ -187,7 +187,7 @@ Os achados da auditoria de 12 de dezembro de 2026, que comparou o projeto com o 
 - **F-0005** (`Médio`): os botões só com ícone mostram o tooltip nativo do navegador, e os outros Engines mostram o tooltip do app (Workpad Engine D-0035).
 - **F-0006** (`Médio`): o ícone de imprimir não está no `icones.md` da referência, que não tem o conceito "Imprimir".
 - **F-0007** (`Médio`): o "Exportar versão" grava só as escolhas do calendário. Os outros Engines exportam as cópias "Administrador" e "Lite", e o título, a cor principal e o rodapé são `TOKEN_*` editáveis. O botão já fica no modo administrador (D-0008).
-- **F-0009** (`Baixo`): o arquivo exportado chama-se `calendar-engine-AAAA-MM-DD.html`, e o Workpad Engine usa o título em maiúsculas, a hora e a data (D-0043 de lá).
+- **F-0009** (`Baixo`, corrigido): o arquivo exportado chama-se `calendar-engine-AAAA-MM-DD.html`, e o Workpad Engine usa o título em maiúsculas, a hora e a data (D-0043 de lá).
 - **F-0010** (`Baixo`): parte dos comentários do código está em português, e a zona do código é em inglês.
 - **F-0011** (`Baixo`): o console não usa o `SysLogger` dos outros Engines.
 - **F-0012** (`Baixo`): não há limite de tamanho declarado para o arquivo, como os 200 000 a 600 000 bytes do Workpad Engine (D-0020 de lá).

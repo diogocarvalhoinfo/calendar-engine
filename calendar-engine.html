@@ -3824,7 +3824,10 @@ html.dark .seg button[aria-pressed="true"] {
     const d = new Date(), pad = (n) => String(n).padStart(2, '0');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-    a.download = 'calendar-engine-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.html';
+    // the name of the other Engines (D-0043 of the capture-engine): the app in capitals, then the time of the save, so
+    // each file keeps a version. There is one copy only (no admin and user ones), so the name has no kind
+    const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    a.download = 'CALENDAR-ENGINE-' + pad(d.getHours()) + 'h' + pad(d.getMinutes()) + 'm-' + pad(d.getDate()) + '-' + months[d.getMonth()] + '-' + d.getFullYear() + '.html';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }

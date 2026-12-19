@@ -138,7 +138,7 @@ A prévia mostra as folhas como saem no papel. Mudar uma opção não muda a rol
 
 ## 7. Exportar uma versão
 
-O "Exportar versão" fica no modo administrador. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, ao lado do tema. Com 3 cliques em 1 segundo, ele some. O botão grava um arquivo `calendar-engine-AAAA-MM-DD.html`, igual ao Motor, com as escolhas da tela: as opções, as anotações dos dias e as imagens de cada mês e bloco. Quem abre a cópia vê o calendário como ficou, e o "Restaurar padrão" dela volta a essas escolhas.
+O "Exportar versão" fica no modo administrador. São 6 cliques no logo em até 3 segundos para mostrar o botão verde no alto, ao lado do tema. Com 3 cliques em 1 segundo, ele some. O botão grava um arquivo como `CALENDAR-ENGINE-21h11m-19-dez-2026.html`, com a hora e a data, como nos outros Engines. Ele é igual ao Motor, com as escolhas da tela: as opções, as anotações dos dias e as imagens de cada mês e bloco. Quem abre a cópia vê o calendário como ficou, e o "Restaurar padrão" dela volta a essas escolhas.
 
 Cada cópia guarda as suas mudanças à parte, mesmo no mesmo navegador: duas cópias abertas não mudam uma a outra. Uma cópia também exporta, e a cópia dela mantém a configuração.
 
