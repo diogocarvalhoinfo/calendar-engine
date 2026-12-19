@@ -2717,6 +2717,12 @@ html.dark .seg button[aria-pressed="true"] {
     const ph = g.querySelector('.xadd');
     if (ph) ph.animate([{ opacity: 0 }, { opacity: 1 }], ease);
   }
+  // on the drop the marked spot is kept as it is: the sheet is drawn again with the image in place, so the strip never
+  // goes back to how it was for a moment
+  function dropSheet() {
+    document.querySelectorAll('.strip-move').forEach((w) => w.getAnimations().forEach((a) => a.finish()));
+    sm = null; smKey = '';
+  }
   function unmarkSheet() {
     if (!sm) return;
     if (sm.banner) { sm.banner.classList.remove('drop-on'); const pv = sm.banner.querySelector('.drop-preview'); if (pv) pv.remove(); }
@@ -2990,7 +2996,7 @@ html.dark .seg button[aria-pressed="true"] {
           const c = sm, z = uiZoom(), dest = (c.banner || c.ph).getBoundingClientRect();
           const at = c.banner ? c.i : c.add;
           const finish = () => {
-            ghost.remove(); unmarkSheet();
+            ghost.remove(); dropSheet();
             panelForKey(c.k).items[at] = img;
             panelForKey(mk).items[block] = null;
             state.imgMonth = c.k; state.imgBlock = at;
@@ -3493,9 +3499,10 @@ html.dark .seg button[aria-pressed="true"] {
         window.addEventListener('click', swallow, { capture: true, once: true });
         setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
         const s2 = spot, target = s2 ? null : dropTarget(e.clientX, e.clientY);
-        unmarkSheet(); spot = null;
+        spot = null;
+        if (e.type !== 'pointerup' || !s2) unmarkSheet();
         if (e.type !== 'pointerup') return;
-        if (s2) { placeSrc(s2.pk, t.src, s2.banner ? s2.i : s2.add); return; }
+        if (s2) { dropSheet(); placeSrc(s2.pk, t.src, s2.banner ? s2.i : s2.add); return; }
         if (target && !target.el.closest('.slot')) placeInto(target, t.src); // a month chip or a block of the panel
       };
       window.addEventListener('pointermove', move, { passive: false });

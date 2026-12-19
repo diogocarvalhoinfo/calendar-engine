@@ -10,7 +10,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 - **Arrastar uma imagem para outro mês:** puxada da folha até outro mês, a imagem muda de mês. Sobre uma imagem do outro mês, ela a substitui, e no resto do mês ela é adicionada, até 4 imagens. O lugar de destino aparece antes de soltar, como no capture-engine e no Workpad Engine. (D-0030)
 - **Bloco novo ao parar:** da bandeja ou de outro mês, sobre uma imagem ela é trocada, com contorno e véu verde. Parada meio segundo na borda ou fora das imagens, o mês abre um bloco novo, e as imagens deslizam sem esticar. (D-0030)
-- **Menu da imagem no padrão do capture-engine:** ícones, zoom numa linha com − e +, e "Girar imagem", que gira 90° para a direita.
+- **Menu da imagem no padrão do capture-engine:** ícones, zoom em uma linha com − e +, e "Girar imagem", que gira 90° para a direita.
 
 ### Corrigido
 
