@@ -9,6 +9,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 ### Corrigido
 
 - **Logo do ícone da aba e do cartão de Download do mesmo tamanho do capture-engine:** o desenho ocupava 62% do quadro, e o do capture-engine ocupa 76%. Sobrepostos, os dois agora coincidem nas bordas. Dentro do app o logo já tinha o mesmo tamanho. (D-0032)
+- **Ícone do app instalado com o logo atual:** o `apple-touch-icon` e os três ícones do manifest ainda tinham o desenho anterior à D-0032, com as argolas para fora. Por isso, a janela de instalação mostrava um logo diferente do da aba. Agora os quatro saem do mesmo SVG do favicon, no fundo e na posição do capture-engine: o desenho ocupa de 110 a 401 px no ícone de 512.
 - **Diagrama "Fluxo do export" do README no padrão do capture-engine:** o diagrama tinha três passos antes da decisão e dava uma volta longa até o Download. Agora segue a ordem do "Fluxo do Quine": dois passos, a decisão na primeira linha e `calendar-engine.html` no Download, como o `capture-engine.html` e o `workpad-engine.html`.
 - **Nome do arquivo exportado no padrão dos outros Engines:** era `calendar-engine-AAAA-MM-DD.html`. Agora é como `CALENDAR-ENGINE-21h11m-19-dez-2026.html`, com a hora, como o `CAPTURE-ENGINE-ADMIN-…` e o `WORKPAD-ENGINE-ADMIN-…`. Sem "ADMIN", porque o Calendar tem uma cópia só. Cada arquivo do mesmo dia guarda uma versão. (F-0009)
 
