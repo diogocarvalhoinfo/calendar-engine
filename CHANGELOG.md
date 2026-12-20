@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Corrigido
 
+- **O modo compacto liga só com 640 px de altura ou menos:** antes, ligava com 700 px. Em uma tela de 1920 × 1080 com o Windows a 125%, a barra de favoritos do navegador fazia a altura cair abaixo de 700 px. O logo encolhia e a interface ficava apertada, e só o zoom de 90% resolvia. Medido em 641 px: a página não rola e o logo fica com 48 px. A tela de 1280 × 633 continua no compacto.
 - **O branco do logo é o `#e4e4e4` em todo lugar:** no tema escuro, o favicon, o cartão de Download e os ícones do app usam a cor do texto. A barra do topo já usava essa cor. É o mesmo branco do capture-engine e do Workpad Engine.
 - **Logo do ícone da aba e do cartão de Download do mesmo tamanho do capture-engine:** o desenho ocupava 62% do quadro, e o do capture-engine ocupa 76%. Sobrepostos, os dois agora coincidem nas bordas. Dentro do app o logo já tinha o mesmo tamanho. (D-0032)
 - **Ícone do app instalado com o logo atual:** o `apple-touch-icon` e os três ícones do manifest ainda tinham o desenho anterior à D-0032, com as argolas para fora. Por isso, a janela de instalação mostrava um logo diferente do da aba. Agora os quatro saem do mesmo SVG do favicon, no fundo e na posição do capture-engine: o desenho ocupa de 110 a 401 px no ícone de 512.

@@ -64,7 +64,7 @@ Toda mudança no `calendar-engine.html` mantém o Quine e a moldura dos Engines 
 - Use um token em cada cor, raio, sombra, camada e duração, com os nomes do `regras/visual.md` do repositório de referência. (D-0002)
 - Escreva os tamanhos de fonte, os espaços e os cortes do layout em `rem`, pelos tokens `--text-*` e `calc(var(--spacing) * n)`. (D-0002)
 - Ligue o tema escuro pela classe `dark` no `<html>`. O bloco `html.dark` só redefine tokens, e a folha fica branca nos dois temas. (D-0002)
-- Mantenha a moldura do modelo do repositório de referência: a barra do topo, a área central, o rodapé, o zoom das telas largas e o modo compacto até `43.75rem` de altura. O painel de opções pode apertar a partir de `56.25rem`, porque é conteúdo. (D-0001)
+- Mantenha a moldura do modelo do repositório de referência: a barra do topo, a área central, o rodapé, o zoom das telas largas e o modo compacto até `40rem` de altura. O painel de opções pode apertar a partir de `56.25rem`, porque é conteúdo. (D-0001)
 - Meça a folha em `mm` e as letras do calendário em unidades do contêiner (`cqw`, `cqh`), para a folha ficar igual na prévia e no papel. (D-0002)
 
 ### Kit do aplicativo e CSP
